@@ -8,5 +8,5 @@
   "d1_databases": [
     { "binding": "TRAINING_DB", "database_name": "vcbjj-training", "database_id": "d35bab93-d496-4b42-85da-a0be399444b7" }
   ],
-  "vars": { "TEAM_DOMAIN": "", "POLICY_AUD": "" }
+  "vars": { "TEAM_DOMAIN": "muddy-bonus-d03f.cloudflareaccess.com", "POLICY_AUD": "31baa4659a999e92a7b7592c7e7d67c430d7fd0b037f3eab4bbd82712142bc26" }
 }
