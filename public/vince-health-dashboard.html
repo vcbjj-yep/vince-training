@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Vince Health Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #070b10;
+    --surface: #0e1520;
+    --card: #111825;
+    --card-alt: #16202e;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56,189,248,0.12);
+    --accent-dim: rgba(56,189,248,0.5);
+    --teal: #2dd4bf;
+    --teal-glow: rgba(45,212,191,0.12);
+    --amber: #fbbf24;
+    --amber-glow: rgba(251,191,36,0.12);
+    --danger: #f87171;
+    --danger-glow: rgba(248,113,113,0.1);
+    --success: #34d399;
+    --success-glow: rgba(52,211,153,0.1);
+    --indigo: #818cf8;
+    --indigo-glow: rgba(129,140,248,0.12);
+    --text: #e2eaf4;
+    --text-dim: #6b7e96;
+    --text-muted: #3a4a5c;
+    --border: #1a2535;
+    --border-bright: #243044;
+    --radius: 18px;
+    --radius-sm: 11px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: env(safe-area-inset-top, 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+    padding: 20px 0 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.header-left {}
+.header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+.header-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    color: var(--text);
+}
+.header-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-align: right;
+    line-height: 1.6;
+}
+.header-date strong { color: var(--accent); }
+
+/* ── METRIC STRIP ── */
+.metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+}
+.metric-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 6px;
+    text-align: center;
+}
+.metric-pill.alert { border-color: rgba(248,113,113,0.4); background: var(--danger-glow); }
+.metric-pill.warn { border-color: rgba(251,191,36,0.35); background: var(--amber-glow); }
+.metric-pill.ok { border-color: rgba(52,211,153,0.3); background: var(--success-glow); }
+.mp-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    line-height: 1.2;
+}
+.mp-label {
+    font-size: 8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-top: 3px;
+}
+
+/* ── SECTION NAV ── */
+.section-nav {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+}
+.section-nav::-webkit-scrollbar { display: none; }
+.snav-btn {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.snav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #070b10;
+}
+
+.section-content { display: none; }
+.section-content.active { display: block; }
+
+/* ── CARDS ── */
+.hcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.hcard-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.hcard-title .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    flex-shrink: 0;
+}
+.hcard-title.teal { color: var(--teal); }
+.hcard-title.teal .dot { background: var(--teal); }
+.hcard-title.amber { color: var(--amber); }
+.hcard-title.amber .dot { background: var(--amber); }
+.hcard-title.danger { color: var(--danger); }
+.hcard-title.danger .dot { background: var(--danger); }
+.hcard-title.indigo { color: var(--indigo); }
+.hcard-title.indigo .dot { background: var(--indigo); }
+.hcard-title.success { color: var(--success); }
+.hcard-title.success .dot { background: var(--success); }
+
+/* ── GOAL ROWS ── */
+.goal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+}
+.goal-row:last-child { border: none; padding-bottom: 0; }
+.gr-label { font-size: 12px; font-weight: 600; color: var(--text-dim); min-width: 90px; flex-shrink: 0; }
+.gr-track { display: flex; align-items: center; gap: 7px; }
+.gr-from { font-size: 11px; color: var(--text-dim); }
+.gr-arrow { color: var(--accent); font-size: 12px; }
+.gr-to { font-size: 12px; font-weight: 700; color: var(--accent); }
+.gr-to.warn { color: var(--amber); }
+.gr-to.danger { color: var(--danger); }
+.gr-from.danger { color: var(--danger); font-weight: 700; }
+
+/* ── FLAGS ── */
+.flag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    line-height: 1.5;
+    border-left: 3px solid;
+}
+.flag:last-child { margin-bottom: 0; }
+.flag.warn { background: var(--amber-glow); color: var(--amber); border-color: var(--amber); }
+.flag.danger { background: var(--danger-glow); color: var(--danger); border-color: var(--danger); }
+.flag.ok { background: var(--success-glow); color: var(--success); border-color: var(--success); }
+.flag.info { background: var(--accent-glow); color: var(--accent); border-color: var(--accent); }
+.flag.indigo { background: var(--indigo-glow); color: var(--indigo); border-color: var(--indigo); }
+
+/* ── PANEL LIST ── */
+.panel-item {
+    font-size: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.panel-item:last-child { border: none; }
+.panel-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    flex-shrink: 0;
+}
+.panel-item.urgent::before { background: var(--danger); }
+
+/* ── SUPPLEMENTS ── */
+.supp-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    margin: 12px 0 6px;
+}
+.supp-time:first-child { margin-top: 0; }
+.supp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+.supp-row:last-child { border: none; }
+.stag {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+.stag.daily { background: var(--success-glow); color: var(--success); }
+.stag.altday { background: var(--indigo-glow); color: var(--indigo); }
+.stag.finish { background: var(--amber-glow); color: var(--amber); }
+.stag.withhold { background: var(--danger-glow); color: var(--danger); }
+.stag.ifneeded { background: var(--teal-glow); color: var(--teal); }
+
+/* ── COMPOSITION HISTORY ── */
+.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+.comp-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 6px 4px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+}
+.comp-table th:first-child { text-align: left; }
+.comp-table td {
+    padding: 7px 4px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+}
+.comp-table td:first-child { text-align: left; color: var(--text); font-family: 'DM Sans', sans-serif; }
+.comp-table tr:last-child td { border: none; }
+.comp-table tr.best td { color: var(--teal); }
+.comp-table tr.best td:first-child { color: var(--teal); }
+.comp-table tr.current td { color: var(--text); font-weight: 600; }
+.comp-table tr.current td:first-child { color: var(--accent); }
+.val-bad { color: var(--danger) !important; }
+.val-warn { color: var(--amber) !important; }
+
+/* ── DAILY FOCUS CARD ── */
+.focus-wrap {
+    margin-bottom: 18px;
+}
+.focus-card {
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+}
+.focus-card.f-visceral {
+    background: linear-gradient(140deg, #100e00 0%, #0e1520 100%);
+    border-color: rgba(251,191,36,0.4);
+}
+.focus-card.f-hba1c {
+    background: linear-gradient(140deg, #001510 0%, #0e1520 100%);
+    border-color: rgba(45,212,191,0.4);
+}
+.focus-card.f-trt {
+    background: linear-gradient(140deg, #0a0d20 0%, #0e1520 100%);
+    border-color: rgba(129,140,248,0.4);
+}
+.fc-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+}
+.fc-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.fc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+.fc-subtitle {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+.fc-metrics {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.fc-metric {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 9px 6px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.fc-metric-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    line-height: 1.2;
+}
+.fc-metric-label {
+    font-size: 8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-top: 3px;
+}
+.fc-metric-target {
+    font-size: 9px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+}
+.fc-actions { display: flex; flex-direction: column; gap: 7px; }
+.fc-action {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 9px 11px;
+}
+.fc-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.fc-text { font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+.fc-text strong { color: var(--text); }
+.fc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+.fc-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-dim);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+.fc-btn:active { background: rgba(255,255,255,0.12); }
+.fc-pips { display: flex; gap: 5px; align-items: center; }
+.fc-pip {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border-bright);
+    transition: background 0.2s, transform 0.2s;
+}
+.fc-pip.active { transform: scale(1.3); }
+
+/* ── MONTHLY BANNER ── */
+.month-banner {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid;
+}
+
+/* ── IDEAL PROFILE TABLE ── */
+.ideal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+}
+.ideal-row:last-child { border: none; }
+.ir-marker { font-size: 12px; font-weight: 600; color: var(--text-dim); flex-shrink: 0; min-width: 110px; }
+.ir-current { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); }
+.ir-ideal { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--teal); font-weight: 500; }
+
+/* ── COUNTDOWN ── */
+.countdown-bar {
+    background: var(--card-alt);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.cd-label { font-size: 11px; color: var(--text-dim); }
+.cd-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent);
+}
+.cd-sub { font-size: 9px; color: var(--text-muted); text-align: right; }
+
+/* ── WEIGHT TRACKER ── */
+.wt-entry-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: stretch;
+}
+.wt-input {
+    flex: 1;
+    background: var(--card-alt);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.wt-input:focus { border-color: var(--accent); }
+.wt-input::placeholder { color: var(--text-muted); }
+.wt-btn {
+    background: var(--accent);
+    color: #070b10;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+}
+.wt-btn:active { opacity: 0.85; }
+.wt-btn.danger-btn {
+    background: transparent;
+    border: 1px solid rgba(248,113,113,0.3);
+    color: var(--danger);
+    font-size: 11px;
+    padding: 6px 12px;
+}
+.wt-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.wt-stat {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+}
+.wt-stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    display: block;
+    line-height: 1.2;
+}
+.wt-stat-label {
+    font-size: 8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-top: 3px;
+}
+.wt-chart-wrap {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+.wt-chart-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+}
+.wt-svg-wrap { width: 100%; overflow: hidden; }
+.wt-log-list { max-height: 220px; overflow-y: auto; }
+.wt-log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+.wt-log-item:last-child { border: none; }
+.wt-log-date { color: var(--text-dim); font-family: 'DM Mono', monospace; font-size: 10px; }
+.wt-log-kg {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+}
+.wt-log-avg { font-size: 10px; color: var(--text-muted); }
+.wt-log-delta { font-size: 11px; font-family: 'DM Mono', monospace; }
+.wt-projection {
+    background: linear-gradient(135deg, rgba(56,189,248,0.06) 0%, rgba(45,212,191,0.04) 100%);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+}
+.wt-proj-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+.wt-proj-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 12px;
+}
+.wt-proj-row:last-child { border: none; padding-bottom: 0; }
+.wt-proj-label { color: var(--text-dim); }
+.wt-proj-val { font-family: 'DM Mono', monospace; font-weight: 600; }
+.wt-empty {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ── HEALTH RATING BLOCK ── */
+.rating-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.rating-cell {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+}
+.rc-domain { font-size: 10px; color: var(--text-dim); margin-bottom: 5px; font-weight: 600; }
+.rc-rating {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+.rc-rating.poor { color: var(--danger); }
+.rc-rating.average { color: var(--amber); }
+.rc-rating.high { color: var(--success); }
+.rc-note { font-size: 10px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+
+/* ── OCT BLOOD PANEL ── */
+.oct-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.oct-tile {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 6px;
+    text-align: center;
+}
+.oct-tile.n { border-color: rgba(52,211,153,0.3); background: var(--success-glow); }
+.oct-tile.a { border-color: rgba(251,191,36,0.35); background: var(--amber-glow); }
+.oct-tile.u { border-color: rgba(248,113,113,0.4); background: var(--danger-glow); }
+.oct-tile-val { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; display: block; line-height: 1.2; }
+.oct-tile.n .oct-tile-val { color: var(--success); }
+.oct-tile.a .oct-tile-val { color: var(--amber); }
+.oct-tile.u .oct-tile-val { color: var(--danger); }
+.oct-tile-label { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-top: 3px; }
+.oct-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--card-alt); }
+.oct-bar span { display: block; height: 100%; }
+.oct-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10px; color: var(--text-dim); margin-bottom: 10px; align-items: center; }
+.oct-legend .lg-n { color: var(--success); }
+.oct-legend .lg-a { color: var(--amber); }
+.oct-legend .lg-u { color: var(--danger); }
+.oct-legend .lg-band { display: inline-block; width: 16px; height: 7px; border-radius: 2px; background: rgba(52,211,153,0.28); vertical-align: middle; margin-right: 4px; }
+.oct-chart-wrap { width: 100%; overflow: hidden; }
+.oct-grp {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 12px 0 5px;
+    border-bottom: 1px solid var(--border);
+}
+.oct-grp:first-child { padding-top: 0; }
+.oct-trow {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr 1fr 18px;
+    gap: 6px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+.oct-trow .t-name { color: var(--text); }
+.oct-trow .t-val { font-family: 'DM Mono', monospace; color: var(--text); text-align: right; }
+.oct-trow .t-ref { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); }
+.oct-trow .t-st { text-align: center; font-size: 11px; }
+.oct-trow.st-A .t-val, .oct-trow.st-A .t-st { color: var(--amber); }
+.oct-trow.st-U .t-val, .oct-trow.st-U .t-st { color: var(--danger); }
+.oct-trow.st-N .t-st { color: var(--success); }
+.oct-trow.st-X .t-st { color: var(--text-dim); }
+details.oct-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+details.oct-details > summary::-webkit-details-marker { display: none; }
+details.oct-details[open] > summary { margin-bottom: 12px; }
+.oct-note { font-size: 10px; color: var(--text-dim); line-height: 1.6; }
+
+/* ── APR vs OCT COMPARISON ── */
+.cmp-pair { margin-bottom: 12px; }
+.cmp-pair:last-child { margin-bottom: 0; }
+.cmp-pair-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; color: var(--text-dim); margin-bottom: 5px; }
+.cmp-pair-head strong { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text); font-weight: 500; }
+.cmp-pair-nums { font-family: 'DM Mono', monospace; font-size: 10px; }
+.cmp-pair-nums .n { color: var(--success); }
+.cmp-pair-nums .a { color: var(--amber); }
+.cmp-pair-nums .u { color: var(--danger); }
+.cmp-trow {
+    display: grid;
+    grid-template-columns: 1.25fr 0.7fr 0.7fr 0.65fr 30px;
+    gap: 5px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+.cmp-trow.head { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border-bright); }
+.cmp-trow .t-name { color: var(--text); }
+.cmp-trow .t-a { font-family: 'DM Mono', monospace; color: var(--text-dim); text-align: right; }
+.cmp-trow .t-v { font-family: 'DM Mono', monospace; color: var(--text); text-align: right; }
+.cmp-trow .t-d { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); text-align: right; }
+.cmp-trow .t-st { text-align: center; font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+.cmp-trow.chg .t-st { color: var(--amber); }
+.cmp-trow.st-A .t-v { color: var(--amber); }
+.cmp-trow.st-U .t-v { color: var(--danger); }
+
+
+/* ── SHEET + TRENDS ── */
+.sh-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sh-table { border-collapse: collapse; font-size: 11px; min-width: 540px; width: 100%; }
+.sh-table th { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-dim); font-weight: 500; padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border-bright); white-space: nowrap; line-height: 1.3; }
+.sh-table th.sh-name { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; }
+.sh-table td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); font-family: 'DM Mono', monospace; color: var(--text); white-space: nowrap; }
+.sh-table td.sh-name { text-align: left; font-family: 'DM Sans', system-ui, sans-serif; position: sticky; left: 0; background: var(--card); z-index: 1; min-width: 112px; white-space: normal; }
+.sh-table td.sh-name small { color: var(--text-dim); font-size: 9px; }
+.sh-table td.sh-rng { color: var(--text-dim); font-size: 9px; }
+.sh-table td.red { color: var(--danger); font-weight: 600; }
+.sh-table td.nil { color: var(--text-muted); }
+.sh-table tr.derived td { font-style: italic; color: var(--teal); }
+.sh-table tr.derived td.sh-name { color: var(--teal); }
+.sh-table tr.sh-grp td { text-align: left; font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); padding-top: 12px; border-bottom: 1px solid var(--border-bright); position: static; background: transparent; }
+.tr-chart { padding: 10px 0 8px; border-bottom: 1px solid var(--border); }
+.tr-chart:last-of-type { border-bottom: none; }
+.tr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.tr-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.tr-name i { font-style: normal; font-weight: 400; color: var(--text-dim); font-size: 10px; margin-left: 4px; }
+.tr-last { font-family: 'DM Mono', monospace; font-size: 10px; }
+.tr-note { font-size: 9.5px; color: var(--text-dim); line-height: 1.5; margin-top: 2px; }
+.tr-gnote { font-size: 10px; color: var(--text-dim); line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-bright); }
+</style>
+</head>
+<body>
+<div id="sync-warn" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:700 12px sans-serif;padding:6px;text-align:center">Not saving to the server - check you are signed in, then reload.</div>
+<script>
+/* Live saving: every localStorage change is stored in the private database (D1) via /api/training-kv,
+   and loaded back on open, so all devices share one record. Remove this block to go back to per-device storage. */
+(function(){
+  var API='/api/kv', ok=false, ls=window.localStorage;
+  var _set=Storage.prototype.setItem, _rem=Storage.prototype.removeItem;
+  try{
+    var x=new XMLHttpRequest(); x.open('GET',API,false); x.send();
+    if(x.status===200){ ok=true; var d=JSON.parse(x.responseText);
+      Object.keys(d).forEach(function(k){ _set.call(ls,k,d[k]); }); }
+  }catch(e){}
+  function send(method,body){ try{ fetch(API,{method:method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true,credentials:'same-origin'}).then(function(r){ if(!r.ok) flag(); }).catch(flag); }catch(e){ flag(); } }
+  function flag(){ var b=document.getElementById('sync-warn'); if(b) b.style.display='block'; }
+  Storage.prototype.setItem=function(k,v){ _set.call(this,k,v); if(this===ls) send('PUT',{k:String(k),v:String(v)}); };
+  Storage.prototype.removeItem=function(k){ _rem.call(this,k); if(this===ls) send('DELETE',{k:String(k)}); };
+  if(!ok) document.addEventListener('DOMContentLoaded',flag);
+})();
+</script>
+
+<div class="header">
+    <div class="header-left">
+        <div class="header-eyebrow">Health Dashboard · v1.1</div>
+        <div class="header-title">Vince Health</div>
+    </div>
+    <div class="header-date" id="klDate">Loading...</div>
+</div>
+
+<!-- Key metric strip -->
+<div class="metric-strip">
+    <div class="metric-pill warn">
+        <span class="mp-val" style="color:var(--amber)">82.1</span>
+        <span class="mp-label">kg Dec 25</span>
+    </div>
+    <div class="metric-pill alert">
+        <span class="mp-val" style="color:var(--danger)">VF 15</span>
+        <span class="mp-label">Visceral</span>
+    </div>
+    <div class="metric-pill alert">
+        <span class="mp-val" style="color:var(--danger)">6.2</span>
+        <span class="mp-label">HbA1c % Oct</span>
+    </div>
+    <div class="metric-pill warn">
+        <span class="mp-val" style="color:var(--amber)">141</span>
+        <span class="mp-label">BP Sys</span>
+    </div>
+</div>
+
+<!-- Section navigation -->
+<div class="section-nav">
+    <button class="snav-btn active" onclick="switchSection('focus', this)">Today</button>
+    <button class="snav-btn" onclick="switchSection('oct', this)">Oct Panel</button>
+    <button class="snav-btn" onclick="switchSection('cmp', this)">Apr vs Oct</button>
+    <button class="snav-btn" onclick="switchSection('trend', this)">Trends</button>
+    <button class="snav-btn" onclick="switchSection('targets', this)">Targets</button>
+    <button class="snav-btn" onclick="switchSection('body', this)">Body Comp</button>
+    <button class="snav-btn" onclick="switchSection('supps', this)">Supps</button>
+    <button class="snav-btn" onclick="switchSection('panel', this)">Sheet</button>
+    <button class="snav-btn" onclick="switchSection('cardiac', this)">Cardiac</button>
+    <button class="snav-btn" onclick="switchSection('weight', this)">Weight</button>
+</div>
+
+<!-- ═══════════════════════════════════════ TODAY ═══ -->
+<div id="sec-focus" class="section-content active">
+
+    <div id="month-banner-container"></div>
+
+    <div class="focus-wrap">
+        <div id="focus-card-container"></div>
+    </div>
+
+    <!-- Days since last panel -->
+    <div class="countdown-bar">
+        <div>
+            <div class="cd-label">Last Blood Panel</div>
+            <div class="cd-sub">20 Oct 2026 · DHT result pending</div>
+        </div>
+        <div style="text-align:right">
+            <div class="cd-val" id="daysToJuly">—</div>
+            <div class="cd-sub">days ago</div>
+        </div>
+    </div>
+
+    <!-- Health rating summary -->
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Current Health Rating</div>
+        <div class="rating-grid">
+            <div class="rating-cell">
+                <div class="rc-domain">Visceral Fat</div>
+                <div class="rc-rating poor">Poor</div>
+                <div class="rc-note">Rating 15 — highest risk marker</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Body Fat %</div>
+                <div class="rc-rating average">Average</div>
+                <div class="rc-note">24.4% — above desirable range</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Metabolic (HbA1c/BP)</div>
+                <div class="rc-rating average">Average</div>
+                <div class="rc-note">HbA1c 6.2% (Oct) — top of lab pre-diabetic band, BP borderline</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Muscle Mass</div>
+                <div class="rc-rating high">High</div>
+                <div class="rc-note">58.9kg at 58 — strong for age</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Metabolic Age</div>
+                <div class="rc-rating high">High</div>
+                <div class="rc-note">Age 43 vs 58 — 15yr advantage</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Functional Fitness</div>
+                <div class="rc-rating high">High</div>
+                <div class="rc-note">BJJ + gym — top percentile at 58</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Cardiovascular</div>
+                <div class="rc-rating average">Average</div>
+                <div class="rc-note">AF managed, CHAD 0, stable</div>
+            </div>
+            <div class="rating-cell">
+                <div class="rc-domain">Trajectory</div>
+                <div class="rc-rating average">Improving</div>
+                <div class="rc-note">Post-caregiver recovery underway</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ OCT PANEL ═══ -->
+<div id="sec-oct" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Blood Panel — Oct 2026</div>
+        <div class="oct-note" style="margin-bottom:12px">Lab report printed 21 Oct 2026 04:01 · fasting draw 09:00 · collection date not stated on report. Status is measured against the lab's own reference ranges (rules below). Tracking only — not clinical interpretation.</div>
+        <div class="oct-tiles" id="oct-tiles"></div>
+        <div class="oct-bar" id="oct-bar"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Main Markers vs Reference Range</div>
+        <div class="oct-legend" id="oct-legend"></div>
+        <div class="oct-chart-wrap" id="oct-chart"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title danger"><span class="dot"></span>Flags — Raise With Doctor</div>
+        <div id="oct-flags"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title indigo"><span class="dot"></span>Status Rules</div>
+        <div class="oct-note"><strong style="color:var(--success)">Normal</strong> = inside the lab reference range.<br>
+        <strong style="color:var(--amber)">Attention</strong> = lab-flagged (*) outside range; or inside range but at the lower limit or below the target set in this dashboard (testosterone, free androgen index); or eGFR below 90.<br>
+        <strong style="color:var(--danger)">Urgent</strong> = lab recommends follow-up testing and the value is within 0.2 of a diagnostic threshold (HbA1c 6.1–6.2% only). It means raise promptly with the doctor — it is not a diagnosis. Within the lab's pre-diabetes band but further from the threshold (e.g. 5.8%) is Attention.</div>
+    </div>
+
+    <div class="hcard">
+        <details class="oct-details">
+            <summary><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block"></span><span id="oct-details-label">Full results</span></summary>
+            <div id="oct-table"></div>
+        </details>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title teal"><span class="dot"></span>Not In This Report</div>
+        <div class="oct-note">Not on the Oct report itself: insulin, hsCRP, cortisol, DHEA, IGF-1, vitamin D, ferritin, EBV / CMV IgG, B12, folate and homocysteine. Several of these are on the doctor sheet from earlier draws (see the Sheet tab). Not on the sheet at all: LH, FSH, serum zinc, iron / TIBC (rows blank). DHT is marked pending for 20 Oct. Haematocrit (PCV) is on the Oct report: 0.45 L/L, in range.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ APR vs OCT ═══ -->
+<div id="sec-cmp" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Blood Panels — Apr vs Oct 2026</div>
+        <div class="oct-note" style="margin-bottom:12px">April report printed 1 Apr 2026 05:00 · October report printed 21 Oct 2026 04:01 · both fasting draws at 09:00; collection dates not stated on either report. Only two data points, so differences are shown but no trend is drawn. Tracking only — not clinical interpretation.</div>
+        <div id="cmp-pairs"></div>
+        <div id="cmp-changes" style="margin-top:12px"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Main Markers — Apr → Oct on Reference Range</div>
+        <div class="oct-legend" id="cmp-legend"></div>
+        <div class="oct-chart-wrap" id="cmp-chart"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title danger"><span class="dot"></span>Flags — Raise With Doctor</div>
+        <div id="cmp-flags"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title indigo"><span class="dot"></span>April Only — Not Retested In Oct</div>
+        <div id="cmp-aprOnly"></div>
+    </div>
+
+    <div class="hcard">
+        <details class="oct-details">
+            <summary><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block"></span><span id="cmp-details-label">Full comparison</span></summary>
+            <div id="cmp-table"></div>
+        </details>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ TRENDS ═══ -->
+<div id="sec-trend" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Trends — Items In Focus</div>
+        <div class="oct-note">Five draws from the doctor's sheet: 25 Aug 2025, 8 Dec 2025, 31 Mar 2026, 7 Jul 2026, 20 Oct 2026 (spaced by real date). Green band = lab reference range. ● Normal · ▲ Attention · ◆ Urgent, same rules as the Oct Panel tab. Gaps mean the marker was not tested that day. Five points show a pattern at most, never a cause.</div>
+    </div>
+
+    <div id="trend-root"></div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ TARGETS ═══ -->
+<div id="sec-targets" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>12-Week Targets — Jul 2026</div>
+        <div class="goal-row">
+            <div class="gr-label">Weight</div>
+            <div class="gr-track">
+                <div class="gr-from">82.1kg</div>
+                <div class="gr-arrow">→</div>
+                <div class="gr-to">76–78kg</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Body Fat</div>
+            <div class="gr-track">
+                <div class="gr-from">24.4%</div>
+                <div class="gr-arrow">→</div>
+                <div class="gr-to">19–21%</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Visceral Fat</div>
+            <div class="gr-track">
+                <div class="gr-from danger">Rating 15 ⚠️</div>
+                <div class="gr-arrow">→</div>
+                <div class="gr-to warn">≤12 by Jul</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">HbA1c</div>
+            <div class="gr-track">
+                <div class="gr-from danger">6.2% (Oct)</div>
+                <div class="gr-arrow">→</div>
+                <div class="gr-to">≤5.4%</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">BP Systolic</div>
+            <div class="gr-track">
+                <div class="gr-from">up to 141</div>
+                <div class="gr-arrow">→</div>
+                <div class="gr-to">110–120</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Blood Test</div>
+            <div class="gr-track">
+                <div class="gr-from" style="color:var(--accent);font-weight:600;">Latest 20 Oct 2026</div>
+                <div class="gr-arrow"></div>
+                <div class="gr-to" style="color:var(--success)">Done ✓</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title teal"><span class="dot"></span>Ideal Profile — Your Specific Targets</div>
+        <div class="ideal-row">
+            <div class="ir-marker">Muscle Mass</div>
+            <div class="ir-current">58.9kg now</div>
+            <div class="ir-ideal">58–61kg</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">Fat Mass</div>
+            <div class="ir-current">20.0kg now</div>
+            <div class="ir-ideal">14–16kg</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">Waist</div>
+            <div class="ir-current">unknown</div>
+            <div class="ir-ideal">≤90cm</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">TBW %</div>
+            <div class="ir-current">51.8%</div>
+            <div class="ir-ideal">55–60%</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">Testosterone</div>
+            <div class="ir-current">8.5 nmol/L (Oct)</div>
+            <div class="ir-ideal">500–900 ng/dL</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">Vitamin D</div>
+            <div class="ir-current">213 (Jul)</div>
+            <div class="ir-ideal">100–150 nmol/L</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">hsCRP</div>
+            <div class="ir-current">0.6 (Jul)</div>
+            <div class="ir-ideal">≤1.0 mg/L</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">HOMA-IR</div>
+            <div class="ir-current">1.0 (Jul, calc)</div>
+            <div class="ir-ideal">≤1.5</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">TG:HDL Ratio</div>
+            <div class="ir-current">0.33 (Oct, calc)</div>
+            <div class="ir-ideal">≤1.5</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">Homocysteine</div>
+            <div class="ir-current">12 µmol/L (Jul)</div>
+            <div class="ir-ideal">≤8 µmol/L</div>
+        </div>
+        <div class="ideal-row">
+            <div class="ir-marker">IGF-1</div>
+            <div class="ir-current">187 (Jul)</div>
+            <div class="ir-ideal">100–220 ng/mL</div>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Top 3 Priority Focus Areas</div>
+        <div class="flag warn"><strong>① Visceral Fat</strong> — Root cause driving HbA1c, BP, and AF risk simultaneously. RPE 5–6 training + modest caloric deficit + sleep quality. Target: rating 15 → ≤12 by July.</div>
+        <div class="flag ok"><strong>② HbA1c & Insulin Sensitivity</strong> — July blood test checkpoint. Resistance training + post-meal walks + carb timing. Target: ≤5.4% removes pre-diabetic classification.</div>
+        <div class="flag indigo"><strong>③ HPG Axis Recovery</strong> — Testosterone taper protocol active. July panel confirms LH/FSH recovery. Cortisol result will show whether caregiver stress is still suppressing HPG axis.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ BODY COMP ═══ -->
+<div id="sec-body" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>DC-360 Snapshot — Dec 2025</div>
+        <div class="goal-row">
+            <div class="gr-label">Weight</div>
+            <div class="gr-track">
+                <div class="gr-from">82.1kg</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to warn">Over by 2.9kg+</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Body Fat %</div>
+            <div class="gr-track">
+                <div class="gr-from">24.4%</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to warn">Over by 1.4%</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Fat Mass</div>
+            <div class="gr-track">
+                <div class="gr-from">20.0kg</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to warn">Over by 1.5kg</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Muscle Mass</div>
+            <div class="gr-track">
+                <div class="gr-from">58.9kg</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to" style="color:var(--success)">✓ In range</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Visceral Fat</div>
+            <div class="gr-track">
+                <div class="gr-from danger">Rating 15</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to danger">Very High ⚠️</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">Metabolic Age</div>
+            <div class="gr-track">
+                <div class="gr-from">Chron. age 58</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to" style="color:var(--success)">Age 43 ✓</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">TBW</div>
+            <div class="gr-track">
+                <div class="gr-from">42.5kg / 51.8%</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to warn">Under (50–65%)</div>
+            </div>
+        </div>
+        <div class="goal-row">
+            <div class="gr-label">BMR</div>
+            <div class="gr-track">
+                <div class="gr-from">1726 kcal</div>
+                <div class="gr-arrow">·</div>
+                <div class="gr-to">Protect muscle</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title teal"><span class="dot"></span>Composition History</div>
+        <div style="overflow-x:auto">
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Muscle</th>
+                    <th>Fat %</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="current">
+                    <td>Dec 2025</td>
+                    <td>82.1</td>
+                    <td>58.9</td>
+                    <td class="val-warn">24.4</td>
+                </tr>
+                <tr>
+                    <td>Sep 2025</td>
+                    <td>81.8</td>
+                    <td>57.8</td>
+                    <td class="val-warn">25.4</td>
+                </tr>
+                <tr>
+                    <td>Aug 2025</td>
+                    <td>81.6</td>
+                    <td>57.2</td>
+                    <td class="val-bad">26.1</td>
+                </tr>
+                <tr>
+                    <td>Feb 2025</td>
+                    <td>79.5</td>
+                    <td>57.6</td>
+                    <td>23.6</td>
+                </tr>
+                <tr>
+                    <td>Dec 2024</td>
+                    <td>79.7</td>
+                    <td>58.1</td>
+                    <td>23.1</td>
+                </tr>
+                <tr>
+                    <td>Oct 2024</td>
+                    <td>78.3</td>
+                    <td>56.1</td>
+                    <td>24.4</td>
+                </tr>
+                <tr class="best">
+                    <td>Sep 2024 ★</td>
+                    <td>77.8</td>
+                    <td>57.6</td>
+                    <td>22.0</td>
+                </tr>
+                <tr>
+                    <td>Jul 2024</td>
+                    <td>80.6</td>
+                    <td>57.8</td>
+                    <td>24.3</td>
+                </tr>
+                <tr>
+                    <td>Jun 2024</td>
+                    <td>81.8</td>
+                    <td>58.3</td>
+                    <td>24.8</td>
+                </tr>
+                <tr>
+                    <td>Initial</td>
+                    <td>84.8</td>
+                    <td>58.9</td>
+                    <td class="val-bad">26.8</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="flag ok" style="margin-top:12px;">★ Sep 2024 best achieved <em>during</em> caregiver period. With stress removed + structured programme, returning to and surpassing this is the expected outcome.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ SUPPS ═══ -->
+<div id="sec-supps" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Daily Supplement Stack</div>
+
+        <div class="supp-time">Morning</div>
+        <div class="supp-row">
+            <span>Testosterone cream — 0.5ml taper protocol<br><span style="font-size:10px;color:var(--text-dim)">100mg/30ml · 1.67mg applied · HPG axis recovery</span></span>
+            <span class="stag daily">Daily</span>
+        </div>
+        <div class="supp-row">
+            <span>Creatine — 5g</span>
+            <span class="stag daily">Daily</span>
+        </div>
+        <div class="supp-row">
+            <span>Celtic sea salt — pinch in 2–3L water</span>
+            <span class="stag daily">Daily</span>
+        </div>
+
+        <div class="supp-time">After Breakfast</div>
+        <div class="supp-row">
+            <span>Vins AMC — 2 caps<br><span style="font-size:10px;color:var(--text-dim)">Wild Amla · Organic Turmeric · Mountain Salt · inflammation · lipid &amp; glucose support</span></span>
+            <span class="stag daily">Daily</span>
+        </div>
+        <div class="supp-row">
+            <span>SAMe (S-Adenosyl Methionine) — 1 cap<br><span style="font-size:10px;color:var(--text-dim)">Methylation · liver support · note: liver cysts found Jun 2026 — flag to functional medicine doctor</span></span>
+            <span class="stag daily">Daily</span>
+        </div>
+
+        <div class="supp-time">After Lunch</div>
+        <div class="supp-row">
+            <span>Calcium D-Glucarate — 1x<br><span style="font-size:10px;color:var(--text-dim)">Supports E2 clearance · finish supply then withhold</span></span>
+            <span class="stag finish">Finish first</span>
+        </div>
+
+        <div class="supp-time">After Dinner</div>
+        <div class="supp-row">
+            <span>Vins AMC — 2 caps<br><span style="font-size:10px;color:var(--text-dim)">Wild Amla · Organic Turmeric · Mountain Salt · evening anti-inflammatory dose</span></span>
+            <span class="stag daily">Daily</span>
+        </div>
+
+        <div class="supp-time">Night</div>
+        <div class="supp-row">
+            <span>Vitamin B6</span>
+            <span class="stag altday">Alt day</span>
+        </div>
+
+        <div class="supp-time">Weekly Max</div>
+        <div class="supp-row">
+            <span>Commercial electrolytes ⚠️ AF risk</span>
+            <span class="stag finish">1× max</span>
+        </div>
+
+        <div class="supp-time">Conditional</div>
+        <div class="supp-row">
+            <span>Saw Palmetto — take randomly until finished</span>
+            <span class="stag finish">Then withhold</span>
+        </div>
+        <div class="supp-row">
+            <span>Q-Zinc — skin repair, if no zinc active</span>
+            <span class="stag altday">Alt day</span>
+        </div>
+        <div class="supp-row">
+            <span>LAC Joint Protect</span>
+            <span class="stag withhold">Withhold</span>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Supplement Notes</div>
+        <div class="flag info">Calcium D-Glucarate supports oestradiol clearance via glucuronidation — directly relevant on testosterone taper as T aromatises to E2. Oct E2 was 65 pmol/L (lab range 41–159).</div>
+        <div class="flag ok" style="margin-top:8px"><strong>Vins AMC (Amla + Turmeric + Mountain Salt):</strong> Amla supports lipid and glucose management — directly relevant to July panel. Turmeric supports hsCRP reduction. Mountain Salt described by manufacturer as supporting BP regulation and heart rhythm — mention to cardiologist at June review. 4 caps/day split breakfast and dinner.</div>
+        <div class="flag info" style="margin-top:8px"><strong>SAMe:</strong> Supports methylation and liver detox pathways. Monitor for mood changes at initiation (rare but documented). Note: liver cysts found on ultrasound Jun 2026 — flag hepatic supplement load to functional medicine doctor.</div>
+        <div class="flag indigo" style="margin-top:8px">Q-Zinc: alternate day dosing avoids copper depletion from long-term daily use. Add serum zinc to July panel request if possible.</div>
+        <div class="flag warn" style="margin-top:8px">⚠️ AF boundary: commercial electrolytes once weekly maximum. Celtic sea salt in water is the daily baseline — not commercial products.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ SHEET ═══ -->
+<div id="sec-panel" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Doctor's Sheet — Aug 2025 to Oct 2026</div>
+        <div class="oct-note" style="margin-bottom:10px">Transcribed from the doctor's printed sheet (5 draws). <strong style="color:var(--danger)">Red</strong> = printed red on the sheet. Swipe sideways to see all columns. Tracking only — not clinical interpretation.</div>
+        <div class="sh-scroll" id="sheet-table"></div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title indigo"><span class="dot"></span>Notes On The Sheet</div>
+        <div id="sheet-notes"></div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ CARDIAC ═══ -->
+<div id="sec-cardiac" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title danger"><span class="dot"></span>Cardiology Protocol</div>
+        <div class="flag ok">✅ Cardiologist approved permanent Concor stop (5 Jun 2026). 21.5 tablets × 2.5mg ÷ 1.25mg/day = 43 days remaining. Final dose ~18 Jul 2026.</div>
+        <div class="flag info" style="margin-top:8px">Bisoprolol 1.25mg daily — drawdown continues until ~18 Jul. RPE ceiling ≤6–7 hard limit remains in effect until final dose taken.</div>
+        <div class="flag info" style="margin-top:8px">Post-discontinuation: stress test September 2026 to confirm aerobic capacity ceiling. RPE ceiling review after stress test result.</div>
+        <div class="flag warn" style="margin-top:8px">⚠️ AF boundary: commercial electrolytes once weekly max. Celtic sea salt in water only beyond that. AF protocol unchanged.</div>
+        <div class="flag ok" style="margin-top:8px">CHAD score: 0 — most favourable AF risk profile possible. No recurrence since Sep 2024.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title success"><span class="dot"></span>Concor Drawdown — Approved Stop</div>
+        <div class="flag ok">✅ Cardiologist ECG review 5 Jun 2026 — findings normal. Permanent stop approved.</div>
+        <div class="flag info" style="margin-top:6px">Remaining tablets: 21.5 × 2.5mg ÷ 1.25mg daily = 43 days. Complete course to avoid waste. Final dose ~18 Jul 2026.</div>
+        <div class="flag info" style="margin-top:6px">All bisoprolol training constraints (RPE ≤6–7, HR signal unreliable, MRT HR cap) remain in force until final dose. Do not pre-empt the drawdown.</div>
+        <div class="flag warn" style="margin-top:6px">⚠️ Expect resting HR to rise 8–15 BPM over 2–4 weeks after final dose. Log the shift.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title success"><span class="dot"></span>Recovery & Cleared Protocols</div>
+        <div class="flag ok">✅ FIR Sauna — 20 min, 58–60°C, Sundays. Cleared by functional medicine doctor. No syncope since 2024.</div>
+        <div class="flag ok" style="margin-top:6px">✅ Electrolytes well-managed. Celtic sea salt protocol stable.</div>
+        <div class="flag warn" style="margin-top:6px">⚠️ Vasovagal history — 3 syncope episodes early 2023, all heat-triggered, none since. Avoid hot baths, direct afternoon sun, training in poor ventilation.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>AF Context</div>
+        <div class="flag info">AF episode September 2024. One-year anniversary coming Sep 2025. No recurrence. Managing electrolytes is the primary protective factor.</div>
+        <div class="flag indigo" style="margin-top:6px">Caregiver stress (1.5 yrs, Oct 2023 – Oct 2024) was a likely contributing factor to the AF episode — chronic psychological stress is a documented independent AF trigger. Stress load is now removed.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Ultrasound Finding — 5 Jun 2026</div>
+        <div class="flag warn">Multiple liver cysts, both lobes, up to 4.5cm. All other findings normal (gallbladder, kidneys, spleen, pancreas, bladder, prostate, aorta).</div>
+        <div class="flag info" style="margin-top:6px">No direct training restriction. Simple hepatic cysts are structurally inert under normal training loads.</div>
+        <div class="flag warn" style="margin-top:6px">⚠️ Flag to functional medicine doctor at next consult — hepatic supplement load: SAMe, Calcium D-Glucarate, DHEA, Amla all have hepatic processing involvement. Provide imaging report before July panel.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ WEIGHT ═══ -->
+<div id="sec-weight" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Log Today's Weight</div>
+        <div class="wt-entry-row">
+            <input class="wt-input" id="wtInput" type="number" step="0.1" min="60" max="120" placeholder="83.8" inputmode="decimal">
+            <button class="wt-btn" onclick="wtAddEntry()">Log</button>
+        </div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:-8px;margin-bottom:4px;">Morning weight · post-toilet · pre-food · kg</div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="wt-stats" id="wtStats">
+        <div class="wt-stat">
+            <span class="wt-stat-val" id="wtStatCurrent" style="color:var(--accent)">—</span>
+            <span class="wt-stat-label">7-day avg</span>
+        </div>
+        <div class="wt-stat">
+            <span class="wt-stat-val" id="wtStatChange" style="color:var(--text-dim)">—</span>
+            <span class="wt-stat-label">vs baseline</span>
+        </div>
+        <div class="wt-stat">
+            <span class="wt-stat-val" id="wtStatRate" style="color:var(--text-dim)">—</span>
+            <span class="wt-stat-label">kg/week</span>
+        </div>
+    </div>
+
+    <!-- Projection card -->
+    <div class="wt-projection" id="wtProjection" style="display:none">
+        <div class="wt-proj-title">Projection to 7 July</div>
+        <div class="wt-proj-row">
+            <span class="wt-proj-label">Current 7-day avg</span>
+            <span class="wt-proj-val" id="wpCurrent">—</span>
+        </div>
+        <div class="wt-proj-row">
+            <span class="wt-proj-label">Rate (kg/week)</span>
+            <span class="wt-proj-val" id="wpRate">—</span>
+        </div>
+        <div class="wt-proj-row">
+            <span class="wt-proj-label">Projected 7 Jul</span>
+            <span class="wt-proj-val" id="wpJuly">—</span>
+        </div>
+        <div class="wt-proj-row">
+            <span class="wt-proj-label">Realistic target</span>
+            <span class="wt-proj-val" style="color:var(--teal)">79–80kg</span>
+        </div>
+        <div class="wt-proj-row">
+            <span class="wt-proj-label">Stretch target</span>
+            <span class="wt-proj-val" style="color:var(--amber)">77kg (Aug)</span>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="wt-chart-wrap" id="wtChartWrap" style="display:none">
+        <div class="wt-chart-title">Weight trend</div>
+        <div class="wt-svg-wrap" id="wtChartSvg"></div>
+    </div>
+
+    <!-- Log list -->
+    <div class="hcard">
+        <div class="hcard-title teal"><span class="dot"></span>Weight Log</div>
+        <div class="wt-log-list" id="wtLogList">
+            <div class="wt-empty">No entries yet.<br>Log your morning weight above to start tracking.</div>
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;" id="wtClearWrap" style="display:none">
+            <button class="wt-btn danger-btn" onclick="wtClearAll()">Clear all data</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ── KL TIME ─────────────────────────────────────────────────────────
+function getKLNow() {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false,
+        weekday: 'short'
+    });
+    const parts = fmt.formatToParts(now);
+    const p = {};
+    parts.forEach(({ type, value }) => { p[type] = value; });
+    const weekdayMap = { Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6, Sun:0 };
+    return {
+        year: parseInt(p.year),
+        month: parseInt(p.month) - 1,
+        date: parseInt(p.day),
+        dow: weekdayMap[p.weekday] ?? new Date().getDay(),
+        hours: parseInt(p.hour),
+        minutes: parseInt(p.minute)
+    };
+}
+
+function buildHeader() {
+    const kl = getKLNow();
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const h = kl.hours, m = kl.minutes;
+    const ampm = h >= 12 ? 'pm' : 'am';
+    const h12 = h % 12 || 12;
+    const mStr = String(m).padStart(2,'0');
+    const el = document.getElementById('klDate');
+    if (el) el.innerHTML = `<strong>${days[kl.dow]}</strong><br>${kl.date} ${months[kl.month]} ${kl.year}<br>${h12}:${mStr}${ampm} MYT`;
+}
+
+function buildCountdown() {
+    const kl = getKLNow();
+    // Last panel: 20 Oct 2026
+    const last = new Date(Date.UTC(2026, 9, 20));
+    const today = new Date(Date.UTC(kl.year, kl.month, kl.date));
+    const diff = Math.max(0, Math.round((today - last) / 86400000));
+    const el = document.getElementById('daysToJuly');
+    if (el) el.textContent = diff;
+}
+
+// ── MONTHLY BANNER ───────────────────────────────────────────────────
+const MONTHLY_DATA = {
+    4: { title: 'April — Restart Month', msg: 'Programme begins. 3 gym sessions minimum. Every session writes into the 7 July blood test.', color: 'var(--accent)' },
+    5: { title: 'May — Build Consistency', msg: 'Target 1–2kg down from April. Cardiology review coming in June — consistent training is your strongest argument for bisoprolol taper.', color: 'var(--accent)' },
+    6: { title: 'June — Cardiology Month', msg: 'Concor stop approved 5 Jun. 43-day drawdown — final dose ~18 Jul. RPE ≤6–7 ceiling remains until then. Liver cysts found on ultrasound — flag supplement load to functional medicine doctor before July panel.', color: 'var(--amber)' },
+    7: { title: 'July — Blood Test Month', msg: '7 July full panel. Priority markers: haematocrit, HOMA-IR, hsCRP, cortisol, LH/FSH. Target HbA1c ≤5.4%. Target weight 76–78kg.', color: 'var(--amber)' },
+    8: { title: 'August — Review & Reset', msg: 'Review July blood results with functional medicine doctor. Bisoprolol final dose ~18 Jul — HR signal now reliable. Monitor resting HR rise (8–15 BPM expected). Intensity ceiling review after September stress test.', color: 'var(--success)' },
+    9: { title: 'September — AF Anniversary', msg: 'AF episode September 2024 — two years on. No recurrence. Maintain Celtic sea salt protocol. Do not over-supplement electrolytes.', color: 'var(--danger)' },
+    10: { title: 'October — Panel Review', msg: 'Oct blood panel is in (report printed 21 Oct). HbA1c 6.2%, chloride, LDL-C, red-cell indices and testosterone are flagged — see the Oct Panel tab; the Trends and Sheet tabs cover Aug 2025 – Oct 2026. Raise with your doctor.', color: 'var(--amber)' }
+};
+
+function buildMonthBanner() {
+    const kl = getKLNow();
+    const data = MONTHLY_DATA[kl.month + 1];
+    const el = document.getElementById('month-banner-container');
+    if (!el || !data) return;
+    el.innerHTML =
+        '<div class="month-banner" style="background:' + data.color.replace(')', ',0.08)').replace('var(', 'rgba(').replace('--accent', '56,189,248').replace('--amber', '251,191,36').replace('--success', '52,211,153').replace('--danger', '248,113,113') + ';border-color:' + data.color + ';margin-bottom:12px">' +
+        '<div style="font-family:\'DM Mono\',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:' + data.color + ';font-weight:500;margin-bottom:5px">This Month</div>' +
+        '<div style="font-family:\'Syne\',sans-serif;font-size:15px;font-weight:800;margin-bottom:5px">' + data.title + '</div>' +
+        '<div style="font-size:12px;color:var(--text-dim);line-height:1.6">' + data.msg + '</div>' +
+        '</div>';
+}
+
+// ── DAILY FOCUS CARD ─────────────────────────────────────────────────
+// Mon/Thu → 0 Visceral, Tue/Fri → 1 HbA1c, Wed/Sat/Sun → 2 HPG
+const DOW_FOCUS = { 0:2, 1:0, 2:1, 3:2, 4:0, 5:1, 6:2 };
+
+const FOCUS = [
+    {
+        cls: 'f-visceral',
+        color: 'var(--amber)',
+        colorHex: '#fbbf24',
+        num: '1',
+        eyebrow: 'Priority 1 · Root Cause',
+        title: 'Visceral Fat Reduction',
+        subtitle: 'Rating 15 is driving your HbA1c, BP, and AF risk simultaneously. The highest-leverage target in your profile.',
+        metrics: [
+            { val: 'VF 15', label: 'Visceral', target: 'Target ≤12', color: 'var(--danger)' },
+            { val: '20kg', label: 'Fat Mass', target: 'Target 14–16kg', color: 'var(--amber)' },
+            { val: '24.4%', label: 'Body Fat', target: 'Target 19–21%', color: 'var(--amber)' }
+        ],
+        actions: [
+            { icon: '🏃', text: '<strong>RPE 5–6 is optimal</strong> for visceral fat — not high intensity. Rower, treadmill walks, BJJ coaching load are in exactly the right zone.' },
+            { icon: '🚶', text: '<strong>10-min walk after lunch</strong> — highest evidence-to-effort intervention. Produces measurable acute glucose reduction.' },
+            { icon: '😴', text: '<strong>Sleep quality is a training input.</strong> Cortisol from poor sleep deposits visceral fat directly. Protect sleep the same way you protect sessions.' },
+            { icon: '🍽️', text: '<strong>300–400 kcal modest deficit</strong> — not aggressive restriction. Protect 58.9kg muscle mass; it drives your 1726 kcal BMR.' }
+        ]
+    },
+    {
+        cls: 'f-hba1c',
+        color: 'var(--teal)',
+        colorHex: '#2dd4bf',
+        num: '2',
+        eyebrow: 'Priority 2 · Borderline HbA1c',
+        title: 'HbA1c & Insulin Sensitivity',
+        subtitle: 'Five readings since Aug 2025 sit between 5.6% and 6.2% while fasting glucose stays 4.8–5.1. Target: get out of the pre-diabetic band, and confirm the number is reliable for you (thalassaemia trait).',
+        metrics: [
+            { val: '6.2', label: 'HbA1c % Oct', target: 'Target ≤5.4%', color: 'var(--danger)' },
+            { val: '141', label: 'BP Sys', target: 'Target 110–120', color: 'var(--amber)' },
+            { val: '20 Oct', label: 'Last panel', target: 'See Trends tab', color: 'var(--accent)' }
+        ],
+        actions: [
+            { icon: '🏋️', text: '<strong>Resistance training beats cardio alone</strong> for HbA1c. TriCon and MRT drive glucose into muscle independent of insulin. Every session counts.' },
+            { icon: '🚶', text: '<strong>Post-meal walk 10 min</strong> — measurable acute glucose reduction. No equipment. Highest evidence-to-effort ratio available to you.' },
+            { icon: '🍚', text: '<strong>Front-load carbohydrates</strong> earlier in the day. Reduce at dinner. More impact on fasting glucose and HbA1c than total quantity.' },
+            { icon: '🩸', text: '<strong>HOMA-IR ≈ 1.0 (Jul 2026), 1.16 (Dec 2025)</strong> — calculated as (glucose × insulin) ÷ 22.5 from the doctor sheet; both inside your ≤1.5 target while HbA1c is borderline. Worth raising with the doctor.' }
+        ]
+    },
+    {
+        cls: 'f-trt',
+        color: 'var(--indigo)',
+        colorHex: '#818cf8',
+        num: '3',
+        eyebrow: 'Priority 3 · HPG Axis Recovery',
+        title: 'Testosterone Taper & HPG Recovery',
+        subtitle: 'Low-dose taper protocol (1.67mg/day applied) — goal is HPG axis restart, not replacement. Your body resuming endogenous production independently.',
+        metrics: [
+            { val: 'Taper', label: 'Protocol', target: '1.67mg/day', color: 'var(--indigo)' },
+            { val: '58.9kg', label: 'Muscle', target: 'Held by BJJ ✓', color: 'var(--success)' },
+            { val: 'Age 43', label: 'Metabolic', target: 'Target 38–42', color: 'var(--success)' }
+        ],
+        actions: [
+            { icon: '✅', text: '<strong>Cardiology review completed 5 Jun 2026</strong> — Concor stop approved. Haematocrit was 0.45 L/L on 20 Oct (in range).' },
+            { icon: '🧪', text: '<strong>LH and FSH are not on the doctor sheet</strong> — ask for them with the next panel. Testosterone: 29.7 (Aug 2025) → 10.2 (Jul 2026) → 8.5 nmol/L (Oct 2026).' },
+            { icon: '📊', text: '<strong>Cortisol 411 (Aug 2025) / 398 (Jul 2026) and DHEA 6.64 / 5.95</strong> are on the sheet. No cortisol range is printed; DHEA is inside 2.41–11.60.' },
+            { icon: '🌿', text: '<strong>Calcium D-Glucarate supports E2 clearance</strong> — T aromatises to oestradiol even at taper dose. Oct E2 was 65 pmol/L (lab range 41–159).' }
+        ]
+    }
+];
+
+let currentFocus = 0;
+
+function buildFocusCard() {
+    const kl = getKLNow();
+    currentFocus = DOW_FOCUS[kl.dow];
+    renderFocus(currentFocus);
+}
+
+function renderFocus(idx) {
+    const f = FOCUS[idx];
+    const metricsHTML = f.metrics.map(m =>
+        '<div class="fc-metric">' +
+        '<span class="fc-metric-val" style="color:' + m.color + '">' + m.val + '</span>' +
+        '<span class="fc-metric-label">' + m.label + '</span>' +
+        '<span class="fc-metric-target">' + m.target + '</span>' +
+        '</div>'
+    ).join('');
+
+    const actionsHTML = f.actions.map(a =>
+        '<div class="fc-action"><span class="fc-icon">' + a.icon + '</span><span class="fc-text">' + a.text + '</span></div>'
+    ).join('');
+
+    const pipsHTML = FOCUS.map((_, i) =>
+        '<div class="fc-pip' + (i === idx ? ' active' : '') + '" style="' + (i === idx ? 'background:' + f.colorHex : '') + '"></div>'
+    ).join('');
+
+    document.getElementById('focus-card-container').innerHTML =
+        '<div class="focus-card ' + f.cls + '">' +
+        '<div class="fc-num">' + f.num + '</div>' +
+        '<div class="fc-eyebrow" style="color:' + f.color + '"><span class="fc-dot" style="background:' + f.color + '"></span>' + f.eyebrow + '</div>' +
+        '<div class="fc-title">' + f.title + '</div>' +
+        '<div class="fc-subtitle">' + f.subtitle + '</div>' +
+        '<div class="fc-metrics">' + metricsHTML + '</div>' +
+        '<div class="fc-actions">' + actionsHTML + '</div>' +
+        '<div class="fc-footer">' +
+        '<button class="fc-btn" onclick="shiftFocus(-1)">← Prev</button>' +
+        '<div class="fc-pips">' + pipsHTML + '</div>' +
+        '<button class="fc-btn" onclick="shiftFocus(1)">Next →</button>' +
+        '</div>' +
+        '</div>';
+}
+
+function shiftFocus(dir) {
+    currentFocus = (currentFocus + dir + FOCUS.length) % FOCUS.length;
+    renderFocus(currentFocus);
+}
+
+// ── OCT 2026 BLOOD PANEL ─────────────────────────────────────────────
+// st: N normal · A attention · U urgent · X not scored (not calculable)
+// c: 1 = plotted in the main-marker chart; b = shaded reference band [lo, hi]; ax = chart axis [min, max]
+const OCT_ROWS = [
+    // Glycaemic
+    { g:'Glycaemic', n:'HbA1c', v:6.2, u:'%', ref:'&lt;5.7 normal · 5.7–6.2 pre-diabetes · ≥6.3 T2DM', st:'U', c:1, b:[4.0,5.7], ax:[4.0,7.0] },
+    { g:'Glycaemic', n:'Fasting glucose', v:4.8, u:'mmol/L', ref:'3.9–6.0', st:'N', c:1, b:[3.9,6.0], ax:[3.0,7.5] },
+    // Lipids
+    { g:'Lipids', n:'LDL-C', v:3.03, u:'mmol/L', ref:'&lt;2.60', st:'A', c:1, b:[0,2.6], ax:[0,4.5] },
+    { g:'Lipids', n:'Non-HDL', v:3.29, u:'mmol/L', ref:'&lt;3.40', st:'N', c:1, b:[0,3.4], ax:[0,4.5] },
+    { g:'Lipids', n:'Total chol', v:5.0, u:'mmol/L', ref:'&lt;5.2', st:'N', c:1, b:[0,5.2], ax:[0,6.5] },
+    { g:'Lipids', n:'Triglyceride', v:0.56, u:'mmol/L', ref:'&lt;1.70', st:'N', c:1, b:[0,1.7], ax:[0,2.5] },
+    { g:'Lipids', n:'HDL-C', v:1.71, u:'mmol/L', ref:'&gt;1.00', st:'N', c:1, b:[1.0,2.5], ax:[0,2.5] },
+    { g:'Lipids', n:'TG:HDL (calculated)', v:0.33, u:'ratio', ref:'≤1.5 dashboard target', st:'N', c:0 },
+    { g:'Lipids', n:'Total chol / HDL', v:2.9, u:'ratio', ref:'&lt;4.5 (men)', st:'N', c:0 },
+    { g:'Lipids', n:'LDL / HDL', v:1.77, u:'ratio', ref:'&lt;3.0 (men)', st:'N', c:0 },
+    // Electrolytes
+    { g:'Electrolytes', n:'Chloride', v:93, u:'mmol/L', ref:'95–110', st:'A', c:1, b:[95,110], ax:[85,112] },
+    { g:'Electrolytes', n:'Sodium', v:137, u:'mmol/L', ref:'135–145', st:'N', c:1, b:[135,145], ax:[128,148] },
+    { g:'Electrolytes', n:'Potassium', v:4.5, u:'mmol/L', ref:'3.5–5.1', st:'N', c:1, b:[3.5,5.1], ax:[3.0,6.0] },
+    // Renal
+    { g:'Renal', n:'eGFR', v:71, u:'mL/min', ref:'60–89 mildly decreased · ≥90 normal', st:'A', c:1, b:[90,120], ax:[40,120] },
+    { g:'Renal', n:'Creatinine', v:105, u:'µmol/L', ref:'50–116', st:'N', c:1, b:[50,116], ax:[30,140] },
+    { g:'Renal', n:'Urea', v:5.9, u:'mmol/L', ref:'2.5–8.5', st:'N', c:0 },
+    { g:'Renal', n:'Uric acid', v:0.36, u:'mmol/L', ref:'0.18–0.47', st:'N', c:0 },
+    { g:'Renal', n:'Calcium', v:2.28, u:'mmol/L', ref:'2.10–2.55', st:'N', c:0 },
+    { g:'Renal', n:'Corrected calcium', v:2.26, u:'mmol/L', ref:'2.10–2.55', st:'N', c:0 },
+    { g:'Renal', n:'Phosphate', v:1.14, u:'mmol/L', ref:'0.65–1.45', st:'N', c:0 },
+    // Liver
+    { g:'Liver', n:'ALT', v:32, u:'U/L', ref:'&lt;51', st:'N', c:1, b:[0,51], ax:[0,70] },
+    { g:'Liver', n:'AST', v:24, u:'U/L', ref:'&lt;41', st:'N', c:1, b:[0,41], ax:[0,60] },
+    { g:'Liver', n:'GGT', v:22, u:'U/L', ref:'&lt;51', st:'N', c:0 },
+    { g:'Liver', n:'Alk phosphatase', v:64, u:'U/L', ref:'30–150', st:'N', c:0 },
+    { g:'Liver', n:'Total bilirubin', v:8.1, u:'µmol/L', ref:'&lt;21.0', st:'N', c:0 },
+    { g:'Liver', n:'Albumin', v:44, u:'g/L', ref:'35–50', st:'N', c:0 },
+    { g:'Liver', n:'Total protein', v:65, u:'g/L', ref:'60–82', st:'N', c:0 },
+    { g:'Liver', n:'Globulin', v:21, u:'g/L', ref:'20–39', st:'N', c:0 },
+    { g:'Liver', n:'Albumin/globulin', v:2.1, u:'ratio', ref:'1.0–2.5', st:'N', c:0 },
+    // Hormones & thyroid
+    { g:'Hormones & thyroid', n:'Testosterone', v:8.5, u:'nmol/L', ref:'6.6–25.7', st:'A', c:1, b:[6.6,25.7], ax:[0,30] },
+    { g:'Hormones & thyroid', n:'Free androgen idx', v:18.2, u:'%', ref:'18.0–210.0', st:'A', c:1, b:[18,60], ax:[0,60] },
+    { g:'Hormones & thyroid', n:'SHBG', v:46.7, u:'nmol/L', ref:'20.6–76.7', st:'N', c:1, b:[20.6,76.7], ax:[0,90] },
+    { g:'Hormones & thyroid', n:'Oestradiol', v:65, u:'pmol/L', ref:'41–159', st:'N', c:1, b:[41,159], ax:[0,180] },
+    { g:'Hormones & thyroid', n:'TSH', v:3.5, u:'mIU/L', ref:'0.400–4.700', st:'N', c:1, b:[0.4,4.7], ax:[0,6] },
+    { g:'Hormones & thyroid', n:'Free T4', v:17.1, u:'pmol/L', ref:'9.0–25.0', st:'N', c:0 },
+    { g:'Hormones & thyroid', n:'Free T3', v:4.7, u:'pmol/L', ref:'3.5–6.5', st:'N', c:0 },
+    // Haematology
+    { g:'Haematology', n:'Haemoglobin', v:139, u:'g/L', ref:'130–170', st:'N', c:1, b:[130,170], ax:[100,190] },
+    { g:'Haematology', n:'RBC', v:6.34, u:'x10¹²/L', ref:'4.60–6.10', st:'A', c:1, b:[4.6,6.1], ax:[3.5,7.5] },
+    { g:'Haematology', n:'Haematocrit (PCV)', v:0.45, u:'L/L', ref:'0.40–0.50', st:'N', c:1, b:[0.40,0.50], ax:[0.30,0.60] },
+    { g:'Haematology', n:'MCV', v:71, u:'fL', ref:'80–100', st:'A', c:1, b:[80,100], ax:[55,110] },
+    { g:'Haematology', n:'MCH', v:22, u:'pg', ref:'27–32', st:'A', c:0 },
+    { g:'Haematology', n:'MCHC', v:308, u:'g/L', ref:'300–350', st:'N', c:0 },
+    { g:'Haematology', n:'RDW', v:17.2, u:'%', ref:'11.0–15.0', st:'A', c:1, b:[11,15], ax:[9,20] },
+    { g:'Haematology', n:'White cell count', v:4.6, u:'x10⁹/L', ref:'4.0–10.0', st:'N', c:0 },
+    { g:'Haematology', n:'Neutrophils (abs)', v:2.0, u:'x10⁹/L', ref:'2.0–7.0', st:'N', c:0 },
+    { g:'Haematology', n:'Lymphocytes (abs)', v:1.7, u:'x10⁹/L', ref:'1.0–4.0', st:'N', c:0 },
+    { g:'Haematology', n:'Monocytes (abs)', v:0.6, u:'x10⁹/L', ref:'0.2–1.0', st:'N', c:0 },
+    { g:'Haematology', n:'Eosinophils (abs)', v:0.23, u:'x10⁹/L', ref:'0.02–0.50', st:'N', c:0 },
+    { g:'Haematology', n:'Basophils (abs)', v:0.05, u:'x10⁹/L', ref:'0.00–0.10', st:'N', c:0 },
+    { g:'Haematology', n:'Platelets', v:307, u:'x10⁹/L', ref:'150–410', st:'N', c:0 },
+    { g:'Haematology', n:'MPV', v:9.9, u:'fL', ref:'8.82–12.00', st:'N', c:0 },
+    { g:'Haematology', n:'PDW', v:11.8, u:'fL', ref:'9.22–15.41', st:'N', c:0 },
+    // Urine
+    { g:'Urine', n:'Urine FEME (all fields)', v:'Normal', u:'', ref:'dipstick + microscopy: no abnormality', st:'N', c:0 },
+    { g:'Urine', n:'Urine albumin', v:'&lt;3.0', u:'mg/L', ref:'&lt;20.1', st:'N', c:0 },
+    { g:'Urine', n:'Urine creatinine', v:3.70, u:'mmol/L', ref:'4.00–25.00', st:'A', c:0 },
+    { g:'Urine', n:'Albumin:creatinine ratio', v:'n/a', u:'', ref:'not calculable (lab note)', st:'X', c:0 }
+];
+
+const OCT_STATUS = {
+    N: { label:'Normal',    color:'var(--success)', glyph:'●' },
+    A: { label:'Attention', color:'var(--amber)',   glyph:'▲' },
+    U: { label:'Urgent',    color:'var(--danger)',  glyph:'◆' },
+    X: { label:'Not scored', color:'var(--text-dim)', glyph:'–' }
+};
+
+const OCT_FLAGS = [
+    { cls:'danger', t:'<strong>HbA1c 6.2%</strong> — top of the lab\'s 5.7–6.2% pre-diabetes band, one step below the ≥6.3% T2DM threshold. The lab recommends an OGTT for this range. Fasting glucose is 4.8 mmol/L (in range). The doctor sheet lists five HbA1c readings since Aug 2025 (6.1, 5.6, 5.8, 5.9, 6.2%) with fasting glucose 4.8–5.1 each time — see the Trends tab.' },
+    { cls:'warn', t:'<strong>Chloride 93 mmol/L (low)</strong> — cardiac-adjacent: relevant to the AF / electrolyte protocol. Sodium 137 and potassium 4.5 are in range. Raise with the functional medicine doctor and cardiologist; no protocol change made here.' },
+    { cls:'warn', t:'<strong>LDL-C 3.03 mmol/L</strong> — above the lab\'s &lt;2.60 flag. The lab\'s target depends on CV risk category (low &lt;3.0, moderate &lt;2.6); no category is assigned here. Total chol 5.0, non-HDL 3.29, triglyceride 0.56 and HDL 1.71 are in range. Cardiac-adjacent — doctor to interpret.' },
+    { cls:'warn', t:'<strong>Red-cell indices</strong> — RBC 6.34 (high), MCV 71 (low), MCH 22 (low), RDW 17.2 (high). Haemoglobin 139, haematocrit 0.45 and MCHC 308 are in range. Ferritin is not in this report; the doctor sheet lists 75 (Dec 2025) and 94 (Jul 2026), no range printed. Raise with doctor.' },
+    { cls:'warn', t:'<strong>Testosterone 8.5 nmol/L and free androgen index 18.2%</strong> — both inside the lab range but at the lower edge (FAI lower limit is 18.0). The 500–900 ng/dL target on this dashboard is roughly 17–31 nmol/L (approximate conversion). SHBG 46.7 and oestradiol 65 pmol/L are in range. LH/FSH not in this report. Taper context — doctor.' },
+    { cls:'warn', t:'<strong>Kidney markers</strong> — eGFR 71 (lab: normal or mildly decreased; ≥90 is normal), creatinine 105 µmol/L in range. Daily creatine is known to raise serum creatinine — verify with doctor. Urine creatinine 3.70 mmol/L is low, so the albumin:creatinine ratio could not be calculated; the lab suggests a repeat first-morning urine if clinically indicated. Urine albumin &lt;3.0 mg/L.' }
+];
+
+// ── APRIL 2026 PANEL (report printed 1 Apr 2026) ─────────────────────
+// [value, status] keyed by row name; DEC = display decimals
+const APR = {
+    'HbA1c':[5.8,'A'], 'Fasting glucose':[4.8,'N'],
+    'LDL-C':[3.07,'A'], 'Non-HDL':[3.30,'N'], 'Total chol':[5.0,'N'], 'Triglyceride':[0.51,'N'], 'HDL-C':[1.70,'N'],
+    'TG:HDL (calculated)':[0.30,'N'], 'Total chol / HDL':[2.9,'N'], 'LDL / HDL':[1.81,'N'],
+    'Chloride':[93,'A'], 'Sodium':[135,'N'], 'Potassium':[4.4,'N'],
+    'eGFR':[77,'A'], 'Creatinine':[98,'N'], 'Urea':[5.0,'N'], 'Uric acid':[0.36,'N'], 'Calcium':[2.22,'N'], 'Corrected calcium':[2.18,'N'], 'Phosphate':[0.97,'N'],
+    'ALT':[28,'N'], 'AST':[26,'N'], 'GGT':[20,'N'], 'Alk phosphatase':[56,'N'], 'Total bilirubin':[12.2,'N'], 'Albumin':[45,'N'], 'Total protein':[67,'N'], 'Globulin':[22,'N'], 'Albumin/globulin':[2.0,'N'],
+    'Free T4':[16.8,'N'], 'Free T3':[4.4,'N'], 'TSH':[3.47,'N'],
+    'Haemoglobin':[133,'N'], 'RBC':[5.95,'N'], 'Haematocrit (PCV)':[0.41,'N'], 'MCV':[69,'A'], 'MCH':[22,'A'], 'MCHC':[324,'N'], 'RDW':[17.9,'A'],
+    'White cell count':[6.1,'N'], 'Neutrophils (abs)':[3.2,'N'], 'Lymphocytes (abs)':[2.1,'N'], 'Monocytes (abs)':[0.5,'N'], 'Eosinophils (abs)':[0.18,'N'], 'Basophils (abs)':[0.06,'N'],
+    'Platelets':[322,'N'], 'MPV':[10.8,'N'], 'PDW':[12.1,'N'], 'Urine FEME (all fields)':['Normal','N']
+};
+const DEC = {
+    'HbA1c':1, 'Fasting glucose':1, 'LDL-C':2, 'Non-HDL':2, 'Total chol':1, 'Triglyceride':2, 'HDL-C':2, 'TG:HDL (calculated)':2,
+    'Potassium':1, 'Urea':1, 'Uric acid':2, 'Calcium':2, 'Corrected calcium':2, 'Phosphate':2, 'Total bilirubin':1, 'Albumin/globulin':1,
+    'TSH':2, 'Free T4':1, 'Free T3':1, 'Haematocrit (PCV)':2, 'RBC':2, 'RDW':1, 'White cell count':1, 'Neutrophils (abs)':1, 'Lymphocytes (abs)':1,
+    'Monocytes (abs)':1, 'Eosinophils (abs)':2, 'Basophils (abs)':2, 'MPV':1, 'PDW':1
+};
+OCT_ROWS.forEach(r => { const x = APR[r.n]; if (x) { r.a = x[0]; r.sa = x[1]; } });
+// April-only rows (not retested in October): v null = no Oct value
+OCT_ROWS.push(
+    { g:'Vitamins & homocysteine', n:'Homocysteine', v:null, a:14, sa:'N', u:'µmol/L', ref:'&lt;15', c:0 },
+    { g:'Vitamins & homocysteine', n:'Vitamin B12', v:null, a:998, sa:'A', u:'pmol/L', ref:'141–569', c:0 },
+    { g:'Vitamins & homocysteine', n:'Serum folate', v:null, a:'&gt;45.4', sa:'A', u:'nmol/L', ref:'9.5–44.9', c:0 }
+);
+const HAS_OCT = r => r.v !== null && r.v !== undefined;
+const HAS_APR = r => r.a !== undefined && r.a !== null;
+// format a value using the row's display decimals
+function fv(r, x) {
+    if (typeof x === 'number' && DEC[r.n] !== undefined) return x.toFixed(DEC[r.n]);
+    return String(x);
+}
+
+function octCounts() {
+    const c = { N:0, A:0, U:0, X:0 };
+    OCT_ROWS.filter(HAS_OCT).forEach(r => { c[r.st]++; });
+    return c;
+}
+
+function octShape(st, cx, cy, hollow) {
+    cx = +cx; cy = +cy;
+    const s = OCT_STATUS[st];
+    const base = hollow
+        ? 'fill:var(--card);stroke:' + s.color + ';stroke-width:1.8;'
+        : 'fill:' + s.color + ';stroke:var(--card);stroke-width:1.5;';
+    if (st === 'N') return '<circle cx="' + cx + '" cy="' + cy + '" r="5" style="' + base + '"/>';
+    if (st === 'A') return '<polygon points="' + cx + ',' + (cy-6.5) + ' ' + (cx+6.5) + ',' + (cy+5) + ' ' + (cx-6.5) + ',' + (cy+5) + '" style="' + base + '"/>';
+    return '<polygon points="' + cx + ',' + (cy-7.5) + ' ' + (cx+7.5) + ',' + cy + ' ' + cx + ',' + (cy+7.5) + ' ' + (cx-7.5) + ',' + cy + '" style="' + base + '"/>';
+}
+
+function octFmt(v) {
+    return (typeof v === 'number') ? String(v) : v;
+}
+
+function buildOctChart() {
+    const rows = OCT_ROWS.filter(r => r.c);
+    const W = 380, X0 = 100, X1 = 286, ROW = 24, HDR = 20;
+    let y = 2, lastG = null, body = '';
+    rows.forEach(r => {
+        if (r.g !== lastG) {
+            lastG = r.g;
+            y += HDR;
+            body += '<text x="0" y="' + (y - 6) + '" style="font:500 8px \'DM Mono\',monospace;fill:var(--accent);letter-spacing:1.2px;text-transform:uppercase">' + r.g.toUpperCase().replace('&','&amp;') + '</text>';
+        }
+        const cy = y + ROW / 2;
+        const span = r.ax[1] - r.ax[0];
+        const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
+        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 10px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
+        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
+        const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
+        body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
+        body += octShape(r.st, xp(r.v).toFixed(1), cy);
+        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 9.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.v) + ' ' + r.u + '</text>';
+        y += ROW;
+    });
+    const H = y + 4;
+    return '<svg id="oct-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" role="img" aria-label="Blood markers plotted against lab reference ranges, coloured by status">' + body + '</svg>';
+}
+
+function buildOctPanel() {
+    const tiles = document.getElementById('oct-tiles');
+    if (!tiles) return;
+    const c = octCounts();
+    const scored = c.N + c.A + c.U;
+    tiles.innerHTML =
+        '<div class="oct-tile n"><span class="oct-tile-val" id="oct-n">' + c.N + '</span><span class="oct-tile-label">● Normal</span></div>' +
+        '<div class="oct-tile a"><span class="oct-tile-val" id="oct-a">' + c.A + '</span><span class="oct-tile-label">▲ Attention</span></div>' +
+        '<div class="oct-tile u"><span class="oct-tile-val" id="oct-u">' + c.U + '</span><span class="oct-tile-label">◆ Urgent</span></div>';
+    document.getElementById('oct-bar').innerHTML =
+        '<span style="width:' + (c.N / scored * 100).toFixed(1) + '%;background:var(--success)"></span>' +
+        '<span style="width:' + (c.A / scored * 100).toFixed(1) + '%;background:var(--amber)"></span>' +
+        '<span style="width:' + (c.U / scored * 100).toFixed(1) + '%;background:var(--danger)"></span>';
+    document.getElementById('oct-legend').innerHTML =
+        '<span class="lg-n">● Normal</span><span class="lg-a">▲ Attention</span><span class="lg-u">◆ Urgent</span><span><i class="lg-band"></i>Lab reference range</span>';
+    document.getElementById('oct-chart').innerHTML = buildOctChart();
+    document.getElementById('oct-flags').innerHTML = OCT_FLAGS.map(f =>
+        '<div class="flag ' + f.cls + '">' + f.t + '</div>').join('');
+
+    // Full results table
+    let html = '', lastG = null;
+    const octRows = OCT_ROWS.filter(HAS_OCT);
+    octRows.forEach(r => {
+        if (r.g !== lastG) { lastG = r.g; html += '<div class="oct-grp">' + r.g.replace('&', '&amp;') + '</div>'; }
+        const s = OCT_STATUS[r.st];
+        html += '<div class="oct-trow st-' + r.st + '"><span class="t-name">' + r.n + '</span><span class="t-val">' + fv(r, r.v) + (r.u ? ' ' + r.u : '') + '</span><span class="t-ref">' + r.ref + '</span><span class="t-st" title="' + s.label + '">' + s.glyph + '</span></div>';
+    });
+    document.getElementById('oct-table').innerHTML = html;
+    document.getElementById('oct-details-label').textContent = 'Full results (' + octRows.length + ' rows)';
+}
+
+// ── APR vs OCT COMPARISON ────────────────────────────────────────────
+const CMP_FLAGS = [
+    { cls:'danger', t:'<strong>HbA1c 5.8% (Apr) → 6.2% (Oct)</strong> with fasting glucose 4.8 mmol/L both times. The doctor sheet adds Aug 2025 (6.1), Dec 2025 (5.6) and Jul 2026 (5.9) — see the Trends tab. Red-cell indices (below) were abnormal on both panels; ask the doctor whether HbA1c is a reliable measure for you, and about the lab-recommended OGTT.' },
+    { cls:'warn', t:'<strong>Red-cell pattern on both panels</strong> — MCV 69 → 71 and MCH 22 → 22 (both low), RDW 17.9 → 17.2 (high). RBC moved from 5.95 (in range) to 6.34 (above range); haemoglobin 133 → 139 and haematocrit 0.41 → 0.45 are higher in Oct. Ferritin was not on either panel; the doctor sheet shows 75 (Dec 2025) and 94 (Jul 2026). Raise with doctor.' },
+    { cls:'warn', t:'<strong>Chloride 93 mmol/L on both panels (low)</strong> — cardiac-adjacent, relevant to the AF / electrolyte protocol. Sodium 135 → 137 and potassium 4.4 → 4.5 in range. Raise with the functional medicine doctor and cardiologist; no protocol change made here.' },
+    { cls:'warn', t:'<strong>LDL-C 3.07 → 3.03 mmol/L</strong> — above the lab\'s &lt;2.60 flag on both panels and essentially unchanged; non-HDL 3.30 → 3.29. Cardiac-adjacent — doctor to interpret against your CV risk category.' },
+    { cls:'info', t:'<strong>Kidney markers</strong> — eGFR 77 → 71, creatinine 98 → 105 µmol/L; creatinine in range both times. Daily creatine is known to raise serum creatinine — verify with doctor.' },
+    { cls:'warn', t:'<strong>April only</strong> — vitamin B12 998 pmol/L and serum folate &gt;45.4 nmol/L were both flagged high by the lab; neither appears in the supplement stack on this dashboard, so ask the doctor where they come from. Homocysteine 14 µmol/L is inside the lab\'s &lt;15 limit but above the ≤8 target on this dashboard. None were retested in October; the sheet shows July: B12 869 (still high), folate 37.3 (in range), homocysteine 12.' }
+];
+
+function cmpDelta(r) {
+    if (typeof r.v !== 'number' || typeof r.a !== 'number') return '—';
+    const d = r.v - r.a;
+    const dec = DEC[r.n] !== undefined ? DEC[r.n] : (Number.isInteger(r.v) && Number.isInteger(r.a) ? 0 : 1);
+    const s = d.toFixed(dec);
+    const num = parseFloat(s);
+    if (num === 0) return '0';
+    return (num > 0 ? '+' : '') + s;
+}
+
+function buildCmpChart() {
+    const rows = OCT_ROWS.filter(r => r.c && HAS_APR(r) && HAS_OCT(r));
+    const W = 380, X0 = 96, X1 = 276, ROW = 24, HDR = 20;
+    let y = 2, lastG = null, body = '';
+    rows.forEach(r => {
+        if (r.g !== lastG) {
+            lastG = r.g;
+            y += HDR;
+            body += '<text x="0" y="' + (y - 6) + '" style="font:500 8px \'DM Mono\',monospace;fill:var(--accent);letter-spacing:1.2px">' + r.g.toUpperCase().replace('&','&amp;') + '</text>';
+        }
+        const cy = y + ROW / 2;
+        const span = r.ax[1] - r.ax[0];
+        const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
+        const xa = xp(r.a), xo = xp(r.v);
+        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 10px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
+        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
+        const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
+        body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
+        body += '<line x1="' + xa.toFixed(1) + '" y1="' + cy + '" x2="' + xo.toFixed(1) + '" y2="' + cy + '" style="stroke:var(--text-dim);stroke-width:1.5"/>';
+        body += octShape(r.sa, xa.toFixed(1), cy, true);
+        body += octShape(r.st, xo.toFixed(1), cy, false);
+        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 9.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.a) + ' → ' + fv(r, r.v) + '</text>';
+        y += ROW;
+    });
+    const H = y + 4;
+    return '<svg id="cmp-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" role="img" aria-label="April and October blood markers plotted against lab reference ranges, hollow marker April, filled marker October, coloured by status">' + body + '</svg>';
+}
+
+function cmpCounts(key) {
+    const c = { N:0, A:0, U:0 };
+    OCT_ROWS.filter(r => HAS_APR(r) && HAS_OCT(r) && r.sa && r.st !== 'X').forEach(r => { c[r[key]]++; });
+    return c;
+}
+
+function buildCmp() {
+    const root = document.getElementById('cmp-pairs');
+    if (!root) return;
+    const common = OCT_ROWS.filter(r => HAS_APR(r) && HAS_OCT(r) && r.sa && r.st !== 'X');
+    const ca = cmpCounts('sa'), co = cmpCounts('st');
+    const total = common.length;
+    const bar = (c) =>
+        '<div class="oct-bar"><span style="width:' + (c.N/total*100).toFixed(1) + '%;background:var(--success)"></span>' +
+        '<span style="width:' + (c.A/total*100).toFixed(1) + '%;background:var(--amber)"></span>' +
+        '<span style="width:' + (c.U/total*100).toFixed(1) + '%;background:var(--danger)"></span></div>';
+    const nums = (c, id) => '<span class="cmp-pair-nums" id="' + id + '"><span class="n">● ' + c.N + '</span> · <span class="a">▲ ' + c.A + '</span> · <span class="u">◆ ' + c.U + '</span></span>';
+    root.innerHTML =
+        '<div class="oct-note" style="margin-bottom:10px">Status of the ' + total + ' markers measured on both panels (same rules as the Oct tab).</div>' +
+        '<div class="cmp-pair"><div class="cmp-pair-head"><strong>April</strong>' + nums(ca, 'cmp-nums-apr') + '</div>' + bar(ca) + '</div>' +
+        '<div class="cmp-pair"><div class="cmp-pair-head"><strong>October</strong>' + nums(co, 'cmp-nums-oct') + '</div>' + bar(co) + '</div>';
+
+    const changed = common.filter(r => r.sa !== r.st);
+    const rank = { N:0, A:1, U:2 };
+    document.getElementById('cmp-changes').innerHTML = changed.length
+        ? changed.map(r => '<div class="flag ' + (rank[r.st] > rank[r.sa] ? 'warn' : 'ok') + '"><strong>' + r.n + '</strong>: ' +
+            OCT_STATUS[r.sa].label + ' (' + fv(r, r.a) + ') → ' + OCT_STATUS[r.st].label + ' (' + fv(r, r.v) + ')</div>').join('') +
+          '<div class="oct-note" style="margin-top:8px">' + (total - changed.length) + ' of ' + total + ' markers kept the same status.</div>'
+        : '<div class="flag ok">No marker changed status between panels.</div>';
+
+    document.getElementById('cmp-legend').innerHTML =
+        '<span class="lg-n">● Normal</span><span class="lg-a">▲ Attention</span><span class="lg-u">◆ Urgent</span>' +
+        '<span>Hollow = April · Filled = October</span><span><i class="lg-band"></i>Lab reference range</span>';
+    document.getElementById('cmp-chart').innerHTML = buildCmpChart();
+    document.getElementById('cmp-flags').innerHTML = CMP_FLAGS.map(f => '<div class="flag ' + f.cls + '">' + f.t + '</div>').join('');
+
+    document.getElementById('cmp-aprOnly').innerHTML = OCT_ROWS.filter(r => HAS_APR(r) && !HAS_OCT(r)).map(r => {
+        const s = OCT_STATUS[r.sa];
+        return '<div class="oct-trow st-' + r.sa + '"><span class="t-name">' + r.n + '</span><span class="t-val">' + r.a + ' ' + r.u + '</span><span class="t-ref">' + r.ref + '</span><span class="t-st" title="' + s.label + '">' + s.glyph + '</span></div>';
+    }).join('');
+
+    let html = '<div class="cmp-trow head"><span>Marker</span><span style="text-align:right">Apr</span><span style="text-align:right">Oct</span><span style="text-align:right">Δ</span><span style="text-align:center">Status</span></div>';
+    let lastG = null;
+    const both = OCT_ROWS.filter(r => HAS_APR(r) && HAS_OCT(r));
+    both.forEach(r => {
+        if (r.g !== lastG) { lastG = r.g; html += '<div class="oct-grp">' + r.g.replace('&', '&amp;') + '</div>'; }
+        const chg = r.sa !== r.st;
+        const sa = OCT_STATUS[r.sa].glyph, so = OCT_STATUS[r.st].glyph;
+        html += '<div class="cmp-trow st-' + r.st + (chg ? ' chg' : '') + '"><span class="t-name">' + r.n + '</span><span class="t-a">' + fv(r, r.a) + '</span><span class="t-v">' + fv(r, r.v) + '</span><span class="t-d">' + cmpDelta(r) + '</span><span class="t-st" title="' + OCT_STATUS[r.sa].label + ' → ' + OCT_STATUS[r.st].label + '">' + (chg ? sa + '→' + so : so) + '</span></div>';
+    });
+    document.getElementById('cmp-table').innerHTML = html;
+    document.getElementById('cmp-details-label').textContent = 'Full comparison (' + both.length + ' markers)';
+}
+
+// ── DOCTOR'S SHEET: 5 DRAWS, AUG 2025 – OCT 2026 ─────────────────────
+const SHEET_DATES = ['2025-08-25','2025-12-08','2026-03-31','2026-07-07','2026-10-20'];
+const SHEET_LBL = ['25 Aug 25','8 Dec 25','31 Mar 26','7 Jul 26','20 Oct 26'];
+const SHEET_AX = ['Aug 25','Dec 25','Mar 26','Jul 26','Oct 26'];
+function SR(g, n, u, rng, vals, red, derived) { return { g: g, n: n, u: u, rng: rng, vals: vals, red: red || [], derived: !!derived }; }
+const SHEET = [
+    SR('Haematology','Haemoglobin','g/L','120–150',['143','137','133','135','139']),
+    SR('Haematology','RBC','×10¹²/L','4.00–5.40',['6.66','6.15','5.95','6.35','6.34'],[0,1,3,4]),
+    SR('Haematology','White cell count','×10⁹/L','4.0–10.0',['5.2','5.5','6.1','5.8','4.6']),
+    SR('Haematology','Platelets','×10⁹/L','150–410',['325','348','322','325','307']),
+    SR('Lipids','Total cholesterol','mmol/L','<5.2',['5.1','5','5','4.5','5']),
+    SR('Lipids','Triglycerides','mmol/L','<1.70',['0.64','0.56','0.51','0.54','0.56']),
+    SR('Lipids','HDL cholesterol','mmol/L','>1.00',['1.65','1.57','1.7','1.53','1.71']),
+    SR('Lipids','LDL cholesterol','mmol/L','<2.60',['3.16','3.17','3.07','2.72','3.03'],[0,1,2,3,4]),
+    SR('Lipids','TG/HDL','','',['0.39','0.36','0.3','0.35','0.33']),
+    SR('Liver','Total protein','g/L','60–82',['73','66','67','63','65']),
+    SR('Liver','Albumin','g/L','35–50',['47','44','45','45','44']),
+    SR('Liver','Globulin','g/L','20–39',['26','22','22','18','21'],[3]),
+    SR('Liver','A/G ratio','','1.0–2.5',['1.8','2','2','2.5','2.1']),
+    SR('Liver','ALP','U/L','30–120',['64','52','56','51','64']),
+    SR('Liver','Total bilirubin','µmol/L','<21',['11.4','9.1','12.2','9.9','8.1']),
+    SR('Liver','GGT','U/L','<51',['17','20','20','18','22']),
+    SR('Liver','AST','U/L','<41',['22','20','26','21','24']),
+    SR('Liver','ALT','U/L','<51',['25','23','28','28','32']),
+    SR('Diabetes & glucose','Fasting glucose','mmol/L','3.9–6.0',['5','5.1','4.8','5','4.8']),
+    SR('Diabetes & glucose','HbA1c','%','',['6.1','5.6','5.8','5.9','44*'],[0,4]),
+    SR('Diabetes & glucose','HOMA-IR (calculated)','','≤1.5 target',['','1.16','','1.00',''],[],true),
+    SR('Vitamins & inflammation','Vitamin D','','',['','','','213','']),
+    SR('Vitamins & inflammation','hsCRP','','',['0.4','','','0.6','']),
+    SR('Vitamins & inflammation','ESR','','<21',['16','','','7','']),
+    SR('Vitamins & inflammation','Homocysteine','µmol/L','<15',['20','14','14','12',''],[0]),
+    SR('Tumour & viral markers','AFP','','<11',['2','','','2','']),
+    SR('Tumour & viral markers','EBV VCA IgG','','',['','','','>750',''],[3]),
+    SR('Tumour & viral markers','CMV IgG','','',['','','','163',''],[3]),
+    SR('Iron, B12 & folate','Ferritin','','',['','75','','94','']),
+    SR('Iron, B12 & folate','Vitamin B12','pmol/L','141–569',['','','998','869',''],[2,3]),
+    SR('Iron, B12 & folate','Serum folate','nmol/L','9.5–44.9',['','','>45.4','37.3',''],[2]),
+    SR('Thyroid','Free T4','pmol/L','9.0–25.0',['19.8','19.1','16.8','15.9','17.1']),
+    SR('Thyroid','TSH','mIU/L','0.400–4.700',['3.03','2.23','3.47','1.03','3.5']),
+    SR('Thyroid','Free T3','pmol/L','3.5–6.5',['4.9','4.5','4.4','4.8','4.7']),
+    SR('Hormones','DHEA','','2.41–11.60',['6.64','','','5.95','']),
+    SR('Hormones','Cortisol','','',['411','','','398','']),
+    SR('Hormones','Insulin','','2.6–24.9',['','5.1','','4.5','']),
+    SR('Hormones','IGF-1','','',['','','','187','']),
+    SR('Hormones','Testosterone','nmol/L','8.6–29.0',['29.7','','','10.2','8.5'],[0]),
+    SR('Hormones','SHBG','nmol/L','18.3–54.1',['44.7','','','56.1','46.7']),
+    SR('Hormones','Free androgen index','%','18.0–210.0',['66.4','','','18.2','18.2']),
+    SR('Hormones','DHT','','',['','','','','pending']),
+    SR('Hormones','Total IgE','','',['350','301','','',''],[0,1]),
+    SR('Hormones','Estradiol','pmol/L','41–159',['','','','','65'],[4]),
+    SR('Rheumatoid','Rheumatoid factor','','<20',['<20','','','<20','']),
+    SR('Urine','Urine albumin','mg/L','<20.1',['','','','<3','<3']),
+    SR('Urine','Urine creatinine','mmol/L','4.00–25.00',['','','','5.78','3.7'],[4])
+];
+const SHEET_NOTES = [
+    { cls:'info', t:'<strong>HbA1c on 20 Oct is printed as 44</strong> — that is the IFCC unit (mmol/mol). The lab report gives the same result as 6.2% = 44 mmol/mol, so charts here use 6.2%.' },
+    { cls:'warn', t:'<strong>Ranges differ between the sheet and the lab reports</strong> for some markers: haemoglobin 120–150 vs 130–170, RBC 4.00–5.40 vs 4.60–6.10, testosterone 8.6–29.0 vs 6.6–25.7, SHBG 18.3–54.1 vs 20.6–76.7, ALP 30–120 vs 30–150. The sheet table shows the sheet\'s own ranges; the Trends charts use the lab-report ranges where I have them.' },
+    { cls:'warn', t:'<strong>Estradiol 65 is printed red</strong> but sits inside the printed 41–159 range (the Oct lab report also lists it as in range). Possibly a flagging slip — ask the doctor.' },
+    { cls:'info', t:'<strong>No units or ranges printed</strong> for vitamin D (213), hsCRP, IGF-1, cortisol, ferritin, EBV / CMV IgG and IgE — check the units before judging them. DHEA shows two ranges (2.41–11.60 / 89–430); its values fit the first.' },
+    { cls:'info', t:'<strong>HOMA-IR is calculated here</strong>, not printed on the sheet: (glucose × insulin) ÷ 22.5 from the same-day values, assuming insulin in µIU/mL. Dec 2025 = 1.16, Jul 2026 = 1.00, both inside your ≤1.5 target.' },
+    { cls:'info', t:'<strong>EBV VCA IgG (&gt;750) and CMV IgG (163)</strong> are printed red. IgG results generally reflect past exposure rather than active infection — ask the doctor what they mean for you.' },
+    { cls:'info', t:'<strong>Blank on the sheet:</strong> iron and TIBC rows, EBV VCA IgA, and Oct homocysteine, B12 and folate. DHT for 20 Oct is marked pending. LH, FSH and serum zinc are not on the sheet.' }
+];
+
+function buildSheet() {
+    const el = document.getElementById('sheet-table');
+    if (!el) return;
+    let h = '<table class="sh-table"><thead><tr><th class="sh-name">Marker</th><th>Range</th>' +
+        SHEET_LBL.map(l => '<th>' + l.replace(' ', '<br>') + '</th>').join('') + '</tr></thead><tbody>';
+    let lastG = null;
+    SHEET.forEach(r => {
+        if (r.g !== lastG) { lastG = r.g; h += '<tr class="sh-grp"><td colspan="7">' + r.g.replace('&', '&amp;') + '</td></tr>'; }
+        h += '<tr' + (r.derived ? ' class="derived"' : '') + '><td class="sh-name">' + r.n + (r.u ? ' <small>' + r.u + '</small>' : '') + '</td><td class="sh-rng">' + (r.rng || '·').replace('<', '&lt;').replace('>', '&gt;') + '</td>';
+        r.vals.forEach((v, i) => {
+            const red = r.red.indexOf(i) >= 0;
+            h += '<td class="' + (red ? 'red' : (v === '' ? 'nil' : '')) + '">' + (v === '' ? '·' : v.replace('<', '&lt;').replace('>', '&gt;')) + '</td>';
+        });
+        h += '</tr>';
+    });
+    h += '</tbody></table>';
+    el.innerHTML = h;
+    document.getElementById('sheet-notes').innerHTML = SHEET_NOTES.map(n => '<div class="flag ' + n.cls + '">' + n.t + '</div>').join('');
+}
+
+// ── TREND CHARTS ─────────────────────────────────────────────────────
+// pts: [drawIndex, value, status, optionalLabel]
+const TREND = [
+    { g:'HbA1c & thyroid', n:'HbA1c', u:'%', d:1, band:[4.0,5.7], ax:[5.0,6.6], lines:[6.3],
+      note:'Dashed line = 6.3%, the lab\'s diabetes threshold. Green band = below 5.7% (normal).',
+      pts:[[0,6.1,'U'],[1,5.6,'N'],[2,5.8,'A'],[3,5.9,'A'],[4,6.2,'U']] },
+    { g:'HbA1c & thyroid', n:'TSH', u:'mIU/L', d:2, band:[0.4,4.7], ax:[0,5.5],
+      note:'Lab range 0.400–4.700.',
+      pts:[[0,3.03,'N'],[1,2.23,'N'],[2,3.47,'N'],[3,1.03,'N'],[4,3.5,'N']] },
+    { g:'HbA1c & thyroid', n:'Fasting glucose', u:'mmol/L', d:1, band:[3.9,6.0], ax:[3.0,7.0],
+      note:'Lab range 3.9–6.0.',
+      pts:[[0,5.0,'N'],[1,5.1,'N'],[2,4.8,'N'],[3,5.0,'N'],[4,4.8,'N']] },
+    { g:'HbA1c & thyroid', n:'Free T4', u:'pmol/L', d:1, band:[9,25], ax:[5,28],
+      pts:[[0,19.8,'N'],[1,19.1,'N'],[2,16.8,'N'],[3,15.9,'N'],[4,17.1,'N']] },
+    { g:'HbA1c & thyroid', n:'Free T3', u:'pmol/L', d:1, band:[3.5,6.5], ax:[2.5,7.5],
+      pts:[[0,4.9,'N'],[1,4.5,'N'],[2,4.4,'N'],[3,4.8,'N'],[4,4.7,'N']] },
+
+    { g:'Lipids', n:'LDL cholesterol', u:'mmol/L', d:2, band:[0,2.6], ax:[0,4.0], lines:[3.0],
+      note:'Green band = lab flag below 2.60. Dashed line = 3.0, the lab table\'s target if CV risk is low (no risk category is assigned here).',
+      pts:[[0,3.16,'A'],[1,3.17,'A'],[2,3.07,'A'],[3,2.72,'A'],[4,3.03,'A']] },
+
+    { g:'Red cells & white cells', n:'RBC', u:'×10¹²/L', d:2, band:[4.6,6.1], ax:[4.0,7.2],
+      note:'Lab-report range 4.60–6.10 (the sheet prints 4.00–5.40).',
+      pts:[[0,6.66,'A'],[1,6.15,'A'],[2,5.95,'N'],[3,6.35,'A'],[4,6.34,'A']] },
+    { g:'Red cells & white cells', n:'Haemoglobin', u:'g/L', d:0, band:[130,170], ax:[110,180],
+      note:'Lab-report range 130–170 (the sheet prints 120–150).',
+      pts:[[0,143,'N'],[1,137,'N'],[2,133,'N'],[3,135,'N'],[4,139,'N']] },
+    { g:'Red cells & white cells', n:'White cell count', u:'×10⁹/L', d:1, band:[4.0,10.0], ax:[0,11],
+      note:'Lab range 4.0–10.0.',
+      pts:[[0,5.2,'N'],[1,5.5,'N'],[2,6.1,'N'],[3,5.8,'N'],[4,4.6,'N']] },
+
+    { g:'Testosterone & related', n:'Testosterone', u:'nmol/L', d:1, band:[6.6,25.7], ax:[0,32], lines:[8.6],
+      note:'Green band = lab-report range 6.6–25.7. Dashed line = the sheet\'s lower limit, 8.6. Oct (8.5) is Attention because it is at the lower edge.',
+      pts:[[0,29.7,'A'],[3,10.2,'N'],[4,8.5,'A']] },
+    { g:'Testosterone & related', n:'Free androgen index', u:'%', d:1, band:[18,210], ax:[0,80],
+      note:'Lab range 18.0–210.0. Jul and Oct (18.2) sit at the lower limit, so they are marked Attention.',
+      pts:[[0,66.4,'N'],[3,18.2,'A'],[4,18.2,'A']] },
+    { g:'Testosterone & related', n:'SHBG', u:'nmol/L', d:1, band:[20.6,76.7], ax:[0,90],
+      note:'Lab-report range 20.6–76.7 (the sheet prints 18.3–54.1; Jul 56.1 is above that).',
+      pts:[[0,44.7,'N'],[3,56.1,'N'],[4,46.7,'N']] },
+
+    { g:'B12, folate & homocysteine', n:'Vitamin B12', u:'pmol/L', d:0, band:[141,569], ax:[0,1100],
+      note:'Lab range 141–569.',
+      pts:[[2,998,'A'],[3,869,'A']] },
+    { g:'B12, folate & homocysteine', n:'Serum folate', u:'nmol/L', d:1, band:[9.5,44.9], ax:[0,52],
+      note:'Lab range 9.5–44.9. March was reported as above 45.4 (plotted at 45.4).',
+      pts:[[2,45.4,'A','>45.4'],[3,37.3,'N']] },
+    { g:'B12, folate & homocysteine', n:'Homocysteine', u:'µmol/L', d:0, band:[0,15], ax:[0,24], lines:[8],
+      note:'Green band = lab limit below 15. Dashed line = the ≤8 target on this dashboard.',
+      pts:[[0,20,'A'],[1,14,'N'],[2,14,'N'],[3,12,'N']] }
+];
+const TREND_GNOTES = {
+    'HbA1c & thyroid': function () {
+        const h = TREND[0].pts.map(p => p[1]), t = TREND[1].pts.map(p => p[1]);
+        const n = h.length, mh = h.reduce((a, b) => a + b, 0) / n, mt = t.reduce((a, b) => a + b, 0) / n;
+        let sxy = 0, sxx = 0, syy = 0;
+        for (let i = 0; i < n; i++) { sxy += (h[i] - mh) * (t[i] - mt); sxx += (h[i] - mh) ** 2; syy += (t[i] - mt) ** 2; }
+        const r = sxy / Math.sqrt(sxx * syy);
+        return 'HbA1c has moved between 5.6% and 6.2% over 14 months while fasting glucose stayed 4.8–5.1. The Aug 2025 reading (6.1%) was already close to Oct 2026 (6.2%). Across the five draws HbA1c and TSH move together only loosely (correlation r ≈ ' + r.toFixed(2) + '; Jul 2026 is the exception: TSH 1.03, HbA1c 5.9). All thyroid results are inside their ranges every time, and five points cannot show cause. HbA1c reliability with thalassaemia trait is a separate open question for the doctor.';
+    },
+    'Lipids': 'LDL-C is above the lab\'s 2.60 flag at all five draws (lowest: Jul 2026, 2.72). Triglycerides and HDL are in range every time (see the Sheet tab).',
+    'Red cells & white cells': 'Haemoglobin and white cells stay inside range at every draw. WBC 4.6 (Oct) is the lowest of the five but still above the 4.0 limit. RBC is above range at 4 of 5 draws. Ferritin on the sheet: 75 (Dec 2025) and 94 (Jul 2026), no range printed.',
+    'Testosterone & related': 'Testosterone 29.7 (Aug 2025, above range) → 10.2 → 8.5. The dashboard lists a testosterone taper protocol; its start date is not recorded, so no link is drawn between the two. LH and FSH are not on the sheet.',
+    'B12, folate & homocysteine': 'B12 was high at both draws where it was measured (998, then 869). Folate went from above range (March) to in range (July). Homocysteine improved from 20 to 12, still above your ≤8 dashboard target. None of the three was measured in Oct.'
+};
+
+function trendSvg(c) {
+    const W = 380, H = 124, PL = 36, PR = 16, PT = 16, PB = 22;
+    const t0 = Date.parse('2025-08-10'), t1 = Date.parse('2026-11-05');
+    const xp = i => PL + (Date.parse(SHEET_DATES[i]) - t0) / (t1 - t0) * (W - PL - PR);
+    const cl = v => Math.min(Math.max(v, c.ax[0]), c.ax[1]);
+    const yp = v => PT + (H - PT - PB) * (1 - (cl(v) - c.ax[0]) / (c.ax[1] - c.ax[0]));
+    let s = '';
+    SHEET_DATES.forEach((d, i) => {
+        const x = xp(i);
+        s += '<line x1="' + x.toFixed(1) + '" y1="' + PT + '" x2="' + x.toFixed(1) + '" y2="' + (H - PB) + '" style="stroke:rgba(255,255,255,0.05)"/>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" style="font:500 8px \'DM Mono\',monospace;fill:var(--text-dim)">' + SHEET_AX[i] + '</text>';
+    });
+    [c.ax[0], (c.ax[0] + c.ax[1]) / 2, c.ax[1]].forEach(v => {
+        const y = yp(v);
+        s += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" style="stroke:rgba(255,255,255,0.05)"/>';
+        s += '<text x="' + (PL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" style="font:500 8px \'DM Mono\',monospace;fill:var(--text-dim)">' + parseFloat(v.toPrecision(3)) + '</text>';
+    });
+    const by1 = yp(c.band[1]), by0 = yp(c.band[0]);
+    if (by0 - by1 > 0.5) s += '<rect x="' + PL + '" y="' + by1.toFixed(1) + '" width="' + (W - PL - PR) + '" height="' + (by0 - by1).toFixed(1) + '" style="fill:rgba(52,211,153,0.16)"/>';
+    [c.band[0], c.band[1]].forEach(v => {
+        if (v > c.ax[0] && v < c.ax[1]) s += '<line x1="' + PL + '" y1="' + yp(v).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + yp(v).toFixed(1) + '" style="stroke:rgba(52,211,153,0.35);stroke-dasharray:3,3"/>';
+    });
+    (c.lines || []).forEach(v => {
+        s += '<line x1="' + PL + '" y1="' + yp(v).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + yp(v).toFixed(1) + '" style="stroke:rgba(251,191,36,0.6);stroke-dasharray:5,3;stroke-width:1.2"/>';
+    });
+    const pts = c.pts.map(p => ({ x: xp(p[0]), y: yp(p[1]), v: p[1], st: p[2], lbl: p[3] }));
+    if (pts.length > 1) s += '<polyline points="' + pts.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '" style="fill:none;stroke:rgba(226,234,244,0.4);stroke-width:1.4"/>';
+    pts.forEach(p => { s += octShape(p.st, p.x.toFixed(1), p.y.toFixed(1), false); });
+    pts.forEach(p => {
+        const below = p.y - 12 < PT - 2;
+        const ly = below ? p.y + 17 : p.y - 11;
+        s += '<text class="tr-val" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" style="font:500 9px \'DM Mono\',monospace;fill:' + OCT_STATUS[p.st].color + '">' + (p.lbl || p.v.toFixed(c.d)) + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" role="img" aria-label="' + c.n + ' across five blood draws, Aug 2025 to Oct 2026, against the lab range">' + s + '</svg>';
+}
+
+function buildTrends() {
+    const root = document.getElementById('trend-root');
+    if (!root) return;
+    let html = '', lastG = null;
+    TREND.forEach((c, idx) => {
+        if (c.g !== lastG) {
+            if (lastG !== null) html += closeGroup(lastG);
+            lastG = c.g;
+            html += '<div class="hcard"><div class="hcard-title"><span class="dot"></span>' + c.g.replace('&', '&amp;') + '</div>';
+        }
+        const last = c.pts[c.pts.length - 1], st = OCT_STATUS[last[2]];
+        html += '<div class="tr-chart"><div class="tr-head"><span class="tr-name">' + c.n + '<i>' + c.u + '</i></span>' +
+            '<span class="tr-last" style="color:' + st.color + '">' + (last[3] || last[1].toFixed(c.d)) + ' ' + st.glyph + ' ' + st.label + '</span></div>' +
+            trendSvg(c) + (c.note ? '<div class="tr-note">' + c.note + '</div>' : '') + '</div>';
+    });
+    html += closeGroup(lastG);
+    root.innerHTML = html;
+}
+function closeGroup(g) {
+    const n = TREND_GNOTES[g];
+    const txt = typeof n === 'function' ? n() : n;
+    return (txt ? '<div class="tr-gnote">' + txt + '</div>' : '') + '</div>';
+}
+
+// ── WEIGHT TRACKER ──────────────────────────────────────────────────
+// Storage key
+const WT_KEY = 'vince_weight_log';
+// Baseline: 82.8kg on 16 May 2026
+const WT_BASELINE = { kg: 82.8, dateStr: '2026-05-16' };
+// Targets
+const WT_TARGET_JULY = 79.5; // midpoint of 79–80
+const WT_TARGET_AUG  = 77.0;
+const JULY_7 = new Date('2026-07-07T00:00:00+08:00');
+
+function wtGetData() {
+    try { return JSON.parse(localStorage.getItem(WT_KEY) || '[]'); } catch(e) { return []; }
+}
+function wtSaveData(arr) {
+    try { localStorage.setItem(WT_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+function wtTodayStr() {
+    const kl = getKLNow();
+    return kl.year + '-' + String(kl.month+1).padStart(2,'0') + '-' + String(kl.date).padStart(2,'0');
+}
+function wtFormatDate(str) {
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const parts = str.split('-');
+    return parseInt(parts[2]) + ' ' + months[parseInt(parts[1])-1];
+}
+function wtDaysBetween(str1, str2) {
+    return (new Date(str2) - new Date(str1)) / 86400000;
+}
+function wtMovingAvg(entries, idx, window) {
+    const start = Math.max(0, idx - window + 1);
+    const slice = entries.slice(start, idx + 1);
+    return slice.reduce((s,e) => s + e.kg, 0) / slice.length;
+}
+
+function wtAddEntry() {
+    const input = document.getElementById('wtInput');
+    const val = parseFloat(input.value);
+    if (isNaN(val) || val < 50 || val > 150) {
+        input.style.borderColor = 'var(--danger)';
+        setTimeout(() => { input.style.borderColor = ''; }, 1200);
+        return;
+    }
+    const data = wtGetData();
+    const todayStr = wtTodayStr();
+    // Replace if already logged today
+    const existIdx = data.findIndex(e => e.dateStr === todayStr);
+    const entry = { dateStr: todayStr, kg: Math.round(val * 10) / 10 };
+    if (existIdx >= 0) { data[existIdx] = entry; }
+    else { data.push(entry); }
+    // Sort by date
+    data.sort((a,b) => a.dateStr.localeCompare(b.dateStr));
+    wtSaveData(data);
+    input.value = '';
+    wtRender();
+}
+
+function wtClearAll() {
+    if (!confirm('Clear all weight data?')) return;
+    wtSaveData([]);
+    wtRender();
+}
+
+function wtRender() {
+    const data = wtGetData();
+    const logList = document.getElementById('wtLogList');
+    const chartWrap = document.getElementById('wtChartWrap');
+    const projection = document.getElementById('wtProjection');
+    const clearWrap = document.getElementById('wtClearWrap');
+
+    if (!data.length) {
+        logList.innerHTML = '<div class="wt-empty">No entries yet.<br>Log your morning weight above to start tracking.</div>';
+        chartWrap.style.display = 'none';
+        projection.style.display = 'none';
+        if(clearWrap) clearWrap.style.display = 'none';
+        document.getElementById('wtStatCurrent').textContent = '—';
+        document.getElementById('wtStatChange').textContent = '—';
+        document.getElementById('wtStatRate').textContent = '—';
+        document.getElementById('wtStatCurrent').style.color = 'var(--text-dim)';
+        document.getElementById('wtStatChange').style.color = 'var(--text-dim)';
+        document.getElementById('wtStatRate').style.color = 'var(--text-dim)';
+        return;
+    }
+
+    if(clearWrap) clearWrap.style.display = 'flex';
+
+    // Build full dataset including baseline
+    const allData = [{ dateStr: WT_BASELINE.dateStr, kg: WT_BASELINE.kg }, ...data.filter(e => e.dateStr > WT_BASELINE.dateStr)];
+    // Remove baseline duplicate if user entered it
+    const unique = [];
+    const seen = new Set();
+    allData.forEach(e => { if(!seen.has(e.dateStr)){ seen.add(e.dateStr); unique.push(e); }});
+    unique.sort((a,b) => a.dateStr.localeCompare(b.dateStr));
+
+    // 7-day moving average for last entry
+    const last7avg = wtMovingAvg(unique, unique.length-1, 7);
+    const latestKg = unique[unique.length-1].kg;
+    const baseline = WT_BASELINE.kg;
+    const changeTotal = last7avg - baseline;
+
+    // Rate: use linear regression on all points
+    let rate = 0; // kg/week
+    if (unique.length >= 2) {
+        const firstDate = new Date(unique[0].dateStr);
+        const xs = unique.map(e => (new Date(e.dateStr) - firstDate) / 86400000);
+        const ys = unique.map(e => e.kg);
+        const n = xs.length;
+        const meanX = xs.reduce((a,b)=>a+b,0)/n;
+        const meanY = ys.reduce((a,b)=>a+b,0)/n;
+        const num = xs.reduce((s,x,i) => s + (x-meanX)*(ys[i]-meanY), 0);
+        const den = xs.reduce((s,x) => s + (x-meanX)**2, 0);
+        const slopePerDay = den === 0 ? 0 : num/den;
+        rate = slopePerDay * 7;
+    }
+
+    // Projection to July 7
+    const today = new Date(wtTodayStr() + 'T00:00:00+08:00');
+    const daysToJuly = Math.max(0, (JULY_7 - today) / 86400000);
+    const weeksToJuly = daysToJuly / 7;
+    const projJuly = last7avg + rate * weeksToJuly;
+
+    // Stats
+    const statCurrent = document.getElementById('wtStatCurrent');
+    const statChange = document.getElementById('wtStatChange');
+    const statRate = document.getElementById('wtStatRate');
+
+    statCurrent.textContent = last7avg.toFixed(1) + 'kg';
+    statCurrent.style.color = last7avg <= 80 ? 'var(--success)' : last7avg <= 82 ? 'var(--amber)' : 'var(--danger)';
+
+    const changeSign = changeTotal <= 0 ? '' : '+';
+    statChange.textContent = changeSign + changeTotal.toFixed(1) + 'kg';
+    statChange.style.color = changeTotal <= 0 ? 'var(--success)' : 'var(--danger)';
+
+    const rateSign = rate <= 0 ? '' : '+';
+    statRate.textContent = rateSign + rate.toFixed(2);
+    statRate.style.color = rate < 0 ? 'var(--success)' : rate === 0 ? 'var(--text-dim)' : 'var(--danger)';
+
+    // Projection card
+    projection.style.display = 'block';
+    document.getElementById('wpCurrent').textContent = last7avg.toFixed(1) + 'kg';
+    document.getElementById('wpRate').textContent = rateSign + rate.toFixed(2) + ' kg/wk';
+    document.getElementById('wpRate').style.color = rate < 0 ? 'var(--success)' : 'var(--amber)';
+    const wpJulyEl = document.getElementById('wpJuly');
+    wpJulyEl.textContent = projJuly.toFixed(1) + 'kg';
+    wpJulyEl.style.color = projJuly <= 80 ? 'var(--success)' : projJuly <= 82 ? 'var(--amber)' : 'var(--danger)';
+
+    // Chart
+    if (unique.length >= 2) {
+        chartWrap.style.display = 'block';
+        wtDrawChart(unique, rate);
+    }
+
+    // Log list — most recent first
+    const reversed = [...unique].reverse();
+    logList.innerHTML = reversed.map((e, i) => {
+        const realIdx = unique.length - 1 - i;
+        const avg7 = wtMovingAvg(unique, realIdx, 7);
+        const prev = realIdx > 0 ? unique[realIdx-1].kg : null;
+        const delta = prev !== null ? e.kg - prev : null;
+        let deltaHtml = '';
+        if (delta !== null) {
+            const sign = delta <= 0 ? '' : '+';
+            const col = delta <= 0 ? 'var(--success)' : 'var(--danger)';
+            deltaHtml = '<span class="wt-log-delta" style="color:' + col + '">' + sign + delta.toFixed(1) + '</span>';
+        }
+        const isBaseline = e.dateStr === WT_BASELINE.dateStr;
+        return '<div class="wt-log-item">' +
+            '<span class="wt-log-date">' + wtFormatDate(e.dateStr) + (isBaseline ? ' <span style="color:var(--accent);font-size:9px">BASE</span>' : '') + '</span>' +
+            '<span class="wt-log-avg" style="color:var(--text-muted)">avg ' + avg7.toFixed(1) + '</span>' +
+            '<span class="wt-log-kg">' + e.kg.toFixed(1) + 'kg</span>' +
+            deltaHtml +
+            '</div>';
+    }).join('');
+}
+
+function wtDrawChart(data, rate) {
+    const W = 380, H = 140, PL = 38, PR = 12, PT = 10, PB = 24;
+    const chartW = W - PL - PR;
+    const chartH = H - PT - PB;
+
+    const kgs = data.map(e => e.kg);
+    const minKg = Math.min(...kgs, WT_TARGET_AUG) - 1;
+    const maxKg = Math.max(...kgs) + 1;
+    const kgRange = maxKg - minKg;
+
+    const firstDate = new Date(data[0].dateStr);
+    const lastDate = new Date(JULY_7);
+    const totalDays = (lastDate - firstDate) / 86400000;
+
+    function xPos(dateStr) {
+        const d = new Date(dateStr);
+        const days = (d - firstDate) / 86400000;
+        return PL + (days / totalDays) * chartW;
+    }
+    function yPos(kg) {
+        return PT + chartH - ((kg - minKg) / kgRange) * chartH;
+    }
+
+    // Build 7-day avg points
+    const avgPoints = data.map((e, i) => ({
+        x: xPos(e.dateStr),
+        y: yPos(wtMovingAvg(data, i, 7))
+    }));
+
+    // Projection line from last avg to July 7
+    const lastAvgKg = wtMovingAvg(data, data.length-1, 7);
+    const today = new Date(wtTodayStr() + 'T00:00:00');
+    const daysToJuly = Math.max(0,(JULY_7-today)/86400000);
+    const weeksToJuly = daysToJuly/7;
+    const projKg = lastAvgKg + rate*weeksToJuly;
+    const projX = xPos('2026-07-07');
+    const projY = yPos(projKg);
+    const lastAvgX = avgPoints[avgPoints.length-1].x;
+    const lastAvgY = avgPoints[avgPoints.length-1].y;
+
+    // Target zone y
+    const targetY = yPos(79.5);
+    const target77Y = yPos(77);
+
+    // Grid lines for kg
+    const gridKgs = [];
+    const step = kgRange > 8 ? 2 : 1;
+    for (let kg = Math.ceil(minKg); kg <= maxKg; kg += step) { gridKgs.push(kg); }
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">';
+
+    // Grid lines
+    gridKgs.forEach(kg => {
+        const y = yPos(kg);
+        svg += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W-PR) + '" y2="' + y + '" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>';
+        svg += '<text x="' + (PL-3) + '" y="' + (y+4) + '" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="end" font-family="monospace">' + kg + '</text>';
+    });
+
+    // Target zone band 79–80
+    const band80Y = yPos(80); const band79Y = yPos(79);
+    svg += '<rect x="' + PL + '" y="' + band80Y + '" width="' + chartW + '" height="' + (band79Y-band80Y) + '" fill="rgba(52,211,153,0.08)"/>';
+    svg += '<line x1="' + PL + '" y1="' + band79Y + '" x2="' + (W-PR) + '" y2="' + band79Y + '" stroke="rgba(52,211,153,0.3)" stroke-width="1" stroke-dasharray="4,3"/>';
+    svg += '<text x="' + (W-PR-2) + '" y="' + (band79Y-2) + '" font-size="8" fill="rgba(52,211,153,0.6)" text-anchor="end" font-family="monospace">79kg Jul</text>';
+
+    // 77kg line
+    if (target77Y >= PT && target77Y <= PT+chartH) {
+        svg += '<line x1="' + PL + '" y1="' + target77Y + '" x2="' + (W-PR) + '" y2="' + target77Y + '" stroke="rgba(251,191,36,0.25)" stroke-width="1" stroke-dasharray="3,4"/>';
+        svg += '<text x="' + (W-PR-2) + '" y="' + (target77Y-2) + '" font-size="8" fill="rgba(251,191,36,0.5)" text-anchor="end" font-family="monospace">77kg Aug</text>';
+    }
+
+    // Projection line (dashed)
+    if (data.length >= 2) {
+        svg += '<line x1="' + lastAvgX + '" y1="' + lastAvgY + '" x2="' + projX + '" y2="' + projY + '" stroke="rgba(56,189,248,0.35)" stroke-width="1.5" stroke-dasharray="5,3"/>';
+        // Projection endpoint dot
+        svg += '<circle cx="' + projX + '" cy="' + projY + '" r="3" fill="rgba(56,189,248,0.5)"/>';
+    }
+
+    // Raw weight dots
+    data.forEach(e => {
+        const x = xPos(e.dateStr), y = yPos(e.kg);
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="rgba(255,255,255,0.15)"/>';
+    });
+
+    // 7-day avg line
+    if (avgPoints.length >= 2) {
+        let path = 'M' + avgPoints[0].x + ',' + avgPoints[0].y;
+        for (let i=1; i<avgPoints.length; i++) {
+            path += ' L' + avgPoints[i].x + ',' + avgPoints[i].y;
+        }
+        svg += '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+
+    // Avg dots
+    avgPoints.forEach((p, i) => {
+        svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="3.5" fill="var(--accent)" stroke="var(--card-alt)" stroke-width="1.5"/>';
+    });
+
+    // July 7 vertical line
+    svg += '<line x1="' + projX + '" y1="' + PT + '" x2="' + projX + '" y2="' + (PT+chartH) + '" stroke="rgba(248,113,113,0.2)" stroke-width="1"/>';
+    svg += '<text x="' + (projX-2) + '" y="' + (PT+chartH+12) + '" font-size="8" fill="rgba(248,113,113,0.5)" text-anchor="end" font-family="monospace">7 Jul</text>';
+
+    svg += '</svg>';
+    document.getElementById('wtChartSvg').innerHTML = svg;
+}
+
+// ── NAV ──────────────────────────────────────────────────────────────
+function switchSection(name, btn) {
+    document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.snav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────
+try {
+    buildHeader();
+    buildCountdown();
+    buildMonthBanner();
+    buildFocusCard();
+    buildOctPanel();
+    buildCmp();
+    buildSheet();
+    buildTrends();
+    wtRender();
+} catch(e) {
+    console.error('Dashboard init error:', e);
+}
+</script>
+</body>
+</html>

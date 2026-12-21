@@ -7,6 +7,7 @@ const PAGES = {
   '/vince-training-log': '/vince-training-log.html',
   '/kate-health-dashboard': '/kate-health-dashboard.html',
   '/swt': '/swt.html',
+  '/vince-health-dashboard': '/vince-health-dashboard.html',
 };
 let jwks = null, jwksAt = 0;
 
@@ -16,7 +17,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '').toLowerCase() || '/';
     if (path === '/api/kv') return kv(request, env);
-    if (path === '/') return html('<!doctype html><meta name=viewport content="width=device-width"><title>Training</title><body style="font:18px sans-serif;padding:24px"><p><a href="/vince-training-log">Vince training log</a><p><a href="/kate-health-dashboard">Kate health dashboard</a><p><a href="/swt">Soo Wah training</a>');
+    if (path === '/') return html('<!doctype html><meta name=viewport content="width=device-width"><title>Training</title><body style="font:18px sans-serif;padding:24px"><p><a href="/vince-training-log">Vince training log</a><p><a href="/kate-health-dashboard">Kate health dashboard</a><p><a href="/vince-health-dashboard">Vince health dashboard</a><p><a href="/swt">Soo Wah training</a>');
     const asset = PAGES[path];
     if (!asset) return text('Not found', 404);
     const r = await env.ASSETS.fetch(new Request(new URL(asset, url).toString(), { method: 'GET' }));
