@@ -192,13 +192,18 @@ async function connect(){
  const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.verifier)));
  location.assign('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:S.id,response_type:'code',redirect_uri:REDIRECT,state:S.state,code_challenge_method:'S256',code_challenge:c,scope:'user-modify-playback-state user-read-playback-state playlist-read-private'}));
 }
+// Spotify swaps the refresh token on use, so another open tab may hold a newer one
+const reload=()=>{try{const v=JSON.parse(localStorage.getItem(SK));if(v)S=v}catch(e){}};
+addEventListener('storage',e=>{if(e.key==SK)reload()});
+let renewing=null;
+const renew=()=>renewing=renewing||(async()=>{reload();if(Date.now()<S.exp)return;await token({grant_type:'refresh_token',refresh_token:S.refresh})})().finally(()=>renewing=null);
 async function token(body){
  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:S.id,...body})});
- if(!r.ok){if(r.status==400){delete S.refresh;delete S.access;keep()}throw new Error('Spotify sign-in failed. Connect again.')}
+ if(!r.ok){if(r.status==400&&body.refresh_token){reload();if(S.refresh!=body.refresh_token)return;delete S.refresh;delete S.access;keep()}throw new Error('Spotify sign-in failed. Connect again.')}
  const j=await r.json();S.access=j.access_token;S.exp=Date.now()+(j.expires_in-60)*1000;if(j.refresh_token)S.refresh=j.refresh_token;keep();
 }
 async function api(path,method='GET',body){
- if(!(Date.now()<S.exp))await token({grant_type:'refresh_token',refresh_token:S.refresh});
+ if(!(Date.now()<S.exp))await renew();
  const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+S.access},body:body&&JSON.stringify(body)});
  if(!r.ok){const e=new Error('Spotify error '+r.status);e.status=r.status;throw e}
  if(r.status==204)return null;
