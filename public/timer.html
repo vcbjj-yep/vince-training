@@ -110,7 +110,7 @@ let armed='';
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,i=+b.dataset.i,t=T[cur];
- if(a=='test'){audio();cue(b.dataset.v);return}
+ if(a=='test'){audio();testCue(b.dataset.v);return}
  if((a=='del'||a=='reset')&&armed!=a){armed=a;b.textContent='Tap again to confirm';return}
  armed='';
  if(a=='pick')cur=i;
@@ -138,7 +138,7 @@ async function wake(){try{lock=await navigator.wakeLock.request('screen');$('not
 function enter(i,carry=0){
  idx=i;if(i>=q.length)return finish();
  const p=q[i];remain=p.sec*1000-carry;end=Date.now()+remain;lastSec=Math.ceil(remain/1000);
- cue(p.snd);say(p.name);music(p);paint();
+ if(usesMusic()&&mode()=='gap')gapCue(p.snd);else cue(p.snd);say(p.name);music(p);paint();
 }
 function paint(){
  const p=q[idx];if(!p)return;
@@ -163,12 +163,12 @@ function finish(){
  idx=q.length;clearInterval(tick);musicPause();[0,1,2].forEach(n=>beep(1320,.7,n*.9));setTimeout(()=>{if(idx>=q.length)humOff()},3000);say('Workout complete');
  $('run').style.background=C.cool;$('ph').textContent='Done';$('big').textContent='00:00';$('where').textContent=$('next').textContent=$('left').textContent='';
 }
-function audio(){try{if(navigator.audioSession)navigator.audioSession.type=usesMusic()?'ambient':'playback';if(ac&&ac.state!='closed')ac.close();ac=new (self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}}
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type=(S.refresh&&mode()!='gap')?mode():'playback';if(ac&&ac.state!='closed')ac.close();ac=new (self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}}
 $('go').onclick=()=>{
  q=build(T[cur]);if(!q.length)return;
  audio();
  paused=false;$('pause').textContent='Pause';$('run').style.display='flex';wake();
- clearInterval(tick);humOn();tick=setInterval(loop,100);enter(0);
+ clearInterval(tick);if(!(usesMusic()&&mode()=='gap'))humOn();tick=setInterval(loop,100);enter(0);
 };
 $('pause').onclick=()=>{if(idx>=q.length)return;paused=!paused;if(paused){remain=end-Date.now();musicPause()}else{end=Date.now()+remain;ac&&ac.resume();musicResume()}$('pause').textContent=paused?'Resume':'Pause'};
 function jump(i){if(i<q.length){clearInterval(tick);tick=setInterval(loop,100)}enter(i);if(paused&&i<q.length)remain=q[i].sec*1000}
@@ -183,6 +183,7 @@ let S={},lists=[],playing='',chain=Promise.resolve();
 try{S=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
 S.id=S.id||'6ff863c3f3324f7fb47f1100f7ea397b';
 const keep=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const mode=()=>S.mode||'gap';
 const usesMusic=()=>!!(S.refresh&&Object.values(T[cur].music||{}).some(Boolean));
 const msg=m=>{$('mus').textContent=m;const x=$('spmsg');if(x)x.textContent=m};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -225,6 +226,20 @@ async function remember(){
  const n=await api('/me/player');
  if(n&&n.item&&n.context&&n.context.uri==playing){S.pos=S.pos||{};S.pos[playing]={uri:n.item.uri,ms:n.progress_ms};keep()}
 }
+// pause Spotify, beep, resume: does not rely on the phone mixing the two
+function gapCue(k){queue(async()=>{
+ try{await api('/me/player/pause','PUT')}catch(e){if(e.status!=403)throw e}
+ revive();cue(k);await new Promise(r=>setTimeout(r,1100));
+ if(!paused&&idx<q.length)try{await play()}catch(e){if(e.status!=403)throw e}
+})}
+function testCue(k){
+ if(!(S.refresh&&mode()=='gap'))return cue(k);
+ queue(async()=>{
+  let was=false;try{const n=await api('/me/player');was=!!(n&&n.is_playing);if(was)await api('/me/player/pause','PUT')}catch(e){}
+  revive();cue(k);await new Promise(r=>setTimeout(r,1100));
+  if(was)await play();
+ });
+}
 function music(p){
  if(!usesMusic())return;
  const m=T[cur].music,want=(p.sec>=20&&m[p.name])||m['']||'';
@@ -249,7 +264,7 @@ function renderSp(){
  }else{
   const names=[...new Set(t.cycles.flatMap(c=>c.p.filter(p=>p.sec>=20).map(p=>p.name)))];
   const sel=(label,key)=>row(esc(label),`<select data-m="${esc(key)}" style="max-width:190px"><option value="">${key?'Same as whole workout':'No music'}</option>${lists.map(l=>`<option value="${esc(l.uri)}" ${m[key]==l.uri?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`);
-  h+=sel('Music: whole workout','')+names.map(n=>sel(n,n)).join('')+'<div class="row"><button data-s="reload">Reload playlists</button><button data-s="off">Disconnect</button></div>';
+  h+=sel('Music: whole workout','')+names.map(n=>sel(n,n)).join('')+row('Beep mode with music',`<select data-bm aria-label="beep mode">${[['gap','Pause music, beep, resume'],['ambient','Mix A'],['transient','Mix B'],['playback','Mix C']].map(([v,l])=>`<option value="${v}" ${mode()==v?'selected':''}>${l}</option>`).join('')}</select>`)+'<div class="row"><button data-s="reload">Reload playlists</button><button data-s="off">Disconnect</button></div>';
  }
  $('sp').innerHTML=h+'<div class="row"><small id="spmsg" role="status"></small></div></div>';
 }
@@ -257,6 +272,7 @@ async function loadLists(){
  try{lists=(((await api('/me/playlists?limit=50'))||{}).items||[]).filter(Boolean);renderSp()}catch(e){renderSp();msg(e.message)}
 }
 document.addEventListener('change',e=>{
+ if(e.target.dataset.bm!==undefined){S.mode=e.target.value;keep()}
  if(e.target.id=='cid'){S.id=e.target.value.trim();keep()}
  const k=e.target.dataset.m;
  if(k!==undefined){(T[cur].music=T[cur].music||{})[k]=e.target.value;save()}
