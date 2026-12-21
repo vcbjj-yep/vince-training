@@ -1227,7 +1227,7 @@ details.oct-details>summary{font-family:'DM Sans',sans-serif;font-size:15px;font
         <div class="hcard-title amber"><span class="dot"></span>Top 3 Priority Focus Areas</div>
         <div class="flag warn"><strong>① Visceral Fat</strong> — Root cause driving HbA1c, BP, and AF risk simultaneously. RPE 5–6 training + modest caloric deficit + sleep quality. Target: rating 15 → ≤12 by July.</div>
         <div class="flag ok"><strong>② HbA1c & Insulin Sensitivity</strong> — July blood test checkpoint. Resistance training + post-meal walks + carb timing. Target: ≤5.4% removes pre-diabetic classification.</div>
-        <div class="flag indigo"><strong>③ HPG Axis Recovery</strong> — Testosterone taper protocol active. July panel confirms LH/FSH recovery. Cortisol result will show whether caregiver stress is still suppressing HPG axis.</div>
+        <div class="flag indigo"><strong>③ Energy</strong> — Testosterone cream finished; stopped for now on doctor's prescription (10 Nov 2026). DHEA on alternate days for energy levels.</div>
     </div>
 
 </div>
@@ -1392,8 +1392,8 @@ details.oct-details>summary{font-family:'DM Sans',sans-serif;font-size:15px;font
 
         <div class="supp-time">Morning</div>
         <div class="supp-row">
-            <span>Testosterone cream — 0.5ml taper protocol<br><span style="font-size:10px;color:var(--text-dim)">100mg/30ml · 1.67mg applied · HPG axis recovery</span></span>
-            <span class="stag daily">Daily</span>
+            <span>DHEA<br><span style="font-size:10px;color:var(--text-dim)">Energy levels · replaced testosterone cream (stopped 10 Nov 2026)</span></span>
+            <span class="stag altday">Alt day</span>
         </div>
         <div class="supp-row">
             <span>Creatine — 5g</span>
@@ -1455,7 +1455,7 @@ details.oct-details>summary{font-family:'DM Sans',sans-serif;font-size:15px;font
 
     <div class="hcard">
         <div class="hcard-title amber"><span class="dot"></span>Supplement Notes</div>
-        <div class="flag info">Calcium D-Glucarate supports oestradiol clearance via glucuronidation — directly relevant on testosterone taper as T aromatises to E2. Oct E2 was 65 pmol/L (lab range 41–159).</div>
+        <div class="flag info">Calcium D-Glucarate supports oestradiol clearance via glucuronidation — Oct E2 was 65 pmol/L (lab range 41–159).</div>
         <div class="flag ok" style="margin-top:8px"><strong>Vins AMC (Amla + Turmeric + Mountain Salt):</strong> Amla supports lipid and glucose management — directly relevant to July panel. Turmeric supports hsCRP reduction. Mountain Salt described by manufacturer as supporting BP regulation and heart rhythm — mention to cardiologist at June review. 4 caps/day split breakfast and dinner.</div>
         <div class="flag info" style="margin-top:8px"><strong>SAMe:</strong> Supports methylation and liver detox pathways. Monitor for mood changes at initiation (rare but documented). Note: liver cysts found on ultrasound Jun 2026 — flag hepatic supplement load to functional medicine doctor.</div>
         <div class="flag indigo" style="margin-top:8px">Q-Zinc: alternate day dosing avoids copper depletion from long-term daily use. Add serum zinc to July panel request if possible.</div>
@@ -1795,19 +1795,16 @@ const FOCUS = [
         color: 'var(--indigo)',
         colorHex: '#818cf8',
         num: '3',
-        eyebrow: 'Priority 3 · HPG Axis Recovery',
-        title: 'Testosterone Taper & HPG Recovery',
-        subtitle: 'Low-dose taper protocol (1.67mg/day applied) — goal is HPG axis restart, not replacement. Your body resuming endogenous production independently.',
+        eyebrow: 'Priority 3 · Energy',
+        title: 'Energy & DHEA',
+        subtitle: "Testosterone cream finished; stopped for now on doctor's prescription (10 Nov 2026). DHEA on alternate days for energy levels.",
         metrics: [
-            { val: 'Taper', label: 'Protocol', target: '1.67mg/day', color: 'var(--indigo)' },
+            { val: 'DHEA', label: 'Protocol', target: 'Alternate days', color: 'var(--indigo)' },
             { val: '58.9kg', label: 'Muscle', target: 'Held by BJJ ✓', color: 'var(--success)' },
             { val: 'Age 43', label: 'Metabolic', target: 'Target 38–42', color: 'var(--success)' }
         ],
         actions: [
-            { icon: '', text: '<strong>Cardiology review completed 5 Jun 2026</strong> — Concor stop approved. Haematocrit was 0.45 L/L on 20 Oct (in range).' },
-            { icon: '🧪', text: '<strong>LH and FSH are not on the doctor sheet</strong> — ask for them with the next panel. Testosterone: 29.7 (Aug 2025) → 10.2 (Jul 2026) → 8.5 nmol/L (Oct 2026).' },
-            { icon:'', text: '<strong>Cortisol 411 (Aug 2025) / 398 (Jul 2026) and DHEA 6.64 / 5.95</strong> are on the sheet. No cortisol range is printed; DHEA is inside 2.41–11.60.' },
-            { icon: '🌿', text: '<strong>Calcium D-Glucarate supports E2 clearance</strong> — T aromatises to oestradiol even at taper dose. Oct E2 was 65 pmol/L (lab range 41–159).' }
+                { icon: '🧪', text: 'DHEA may affect hormone results (testosterone, E2, DHEA). Tell your doctor at the next panel.' }
         ]
     }
 ];
@@ -2305,7 +2302,7 @@ const TREND_GNOTES = {
     },
     'Lipids': 'LDL-C is above the lab\'s 2.60 flag at all five draws (lowest: Jul 2026, 2.72). Triglycerides and HDL are in range every time (see the Sheet tab).',
     'Red cells & white cells': 'Haemoglobin and white cells stay inside range at every draw. WBC 4.6 (Oct) is the lowest of the five but still above the 4.0 limit. RBC is above range at 4 of 5 draws. Ferritin on the sheet: 75 (Dec 2025) and 94 (Jul 2026), no range printed.',
-    'Testosterone & related': 'Testosterone 29.7 (Aug 2025, above range) → 10.2 → 8.5. The dashboard lists a testosterone taper protocol; its start date is not recorded, so no link is drawn between the two. LH and FSH are not on the sheet.',
+    'Testosterone & related': 'Testosterone 29.7 (Aug 2025, above range) → 10.2 → 8.5. Testosterone cream was stopped on 10 Nov 2026, after the Oct draw; DHEA is now taken on alternate days. LH and FSH are not on the sheet.',
     'B12, folate & homocysteine': 'B12 was high at both draws where it was measured (998, then 869). Folate went from above range (March) to in range (July). Homocysteine improved from 20 to 12, still above your ≤8 dashboard target. None of the three was measured in Oct.'
 };
 
