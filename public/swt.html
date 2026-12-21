@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soo Wah Training v2.2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0f14;
+  --card: #161b24;
+  --card-alt: #1c2230;
+  --accent: #7dd3a8;
+  --accent-glow: rgba(125,211,168,0.15);
+  --accent-warm: #f0b866;
+  --text: #e8ecf1;
+  --text-dim: #7a8599;
+  --text-muted: #4a5568;
+  --border: #252d3d;
+  --danger: #f06868;
+  --danger-bg: rgba(240,104,104,0.1);
+  --success: #7dd3a8;
+  --success-bg: rgba(125,211,168,0.1);
+  --warn: #f0b866;
+  --warn-bg: rgba(240,184,102,0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:env(safe-area-inset-top) 16px 160px;
+  max-width:430px;
+  margin:0 auto;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+/* ── Header ── */
+.header {
+  padding:20px 0 16px;
+  position:relative;
+}
+.header-badge {
+  display:inline-block;
+  background:var(--accent-glow);
+  color:var(--accent);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:20px;
+  margin-bottom:8px;
+}
+.header h1 {
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-0.5px;
+  line-height:1.2;
+}
+.header-sub {
+  color:var(--text-dim);
+  font-size:13px;
+  margin-top:4px;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:20px;
+}
+.stat-pill {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 8px;
+  text-align:center;
+}
+.stat-label {
+  font-size:9px;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  display:block;
+}
+.stat-val {
+  font-family:'JetBrains Mono',monospace;
+  font-size:16px;
+  font-weight:700;
+}
+
+/* ── Navigation ── */
+.nav-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:10px 16px;
+  margin-bottom:20px;
+}
+.nav-bar button {
+  background:var(--card-alt);
+  border:1px solid var(--border);
+  color:var(--text);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav-bar button:active { background:var(--accent); color:var(--bg); }
+.nav-info { text-align:center; }
+.nav-week {
+  font-size:18px;
+  font-weight:700;
+}
+.nav-date {
+  font-size:11px;
+  color:var(--text-dim);
+}
+
+/* ── Section Toggle ── */
+.section-tabs {
+  display:flex;
+  gap:6px;
+  margin-bottom:20px;
+}
+.section-tab {
+  flex:1;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text-dim);
+  padding:10px;
+  border-radius:var(--radius-sm);
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+  cursor:pointer;
+}
+.section-tab.active {
+  background:var(--accent);
+  color:var(--bg);
+  border-color:var(--accent);
+}
+
+/* ── Cards ── */
+.phase-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.phase-title {
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:var(--accent);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.phase-title .dot {
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  display:inline-block;
+}
+
+/* ── Exercise Item ── */
+.ex-item {
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.ex-item:last-child { border:none; padding-bottom:0; }
+.ex-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:6px;
+}
+.ex-name {
+  font-size:16px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.3;
+}
+.ex-badge {
+  font-size:9px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  padding:3px 8px;
+  border-radius:6px;
+  white-space:nowrap;
+  flex-shrink:0;
+  margin-left:8px;
+}
+.ex-badge.bilateral { background:var(--accent-glow); color:var(--accent); }
+.ex-badge.unilateral { background:var(--warn-bg); color:var(--warn); }
+.ex-rx {
+  font-size:13px;
+  color:var(--text-dim);
+  margin-bottom:4px;
+}
+.ex-cue {
+  font-size:12px;
+  color:var(--accent);
+  font-style:italic;
+  margin-bottom:8px;
+}
+
+/* ── Clinical Flags ── */
+.flag {
+  font-size:11px;
+  font-weight:600;
+  padding:8px 12px;
+  border-radius:var(--radius-sm);
+  margin-bottom:10px;
+  line-height:1.4;
+}
+.flag.warn { background:var(--warn-bg); color:var(--warn); border-left:3px solid var(--warn); }
+.flag.danger { background:var(--danger-bg); color:var(--danger); border-left:3px solid var(--danger); }
+.flag.info { background:var(--accent-glow); color:var(--accent); border-left:3px solid var(--accent); }
+
+/* ── Set Tracking ── */
+.set-grid {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:10px;
+}
+.set-row {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:var(--bg);
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+}
+.set-label {
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-dim);
+  width:28px;
+  flex-shrink:0;
+}
+.set-input {
+  background:var(--card-alt);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;
+  padding:10px 6px;
+  width:60px;
+  text-align:center;
+  -webkit-appearance:none;
+}
+.set-input:focus { border-color:var(--accent); outline:none; }
+.set-input::placeholder { color:var(--text-muted); font-size:11px; }
+
+.set-btns {
+  display:flex;
+  gap:4px;
+  margin-left:auto;
+}
+.btn-done, .btn-fail {
+  border:none;
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn-done {
+  background:var(--success-bg);
+  color:var(--success);
+}
+.btn-done.checked {
+  background:var(--success);
+  color:var(--bg);
+}
+.btn-fail {
+  background:var(--danger-bg);
+  color:var(--danger);
+}
+.btn-fail.checked {
+  background:var(--danger);
+  color:#fff;
+}
+
+/* ── Timer ── */
+.timer-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  background:var(--card-alt);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text-dim);
+  padding:12px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:8px;
+  transition:all 0.2s;
+}
+.timer-btn.running {
+  background:var(--accent);
+  color:var(--bg);
+  border-color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-size:22px;
+  font-weight:800;
+}
+.timer-btn.done-timer {
+  background:var(--success-bg);
+  color:var(--success);
+  border-color:var(--success);
+}
+
+/* ── Finisher ── */
+.finisher-card {
+  background:linear-gradient(135deg, #1a1f2e 0%, #162028 100%);
+  border:1px solid var(--accent);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:16px;
+}
+.finisher-title {
+  font-size:13px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--accent-warm);
+  margin-bottom:10px;
+}
+
+/* ── Warm-up ── */
+.warmup-card {
+  background:linear-gradient(135deg, #1a2420 0%, #161b24 100%);
+  border:1px solid rgba(125,211,168,0.3);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:16px;
+}
+.warmup-item {
+  padding:8px 0;
+  border-bottom:1px solid rgba(125,211,168,0.1);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.warmup-item:last-child { border:none; }
+.warmup-check {
+  width:24px;height:24px;
+  border:2px solid var(--accent);
+  border-radius:6px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  font-size:14px;
+}
+.warmup-check.checked {
+  background:var(--accent);
+  color:var(--bg);
+}
+.warmup-text {
+  font-size:13px;
+  color:var(--text);
+  line-height:1.4;
+}
+.warmup-text small {
+  display:block;
+  color:var(--text-dim);
+  font-size:11px;
+}
+
+/* ── Pain Check ── */
+.pain-section {
+  margin:10px 0;
+  padding:10px 12px;
+  background:var(--bg);
+  border-radius:var(--radius-sm);
+}
+.pain-label {
+  font-size:11px;
+  color:var(--text-dim);
+  margin-bottom:6px;
+  display:flex;
+  justify-content:space-between;
+}
+.pain-slider {
+  width:100%;
+  -webkit-appearance:none;
+  height:6px;
+  border-radius:3px;
+  background:var(--border);
+  outline:none;
+}
+.pain-slider::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:22px;height:22px;
+  border-radius:50%;
+  background:var(--accent);
+  cursor:pointer;
+}
+
+/* ── Session Summary ── */
+.summary-bar {
+  position:fixed;
+  bottom:0;
+  left:0;right:0;
+  background:var(--card);
+  border-top:1px solid var(--border);
+  padding:12px 16px env(safe-area-inset-bottom);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:100;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.summary-progress {
+  font-size:12px;
+  color:var(--text-dim);
+}
+.summary-progress strong {
+  color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-size:16px;
+}
+.summary-btn {
+  background:var(--accent);
+  color:var(--bg);
+  border:none;
+  padding:12px 20px;
+  border-radius:var(--radius-sm);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ── Notes ── */
+.notes-area {
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  padding:12px;
+  resize:vertical;
+  min-height:60px;
+  margin-top:10px;
+}
+.notes-area:focus { border-color:var(--accent); outline:none; }
+.notes-area::placeholder { color:var(--text-muted); }
+
+/* ── Hidden sections ── */
+.hidden { display:none !important; }
+
+/* ── Scroll padding ── */
+.spacer { height:80px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">Soo Wah Performance</div>
+  <h1>Training System</h1>
+  <div class="header-sub" id="headerSub">Loading...</div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-pill"><span class="stat-label">Weight</span><span class="stat-val">66.5kg</span></div>
+  <div class="stat-pill"><span class="stat-label">Target</span><span class="stat-val">61.5kg</span></div>
+  <div class="stat-pill"><span class="stat-label">Fat %</span><span class="stat-val">40.5%</span></div>
+</div>
+
+<div class="nav-bar">
+  <button onclick="changeWeek(-1)">◀</button>
+  <div class="nav-info">
+    <div class="nav-week" id="navWeek">Week 1</div>
+    <div class="nav-date" id="navDate"></div>
+  </div>
+  <button onclick="changeWeek(1)">▶</button>
+</div>
+
+<div class="section-tabs">
+  <div class="section-tab active" data-tab="dayA" onclick="switchTab('dayA',this)">Session 1</div>
+  <div class="section-tab" data-tab="dayB" onclick="switchTab('dayB',this)">Session 2</div>
+</div>
+
+<div id="content"></div>
+<div class="spacer"></div>
+
+<div class="summary-bar">
+  <div class="summary-progress">
+    Sets done<br><strong id="setsCount">0 / 0</strong>
+  </div>
+  <button class="summary-btn" onclick="copySummary()">📋 Copy Summary</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// SOO WAH TRAINING SYSTEM v2.2
+// Subject: 66yo Female — STRONGER OVERALL since programme start
+// Constraints:
+//   L shoulder impingement (limited extension — unchanged)
+//   L elbow clicks on extension (NEW — monitor, stop if painful)
+//   L achilles tightness (posterior chain)
+//   R foot EHL surgery 15+ yrs ago — strength improving, ROM still blocked
+//     (scar tissue adhesion limiting range, muscle activating well)
+//   Bilateral low ankle ROM (L=achilles, R=anterior compartment)
+// Goals: -5kg, HbA1c ≤5.6, overall strength
+// ══════════════════════════════════════════
+
+// ── State ──
+let state = {
+  currentWeek: 0,
+  activeTab: 'dayA',
+  sets: {},       // {exerciseKey: [{kg,reps,done,failed}]}
+  warmups: {},    // {weekKey: [bool]}
+  pain: {},       // {exerciseKey: number}
+  notes: {}       // {sessionKey: string}
+};
+
+// ── Schedule ──
+// Week 0 = week of 14 April 2026 (Mon)
+// Session 1 = Tuesday, Session 2 = Friday
+const EPOCH = new Date(2026, 3, 13); // 13 April 2026 Monday
+
+function getSessionDates(weekNum) {
+  const weekStart = new Date(EPOCH);
+  weekStart.setDate(weekStart.getDate() + weekNum * 7);
+  const tue = new Date(weekStart);
+  tue.setDate(tue.getDate() + 1); // Tuesday
+  const fri = new Date(weekStart);
+  fri.setDate(fri.getDate() + 4); // Friday
+  return { dayA: tue, dayB: fri };
+}
+
+function formatDate(d) {
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+}
+
+function getBlockIndex(weekNum) {
+  return Math.floor(weekNum / 3) % 3;
+}
+
+// ══════════════════════════════════════════
+// EXERCISE POOLS — CLINICALLY APPROPRIATE
+// ══════════════════════════════════════════
+// Design principles for this subject:
+// - NO overhead pressing (shoulder impingement)
+// - L ELBOW: avoid full elbow extension under load — stop 5-10° short
+//   of lockout on all push/pull movements. Click without pain = monitor.
+//   Click WITH pain = stop that exercise immediately.
+// - NO deep lunges or split squats (ankle ROM bilateral)
+// - Squat depth limited to just-below-knee (proven tolerable)
+// - Pulling: cable/band rows at waist-chest height only
+// - L arm: reduced ROM exercises, lighter loads, isometric options
+// - All loads conservative but PROGRESSING — subject is stronger overall
+// - L ankle: achilles tightness — KOT stretches in warm-up
+// - R foot: EHL post-surgical — strength improving, ROM still blocked
+//   → scar tissue adhesion = primary ROM limiter now
+//   → cross-friction mobilisation in warm-up is CRITICAL
+//   → can increase load on bilateral lower body
+//   → still avoid heavy push-off movements on R foot
+// - Emphasis on hip hinge, glute activation, anti-rotation trunk work
+
+const WARMUP_PROTOCOL = [
+  { text: "Ball on wall — straight L arm, 10x CW + 10x ACW circles (facing wall)", sets: 2 },
+  { text: "Ball on wall — straight L arm, 10x CW + 10x ACW circles (perpendicular)", sets: 2 },
+  { text: "Ball on L upper pec — 10x CW + 10x ACW circles", sets: 2 },
+  { text: "L arm 90° elbow at hip — band tension hold 15s", sets: 3 },
+  { text: "L elbow: gentle extension/flexion circles × 10 — note any click/pain", sets: 1 },
+  { text: "L achilles wall stretch — knees over toes, gentle hold 20s", sets: 2 },
+  { text: "R foot scar tissue mobilisation — cross-friction along R dorsal foot/anterior shin, 45s (PRIORITY — ROM limiter)", sets: 2 },
+  { text: "R foot EHL rehab: seated active big toe extension — lift big toe only, hold 3s × 10", sets: 2 },
+  { text: "R foot towel scrunch — place towel on floor, scrunch with R toes × 10", sets: 2 },
+  { text: "Bilateral ankle circles — 10 each direction, each foot (seated)", sets: 1 },
+  { text: "Bodyweight box squat — slow descent, controlled, below-knee if tolerable × 5", sets: 2 },
+  { text: "Cat-cow spinal mobilisation × 8", sets: 1 },
+  { text: "Glute bridges × 10 (activation)", sets: 2 }
+];
+
+// 3 blocks x 2 days, rotating every 3 weeks
+// Each session: Warm-up (12min) + Main (4 exercises, 3 sets each ~35min) + Finisher (10-12min) + Cool-down (5min) = ~65min
+
+const DAY_A_BLOCKS = [
+  // Block 1: Foundation — Bilateral focus, machine-supported
+  {
+    name: "Foundation Phase",
+    exercises: [
+      {
+        name: "Goblet Box Squat (High Box)",
+        base: 8, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 75,
+        cue: "Sit back to box, pause 1s, drive through heels. Depth: just below knee line.",
+        flags: [{ type: "warn", text: "ANKLES: Keep heels flat. L side: if achilles pulls, raise box. R side: reduced toe grip is normal — EHL strength up but ROM still blocked." }],
+        category: "lower"
+      },
+      {
+        name: "Seated Cable Row (Neutral Grip)",
+        base: 18, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 60,
+        cue: "Squeeze shoulder blades 2s at end. Elbows close to body.",
+        flags: [
+          { type: "info", text: "SHOULDER: Neutral grip protects L shoulder. No full extension on L arm." },
+          { type: "warn", text: "L ELBOW: Do NOT fully extend L arm on return. Stop 5-10° short of lockout. If click becomes painful, stop." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "DB Hip Thrust (Bench Supported)",
+        base: 10, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 60,
+        cue: "Shoulders on bench edge. Squeeze glutes hard at top for 2s.",
+        flags: [],
+        category: "hinge"
+      },
+      {
+        name: "Pallof Press (Cable/Band)",
+        base: 7, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 45,
+        cue: "Arms at chest height, press out slowly, resist rotation. 3s hold at full extension.",
+        flags: [
+          { type: "info", text: "SHOULDER: Keep arms below shoulder height. Press from sternum." },
+          { type: "warn", text: "L ELBOW: Press to comfortable extension only — do NOT lock out L elbow. If clicking increases, reduce range." }
+        ],
+        category: "core"
+      }
+    ],
+    finisher: {
+      name: "Treadmill Walk — Incline Intervals",
+      duration: 10,
+      description: "2min flat warm-up → alternate 1min at 5% incline / 1min flat × 4 rounds. Speed: comfortable brisk walk (4.5-5.5 km/h). Target RPE 5-6.",
+      flags: [{ type: "warn", text: "L ACHILLES: If tightens on incline, reduce to 3%. R FOOT EHL: Incline demands toe extension at push-off — reduce speed if R foot cramps or feels weak." }]
+    }
+  },
+  // Block 2: Progressive — Introduce unilateral, slightly higher demand
+  {
+    name: "Progressive Phase",
+    exercises: [
+      {
+        name: "Landmine Squat",
+        base: 12, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 75,
+        cue: "Hold barbell end at chest. Natural forward lean is fine. Squat to box if needed.",
+        flags: [{ type: "warn", text: "ANKLES: Landmine forward lean reduces ankle demand — good for both L achilles and R EHL. Box squat option if unstable." }],
+        category: "lower"
+      },
+      {
+        name: "Single Arm Cable Row (R arm full / L arm partial ROM)",
+        base: 10, type: "unilateral", measure: "reps", reps: 10, sets: 3, rest: 60,
+        cue: "R arm: full range. L arm: pull only to comfortable end range — do NOT force extension.",
+        flags: [
+          { type: "danger", text: "L SHOULDER: Reduce range on L side. Stop before impingement bite. If pain >3/10 switch to isometric hold." },
+          { type: "warn", text: "L ELBOW: On the return phase, do NOT snap to full extension. Slow controlled return, stop short of lockout." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "KB Romanian Deadlift",
+        base: 14, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 60,
+        cue: "Soft knee bend, hinge from hips. KB stays close to legs. Feel hamstring stretch.",
+        flags: [],
+        category: "hinge"
+      },
+      {
+        name: "Dead Bug (Bodyweight)",
+        base: 0, type: "bilateral", measure: "reps", reps: 8, sets: 3, rest: 45,
+        cue: "Lower back pressed into floor at all times. Extend opposite arm + leg slowly. 3s each rep.",
+        flags: [
+          { type: "info", text: "SHOULDER: L arm does not need to go fully overhead — stop at comfortable range." },
+          { type: "info", text: "L ELBOW: Keep L elbow slightly bent when extending L arm — no full lockout." }
+        ],
+        category: "core"
+      }
+    ],
+    finisher: {
+      name: "Rower — Steady State",
+      duration: 10,
+      description: "10 minutes on Matrix ERG rower. Damper 3-4. Stroke rate 18-22. Target RPE 5-6. Focus on leg drive, not arm pull.",
+      flags: [{ type: "info", text: "SHOULDER: Let legs do 80% of work. Arms just guide — no aggressive pull." }]
+    }
+  },
+  // Block 3: Functional — More movement variety, bodyweight integration
+  {
+    name: "Functional Phase",
+    exercises: [
+      {
+        name: "TRX Assisted Squat",
+        base: 0, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 60,
+        cue: "Hold TRX handles, lean back slightly. Use support to control depth. Go as deep as comfortable below knee.",
+        flags: [
+          { type: "info", text: "ANKLES: TRX support offloads both ankles. Reduces R foot toe-off demand (EHL). Great for depth work." },
+          { type: "info", text: "L ELBOW: TRX grip keeps elbow bent — low risk. If clicking, lighten pull on L handle." }
+        ],
+        category: "lower"
+      },
+      {
+        name: "Band Pull-Apart (Chest Height)",
+        base: 0, type: "bilateral", measure: "reps", reps: 15, sets: 3, rest: 45,
+        cue: "Light band. Arms at chest height ONLY — not overhead. Squeeze shoulder blades together.",
+        flags: [
+          { type: "warn", text: "SHOULDER: Arms stay at or below chest height. L arm follows to comfortable range only." },
+          { type: "warn", text: "L ELBOW: Arms extend during pull-apart — use lightest band. Stop before full L elbow lockout. Click = reduce range." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "Swiss Ball Glute Bridge",
+        base: 0, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 60,
+        cue: "Heels on swiss ball. Lift hips, hold 2s. Challenges stability and glutes.",
+        flags: [{ type: "warn", text: "ANKLES: Heels on ball — ankles in neutral. If L achilles uncomfortable, switch to flat floor bridges. R foot: no toe-off demand here — safe." }],
+        category: "hinge"
+      },
+      {
+        name: "Farmer Carry (Light DBs)",
+        base: 6, type: "bilateral", measure: "time", duration: 30, sets: 3, rest: 60,
+        cue: "Stand tall, shoulders back, walk slowly 15m and back. Grip hard, breathe steady.",
+        flags: [{ type: "info", text: "R FOOT: EHL strength improving — walk with deliberate heel-to-toe roll. Good functional rehab. ROM still limited so don't force toe-off push." }],
+        category: "carry"
+      }
+    ],
+    finisher: {
+      name: "Elliptical — Steady State",
+      duration: 10,
+      description: "10 minutes on elliptical. Resistance level 3-5. RPE 5-6. This is ankle-friendly — no impact.",
+      flags: [{ type: "info", text: "BEST CARDIO OPTION: No impact + continuous motion. L achilles: no stretch demand. R foot EHL: pedal eliminates toe-off entirely. Use this on high-discomfort days." }]
+    }
+  }
+];
+
+const DAY_B_BLOCKS = [
+  // Block 1: Foundation
+  {
+    name: "Foundation Phase",
+    exercises: [
+      {
+        name: "Lat Pulldown (Narrow Neutral Grip)",
+        base: 20, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 60,
+        cue: "Pull to upper chest. Neutral grip reduces shoulder impingement risk. Control the return — 3s up.",
+        flags: [
+          { type: "warn", text: "SHOULDER: Narrow neutral grip ONLY. Stop the pull when L arm reaches comfortable end range." },
+          { type: "warn", text: "L ELBOW: On the return, do NOT let L arm snap to full extension. Control the eccentric — stop 5-10° short." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "DB Sumo Deadlift",
+        base: 10, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 75,
+        cue: "Wide stance, toes out. DB hangs between legs. Push floor away. Squeeze glutes at top.",
+        flags: [{ type: "info", text: "ANKLES: Wide stance + toes-out minimises both L achilles stretch and R foot EHL toe-off demand. Ideal stance." }],
+        category: "hinge"
+      },
+      {
+        name: "Wall Push-Up (Hands Elevated)",
+        base: 0, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 45,
+        cue: "Hands on wall at chest height. Lower chest to wall, push away. Body straight.",
+        flags: [
+          { type: "danger", text: "L SHOULDER: Reduce depth on L side if impingement bites. Hands can be slightly lower than chest." },
+          { type: "warn", text: "L ELBOW: Wall push-ups demand elbow extension at the top. Do NOT lock out — keep a soft bend at the push-away. If clicking increases with reps, stop." }
+        ],
+        category: "push"
+      },
+      {
+        name: "Side Plank (Knees, 20s Hold)",
+        base: 0, type: "unilateral", measure: "time", duration: 20, sets: 3, rest: 45,
+        cue: "From knees. Elbow under shoulder. Stack hips. Hold rigid. Both sides.",
+        flags: [{ type: "warn", text: "SHOULDER: When on L side, ensure elbow is directly under shoulder. If L shoulder pain, skip L side." }],
+        category: "core"
+      }
+    ],
+    finisher: {
+      name: "Rower Intervals",
+      duration: 10,
+      description: "10 min total: 45s moderate effort / 15s easy × 10 rounds. Damper 3. Focus on legs not arms.",
+      flags: [
+        { type: "info", text: "SHOULDER: Light grip. Let the legs do the work." },
+        { type: "info", text: "L ELBOW: Rower arm pull involves elbow extension — keep grip light, don't lock out at the finish." }
+      ]
+    }
+  },
+  // Block 2: Progressive
+  {
+    name: "Progressive Phase",
+    exercises: [
+      {
+        name: "Cable Pull-Through",
+        base: 12, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 60,
+        cue: "Face away from cable. Hinge at hips, pull cable through legs. Squeeze glutes at top.",
+        flags: [{ type: "info", text: "L ELBOW: Arms straight but under minimal tension — low risk. Monitor for clicks." }],
+        category: "hinge"
+      },
+      {
+        name: "Chest Supported DB Row (Incline Bench)",
+        base: 6, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 60,
+        cue: "Lie face down on 30° bench. Row DBs to hips. Takes L shoulder out of stabilisation role.",
+        flags: [
+          { type: "info", text: "SHOULDER: Chest support removes L shoulder stabilisation demand. L arm rows to comfortable range." },
+          { type: "warn", text: "L ELBOW: On the lower phase, do NOT let L arm drop to full extension. Stop short. Slow 3s lowering." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "Step-Up (Low Box, 15cm)",
+        base: 2, type: "unilateral", measure: "reps", reps: 8, sets: 3, rest: 75,
+        cue: "Low box only. Drive through heel of working leg. Now strong enough for 2kg DBs if stable.",
+        flags: [{ type: "danger", text: "R FOOT EHL: Step-ups require toe-off — R foot has strength now but ROM still limited. Lead with L foot. Low box ONLY (15cm). If R foot cramps, revert to flat glute bridges." }],
+        category: "lower"
+      },
+      {
+        name: "Seated Band Rotation (Anti-Rotation)",
+        base: 0, type: "bilateral", measure: "reps", reps: 12, sets: 3, rest: 45,
+        cue: "Sit on bench. Band at chest height. Rotate away slowly, resist return. Both directions.",
+        flags: [
+          { type: "info", text: "SHOULDER: Arms stay at chest height. No overhead reaching." },
+          { type: "info", text: "L ELBOW: Arms stay bent throughout — low risk exercise for elbow." }
+        ],
+        category: "core"
+      }
+    ],
+    finisher: {
+      name: "Treadmill Walk — Steady Incline",
+      duration: 12,
+      description: "12 min walk at 4% incline, 5.0-5.5 km/h. If comfortable, bump to 5% at minute 6. RPE 5-6.",
+      flags: [{ type: "warn", text: "L ACHILLES: Monitor tightness — drop incline if flares. R FOOT EHL: Incline walking is good low-level rehab for anterior compartment. Strength is there — push gently on toe-off." }]
+    }
+  },
+  // Block 3: Functional
+  {
+    name: "Functional Phase",
+    exercises: [
+      {
+        name: "Goblet Squat to Box (KB)",
+        base: 10, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 75,
+        cue: "KB at chest. Slow descent 3s to box. Pause 1s. Drive up. Celebrate below-knee depth.",
+        flags: [{ type: "info", text: "ANKLES: KOT stretches improving L achilles ROM. R foot: strength gains supporting squat — ROM will follow with continued scar mobilisation." }],
+        category: "lower"
+      },
+      {
+        name: "TRX Row (Feet Forward)",
+        base: 0, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 60,
+        cue: "Lean back, pull chest to handles. Adjust difficulty by foot position — more upright = easier.",
+        flags: [
+          { type: "warn", text: "SHOULDER: L arm pulls to comfortable range. Step feet back to reduce load if needed." },
+          { type: "warn", text: "L ELBOW: At the bottom of each rep, do NOT drop to full extension. Keep slight bend. If clicking, step feet back (reduces load)." }
+        ],
+        category: "pull"
+      },
+      {
+        name: "KB Sumo Deadlift",
+        base: 14, type: "bilateral", measure: "reps", reps: 10, sets: 3, rest: 75,
+        cue: "Wide stance. KB between feet. Hinge and lift. Full hip extension at top.",
+        flags: [],
+        category: "hinge"
+      },
+      {
+        name: "Suitcase Carry (Single DB)",
+        base: 6, type: "unilateral", measure: "time", duration: 25, sets: 3, rest: 60,
+        cue: "Hold DB in one hand. Walk 12m, turn, walk back. Stay perfectly upright — resist side bend.",
+        flags: [{ type: "info", text: "R FOOT: Strength is there now — focus on deliberate heel-to-toe roll. Scar tissue is the ROM limiter, not strength. Good functional rehab." }],
+        category: "carry"
+      }
+    ],
+    finisher: {
+      name: "Circuit — Bodyweight Burn",
+      duration: 8,
+      description: "3 rounds: 10x Glute Bridge + 10x Wall Push-Up + 20s Plank (knees OK) + 30s rest. Continuous flow.",
+      flags: [{ type: "warn", text: "L SHOULDER: Wall push-ups — reduce depth if needed. Plank from knees is absolutely fine." }]
+    }
+  }
+];
+
+// ══════════════════════════════════════════
+// RENDERING
+// ══════════════════════════════════════════
+
+function switchTab(tab, el) {
+  state.activeTab = tab;
+  document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function changeWeek(dir) {
+  state.currentWeek += dir;
+  if (state.currentWeek < 0) state.currentWeek = 0;
+  render();
+}
+
+function getExKey(weekNum, tab, exIndex) {
+  return `w${weekNum}_${tab}_ex${exIndex}`;
+}
+
+function getSessionKey(weekNum, tab) {
+  return `w${weekNum}_${tab}`;
+}
+
+function updateSetCount() {
+  let done = 0, total = 0;
+  const block = getBlockIndex(state.currentWeek);
+  const exercises = state.activeTab === 'dayA' ? DAY_A_BLOCKS[block].exercises : DAY_B_BLOCKS[block].exercises;
+  exercises.forEach((ex, i) => {
+    const key = getExKey(state.currentWeek, state.activeTab, i);
+    const numSets = ex.sets || 3;
+    total += numSets;
+    if (state.sets[key]) {
+      state.sets[key].forEach(s => { if (s.done || s.failed) done++; });
+    }
+  });
+  document.getElementById('setsCount').textContent = `${done} / ${total}`;
+}
+
+function render() {
+  const weekNum = state.currentWeek;
+  const block = getBlockIndex(weekNum);
+  const dates = getSessionDates(weekNum);
+  const tab = state.activeTab;
+
+  // Update header
+  document.getElementById('navWeek').textContent = `Week ${weekNum + 1}`;
+  const sessionDate = tab === 'dayA' ? dates.dayA : dates.dayB;
+  document.getElementById('navDate').textContent = formatDate(sessionDate);
+
+  const blockData = tab === 'dayA' ? DAY_A_BLOCKS[block] : DAY_B_BLOCKS[block];
+  document.getElementById('headerSub').textContent = `${blockData.name} • Block ${block + 1} of 3`;
+
+  // Update tab labels with dates
+  document.querySelectorAll('.section-tab').forEach(t => {
+    if (t.dataset.tab === 'dayA') t.textContent = `Tue ${formatDate(dates.dayA).split(' ')[1]}`;
+    if (t.dataset.tab === 'dayB') t.textContent = `Fri ${formatDate(dates.dayB).split(' ')[1]}`;
+  });
+
+  const container = document.getElementById('content');
+  container.innerHTML = '';
+
+  // ── Warm-Up Card ──
+  const warmKey = `w${weekNum}_${tab}_warmup`;
+  if (!state.warmups[warmKey]) state.warmups[warmKey] = new Array(WARMUP_PROTOCOL.length).fill(false);
+
+  let warmHTML = `<div class="warmup-card">
+    <div class="phase-title"><span class="dot" style="background:var(--accent)"></span>WARM-UP PROTOCOL · ~12 MIN</div>`;
+
+  WARMUP_PROTOCOL.forEach((item, i) => {
+    const checked = state.warmups[warmKey][i];
+    warmHTML += `
+      <div class="warmup-item">
+        <div class="warmup-check ${checked ? 'checked' : ''}" onclick="toggleWarmup('${warmKey}',${i},this)">
+          ${checked ? '✓' : ''}
+        </div>
+        <div class="warmup-text">
+          ${item.text}
+          <small>${item.sets > 1 ? item.sets + ' sets' : ''}</small>
+        </div>
+      </div>`;
+  });
+  warmHTML += '</div>';
+  container.innerHTML += warmHTML;
+
+  // ── Main Exercises ──
+  let mainHTML = `<div class="phase-card">
+    <div class="phase-title"><span class="dot"></span>MAIN WORK · ${blockData.exercises.length} EXERCISES</div>`;
+
+  blockData.exercises.forEach((ex, exIdx) => {
+    const key = getExKey(weekNum, tab, exIdx);
+    const numSets = ex.sets || 3;
+
+    if (!state.sets[key]) {
+      state.sets[key] = [];
+      for (let s = 0; s < numSets; s++) {
+        state.sets[key].push({ kg: '', reps: '', done: false, failed: false });
+      }
+    }
+
+    const painKey = key + '_pain';
+    const painVal = state.pain[painKey] || 0;
+
+    mainHTML += `<div class="ex-item">`;
+
+    // Header
+    mainHTML += `<div class="ex-header">
+      <div class="ex-name">${String.fromCharCode(65 + exIdx)}. ${ex.name}</div>
+      <div class="ex-badge ${ex.type}">${ex.type}</div>
+    </div>`;
+
+    // Prescription
+    const rxText = ex.measure === 'time'
+      ? `${numSets} × ${ex.duration}s`
+      : `${numSets} × ${ex.reps} reps`;
+    const loadText = ex.base > 0 ? ` · Start: ${ex.base}kg` : ' · Bodyweight';
+    mainHTML += `<div class="ex-rx">${rxText}${loadText} · Rest: ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</div>`;
+
+    // Cue
+    if (ex.cue) mainHTML += `<div class="ex-cue">"${ex.cue}"</div>`;
+
+    // Flags
+    ex.flags.forEach(f => {
+      mainHTML += `<div class="flag ${f.type}">${f.text}</div>`;
+    });
+
+    // Pain check
+    mainHTML += `<div class="pain-section">
+      <div class="pain-label"><span>Discomfort check</span><span id="painVal_${key}">${painVal}/10</span></div>
+      <input type="range" class="pain-slider" min="0" max="10" value="${painVal}"
+        oninput="updatePain('${painKey}','${key}',this.value)">
+    </div>`;
+
+    // Set rows
+    mainHTML += '<div class="set-grid">';
+    for (let s = 0; s < numSets; s++) {
+      const setData = state.sets[key][s];
+      const setId = `${key}_s${s}`;
+
+      if (ex.measure === 'time') {
+        // Timed exercise
+        mainHTML += `<div class="set-row">
+          <span class="set-label">S${s+1}</span>
+          <span style="font-size:13px;color:var(--text-dim);flex:1">${ex.duration}s hold</span>
+          <button class="timer-btn" style="width:auto;margin:0;padding:8px 14px;flex-shrink:0"
+            onclick="startTimer(this,${ex.duration})" id="timer_${setId}">▶ ${ex.duration}s</button>
+          <div class="set-btns">
+            <button class="btn-done ${setData.done ? 'checked' : ''}" onclick="markSet('${key}',${s},'done',this)">✓</button>
+          </div>
+        </div>`;
+      } else {
+        // Rep exercise
+        mainHTML += `<div class="set-row">
+          <span class="set-label">S${s+1}</span>
+          <input type="number" class="set-input" placeholder="kg" value="${setData.kg}"
+            onchange="updateSet('${key}',${s},'kg',this.value)" inputmode="decimal">
+          <input type="number" class="set-input" placeholder="reps" value="${setData.reps}"
+            onchange="updateSet('${key}',${s},'reps',this.value)" inputmode="numeric">
+          <div class="set-btns">
+            <button class="btn-done ${setData.done ? 'checked' : ''}" onclick="markSet('${key}',${s},'done',this)">✓</button>
+            <button class="btn-fail ${setData.failed ? 'checked' : ''}" onclick="markSet('${key}',${s},'failed',this)">✗</button>
+          </div>
+        </div>`;
+      }
+
+      // Rest timer after each set (including last — recovery before next exercise)
+      const restId = `rest_${setId}`;
+      const restLabel = s < numSets - 1 ? 'Rest' : 'Recover';
+      mainHTML += `<button class="timer-btn" onclick="startTimer(this,${ex.rest})" id="${restId}">
+        ⏱ ${restLabel} ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}
+      </button>`;
+    }
+    mainHTML += '</div>'; // set-grid
+
+    mainHTML += '</div>'; // ex-item
+  });
+
+  mainHTML += '</div>'; // phase-card
+
+  container.innerHTML += mainHTML;
+
+  // ── Finisher ──
+  const fin = blockData.finisher;
+  let finHTML = `<div class="finisher-card">
+    <div class="finisher-title">🔥 Finisher Challenge · ${fin.duration} min</div>
+    <div class="ex-name" style="margin-bottom:8px">${fin.name}</div>
+    <div class="ex-rx" style="margin-bottom:8px">${fin.description}</div>`;
+  fin.flags.forEach(f => {
+    finHTML += `<div class="flag ${f.type}">${f.text}</div>`;
+  });
+  const finTimerId = `fin_${weekNum}_${tab}`;
+  finHTML += `<button class="timer-btn" onclick="startTimer(this,${fin.duration * 60})" id="${finTimerId}">
+    ▶ Start ${fin.duration}:00 Timer
+  </button>`;
+  finHTML += '</div>';
+  container.innerHTML += finHTML;
+
+  // ── Cool-down ──
+  let coolHTML = `<div class="phase-card">
+    <div class="phase-title"><span class="dot" style="background:var(--text-dim)"></span>COOL-DOWN · 5 MIN</div>
+    <div class="ex-rx">• L achilles wall stretch — KOT, 30s</div>
+    <div class="ex-rx">• R foot EHL stretch — kneel, toes tucked under, gentle sit-back 20s (anterior shin/toe extensors)</div>
+    <div class="ex-rx">• R foot scar mobilisation — 20s gentle cross-friction along dorsal foot if time permits</div>
+    <div class="ex-rx">• Chest doorway stretch — 20s (R side only, or gentle L side if tolerable)</div>
+    <div class="ex-rx">• Seated hamstring stretch — 20s each leg</div>
+    <div class="ex-rx">• Deep diaphragmatic breathing — 10 breaths, exhale 6s</div>
+  </div>`;
+  container.innerHTML += coolHTML;
+
+  // ── Session Notes ──
+  const sessKey = getSessionKey(weekNum, tab);
+  const notesVal = state.notes[sessKey] || '';
+  container.innerHTML += `<div class="phase-card">
+    <div class="phase-title"><span class="dot" style="background:var(--accent-warm)"></span>SESSION NOTES</div>
+    <textarea class="notes-area" placeholder="How did it feel? Any pain observations, energy level, mood..."
+      onchange="state.notes['${sessKey}']=this.value">${notesVal}</textarea>
+  </div>`;
+
+  updateSetCount();
+}
+
+// ══════════════════════════════════════════
+// INTERACTIONS
+// ══════════════════════════════════════════
+
+function toggleWarmup(warmKey, idx, el) {
+  state.warmups[warmKey][idx] = !state.warmups[warmKey][idx];
+  el.classList.toggle('checked');
+  el.innerHTML = state.warmups[warmKey][idx] ? '✓' : '';
+}
+
+function updateSet(exKey, setIdx, field, value) {
+  state.sets[exKey][setIdx][field] = value;
+}
+
+function markSet(exKey, setIdx, type, btn) {
+  const setData = state.sets[exKey][setIdx];
+  if (type === 'done') {
+    setData.done = !setData.done;
+    if (setData.done) setData.failed = false;
+    btn.classList.toggle('checked');
+    // Uncheck sibling fail button
+    const row = btn.closest('.set-btns');
+    const failBtn = row.querySelector('.btn-fail');
+    if (failBtn) failBtn.classList.remove('checked');
+  } else {
+    setData.failed = !setData.failed;
+    if (setData.failed) setData.done = false;
+    btn.classList.toggle('checked');
+    const row = btn.closest('.set-btns');
+    const doneBtn = row.querySelector('.btn-done');
+    if (doneBtn) doneBtn.classList.remove('checked');
+  }
+  updateSetCount();
+}
+
+function updatePain(painKey, exKey, val) {
+  state.pain[painKey] = parseInt(val);
+  const label = document.getElementById('painVal_' + exKey);
+  if (label) label.textContent = val + '/10';
+
+  // If pain ≥ 7, show substitution alert
+  if (parseInt(val) >= 7) {
+    // Could add dynamic substitution here in future
+  }
+}
+
+let activeTimerInterval = null;
+
+function startTimer(btn, totalSeconds) {
+  // If already running, stop it
+  if (btn.classList.contains('running')) {
+    clearInterval(activeTimerInterval);
+    btn.classList.remove('running');
+    btn.classList.add('done-timer');
+    btn.textContent = '✓ Done';
+    return;
+  }
+
+  // Clear any previous timer
+  if (activeTimerInterval) clearInterval(activeTimerInterval);
+
+  let remaining = totalSeconds;
+  btn.classList.add('running');
+  btn.classList.remove('done-timer');
+
+  function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return m > 0 ? `${m}:${String(sec).padStart(2, '0')}` : `${sec}s`;
+  }
+
+  btn.textContent = formatTime(remaining);
+
+  activeTimerInterval = setInterval(() => {
+    remaining--;
+    btn.textContent = formatTime(remaining);
+
+    if (remaining <= 0) {
+      clearInterval(activeTimerInterval);
+      activeTimerInterval = null;
+      btn.classList.remove('running');
+      btn.classList.add('done-timer');
+      btn.textContent = '✓ Done — GO!';
+
+      // Vibrate if supported
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+  }, 1000);
+}
+
+// ══════════════════════════════════════════
+// SUMMARY EXPORT
+// ══════════════════════════════════════════
+
+function copySummary() {
+  const weekNum = state.currentWeek;
+  const block = getBlockIndex(weekNum);
+  const tab = state.activeTab;
+  const dates = getSessionDates(weekNum);
+  const sessionDate = tab === 'dayA' ? dates.dayA : dates.dayB;
+  const blockData = tab === 'dayA' ? DAY_A_BLOCKS[block] : DAY_B_BLOCKS[block];
+
+  let summary = `SOO WAH TRAINING — ${formatDate(sessionDate)}\n`;
+  summary += `Week ${weekNum + 1} · ${blockData.name}\n`;
+  summary += `${'─'.repeat(35)}\n\n`;
+
+  blockData.exercises.forEach((ex, i) => {
+    const key = getExKey(weekNum, tab, i);
+    const sets = state.sets[key] || [];
+
+    summary += `${String.fromCharCode(65 + i)}. ${ex.name}\n`;
+
+    sets.forEach((s, si) => {
+      const status = s.done ? '✓' : s.failed ? '✗' : '–';
+      if (ex.measure === 'time') {
+        summary += `  Set ${si + 1}: ${status}\n`;
+      } else {
+        summary += `  Set ${si + 1}: ${s.kg || '–'}kg × ${s.reps || '–'} ${status}\n`;
+      }
+    });
+
+    const painKey = key + '_pain';
+    if (state.pain[painKey] > 0) {
+      summary += `  ⚠ Pain: ${state.pain[painKey]}/10\n`;
+    }
+    summary += '\n';
+  });
+
+  summary += `Finisher: ${blockData.finisher.name} (${blockData.finisher.duration}min)\n\n`;
+
+  const sessKey = getSessionKey(weekNum, tab);
+  if (state.notes[sessKey]) {
+    summary += `Notes: ${state.notes[sessKey]}\n`;
+  }
+
+  // Copy to clipboard
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(summary).then(() => {
+      const btn = document.querySelector('.summary-btn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy Summary'; }, 2000);
+    });
+  } else {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = summary;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = document.querySelector('.summary-btn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy Summary'; }, 2000);
+  }
+}
+
+// ── Initial Render ──
+render();
+</script>
+</body>
+</html>
