@@ -128,7 +128,8 @@ document.addEventListener('click',e=>{
 let ac,q=[],idx=0,end=0,remain=0,paused=false,tick=null,lastSec=0,lock=null;
 let hum=null;
 function beep(f=880,d=.12,at=0){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.01);g.gain.setValueAtTime(.6,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function cue(k){if(k=='long')beep(880,.9);else if(k=='rapid')for(let i=0;i<5;i++)beep(1320,.08,i*.13);else{beep(1100,.18);beep(1100,.18,.3)}}
+function revive(){if(ac&&ac.state!='running'){const c=ac;(c.state=='interrupted'?c.suspend().then(()=>c.resume()):c.resume()).catch(()=>{})}}
+function cue(k){revive();if(k=='long')beep(880,.9);else if(k=='rapid')for(let i=0;i<5;i++)beep(1320,.08,i*.13);else{beep(1100,.18);beep(1100,.18,.3)}}
 // a near-silent tone stops Bluetooth speakers dozing and clipping the next beep
 function humOn(){humOff();try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=40;g.gain.value=.002;o.connect(g).connect(ac.destination);o.start();hum=o}catch(e){}}
 function humOff(){try{hum&&hum.stop()}catch(e){}hum=null}
@@ -155,14 +156,14 @@ function loop(){
   return enter(i,over);
  }
  const s=Math.ceil(remain/1000);
- if(s!=lastSec){lastSec=s;if(s<=3&&q[idx].sec>5)beep()}
+ if(s!=lastSec){lastSec=s;if(s<=3&&q[idx].sec>5){revive();beep()}}
  paint();
 }
 function finish(){
  idx=q.length;clearInterval(tick);musicPause();[0,1,2].forEach(n=>beep(1320,.7,n*.9));setTimeout(()=>{if(idx>=q.length)humOff()},3000);say('Workout complete');
  $('run').style.background=C.cool;$('ph').textContent='Done';$('big').textContent='00:00';$('where').textContent=$('next').textContent=$('left').textContent='';
 }
-function audio(){try{if(navigator.audioSession)navigator.audioSession.type=usesMusic()?'transient':'playback';ac=ac||new (self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}}
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type=usesMusic()?'ambient':'playback';if(ac&&ac.state!='closed')ac.close();ac=new (self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}}
 $('go').onclick=()=>{
  q=build(T[cur]);if(!q.length)return;
  audio();
