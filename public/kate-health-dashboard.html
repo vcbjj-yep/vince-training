@@ -81,7 +81,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 /* HERO */
 .overview-hero { background:linear-gradient(145deg,var(--green-dark) 0%,var(--green-mid) 100%); border-radius:var(--radius); padding:22px 22px 20px; margin-bottom:18px; color:#fff; position:relative; overflow:hidden; }
-.overview-hero::before { content:'🌿'; position:absolute; right:-8px; bottom:-12px; font-size:90px; opacity:0.12; line-height:1; }
+.overview-hero::before { content:''; position:absolute; right:-8px; bottom:-12px; font-size:90px; opacity:0.12; line-height:1; }
 .hero-eyebrow { font-family:'JetBrains Mono',monospace; font-size:var(--text-xs); letter-spacing:2px; text-transform:uppercase; opacity:0.7; margin-bottom:8px; }
 .hero-name { font-family:'Lora',serif; font-size:var(--text-3xl); font-weight:700; line-height:1; margin-bottom:5px; }
 .hero-detail { font-size:var(--text-sm); opacity:0.8; margin-bottom:16px; }
@@ -253,13 +253,44 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     .card { padding:14px; }
     .lab-range { display:none; }
 }
+
+/* ═══ Redesign layer (21 Dec 2026): quieter colour, sentence case, larger small text ═══ */
+:root{--text-xs:calc(13px * var(--font-scale));--text-sm:calc(15px * var(--font-scale));--text-base:calc(16px * var(--font-scale));--text-md:calc(18px * var(--font-scale));--radius:14px;--radius-sm:10px}
+body{max-width:720px;margin:0 auto}
+.topbar,.nav-wrap{max-width:none}
+.brand-icon{font-family:'Lora',serif;font-weight:600;color:#fff;font-size:18px}
+.size-label{text-transform:none;letter-spacing:0;font-weight:500}
+.size-btn{width:40px;height:40px;font-weight:500;border-width:1px}
+.ntab{min-height:48px;font-size:var(--text-sm);font-weight:500}
+.ntab .bdge,.ntab .bdge-warn{font-size:12px;font-weight:500;padding:0 7px}
+.overview-hero{background:var(--green-dark)}
+.overview-hero::before,.overview-hero::after{display:none}
+.hero-eyebrow{font-family:'Source Sans 3',sans-serif;letter-spacing:0;text-transform:none;opacity:.8;font-size:var(--text-sm)}
+.hero-name{font-weight:600;line-height:1.1}
+.hero-tag,.hero-tag.dtag,.hero-tag.wtag,.hero-tag.gtag{background:transparent;border:1px solid rgba(255,255,255,.35);font-weight:500;font-size:var(--text-sm);padding:4px 12px}
+.alert-banner,.alert-banner.danger,.alert-banner.warn,.alert-banner.ok,.alert-banner.info,
+.flag,.flag.warn,.flag.danger,.flag.ok,.flag.info,.flag.purple{background:var(--surface);color:var(--text);font-weight:400;border:1px solid var(--border);border-left-width:4px;font-size:var(--text-sm);padding:14px}
+.alert-banner.danger,.flag.danger{border-left-color:var(--danger)}.alert-banner.warn,.flag.warn{border-left-color:var(--warn)}.alert-banner.ok,.flag.ok{border-left-color:var(--ok)}.alert-banner.info,.flag.info{border-left-color:var(--info)}.flag.purple{border-left-color:var(--purple)}
+.flag-text strong{font-weight:600;color:var(--text);margin-bottom:2px}
+.flag-icon{font-size:0;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--text-faint)}
+.flag.danger .flag-icon{background:var(--danger)}.flag.warn .flag-icon{background:var(--warn)}.flag.ok .flag-icon{background:var(--ok)}.flag.info .flag-icon{background:var(--info)}.flag.purple .flag-icon{background:var(--purple)}
+.cc-label,.mp-label{text-transform:none;letter-spacing:0;font-weight:500;font-size:var(--text-xs)}
+.lab-group-title{font-family:'Source Sans 3',sans-serif;text-transform:none;letter-spacing:0;font-size:var(--text-sm);font-weight:600;color:var(--text-mid);padding:16px 0 6px}
+.lab-tag,.ir-badge{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;padding:1px 9px}
+.prog-fill.ok{background:var(--green)}.prog-fill.warn{background:var(--warn)}.prog-fill.danger{background:var(--danger)}
+[style*="text-transform"]{text-transform:none!important;letter-spacing:normal!important}
+[style*="gradient"]{background:var(--surface)!important}
+[style*="font-size:9px"],[style*="font-size:10px"],[style*="font-size:11px"],[style*="font-size:12px"],[style*="font-size: 9px"],[style*="font-size: 10px"],[style*="font-size: 11px"],[style*="font-size: 12px"]{font-size:13px!important}
+[style*="font-weight:700"],[style*="font-weight: 700"]{font-weight:600!important}
+button:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <div class="topbar">
     <div class="topbar-brand">
-        <div class="brand-icon">🌿</div>
+        <div class="brand-icon">K</div>
         <div>
             <div class="brand-name">Kate's Health</div>
             <div class="brand-sub">Private health record</div>
@@ -276,12 +307,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <div class="nav-wrap">
     <nav class="nav-tabs">
-        <button class="ntab active" onclick="showTab('overview')" id="tab-overview">🏠 Overview</button>
-        <button class="ntab" onclick="showTab('blood')" id="tab-blood">🩸 Blood Results <span class="bdge">2↑</span></button>
-        <button class="ntab" onclick="showTab('body')" id="tab-body">⚖️ Body Comp</button>
-        <button class="ntab" onclick="showTab('trends')" id="tab-trends">📈 Trends</button>
-        <button class="ntab" onclick="showTab('imaging')" id="tab-imaging">🫀 Imaging</button>
-        <button class="ntab" onclick="showTab('notes')" id="tab-notes">📝 Notes <span class="bdge-warn">19 May</span></button>
+        <button class="ntab active" onclick="showTab('overview')" id="tab-overview">Overview</button>
+        <button class="ntab" onclick="showTab('blood')" id="tab-blood">Blood Results <span class="bdge">2↑</span></button>
+        <button class="ntab" onclick="showTab('body')" id="tab-body">Body Comp</button>
+        <button class="ntab" onclick="showTab('trends')" id="tab-trends">Trends</button>
+        <button class="ntab" onclick="showTab('imaging')" id="tab-imaging">Imaging</button>
+        <button class="ntab" onclick="showTab('notes')" id="tab-notes">Notes <span class="bdge-warn">19 May</span></button>
     </nav>
 </div>
 
@@ -295,9 +326,9 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     <div class="hero-name">Tan Soo Yin</div>
     <div class="hero-detail">Female · 55 years · DOB 09 Oct 1970 · 165 cm</div>
     <div class="hero-tags">
-        <span class="hero-tag dtag">⚠ Ferritin High</span>
-        <span class="hero-tag dtag">⚠ ALT/AST Raised</span>
-        <span class="hero-tag dtag">⚠ Fibroid 4cm ↑</span>
+        <span class="hero-tag dtag">Ferritin High</span>
+        <span class="hero-tag dtag">ALT/AST Raised</span>
+        <span class="hero-tag dtag">Fibroid 4cm ↑</span>
         <span class="hero-tag wtag">HbA1c Borderline</span>
         <span class="hero-tag wtag">Body Fat 35.1%</span>
         <span class="hero-tag gtag">✓ Calcium Score 0</span>
@@ -308,56 +339,56 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- Priority alerts -->
 <div class="alert-banner danger">
-    <span class="ab-icon">🔴</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Ferritin 435 µg/L — elevated (post-menopausal ref: 15–220)</strong>
         Trend: 201 (May 2023) → 392 (Jan 2024) → 887* / 940* (2024–2025*) → 435 (May 2026). Persistent elevation. Discuss with doctor — possible iron overload, inflammation, or liver-related. *Historical values marked uncertain; verify with original reports.
     </div>
 </div>
 <div class="alert-banner danger">
-    <span class="ab-icon">🔴</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>ALT 81 U/L (ref &lt;51) · AST 46 U/L (ref &lt;41) — raised liver enzymes</strong>
         Trend: ALT rising — 27 (Jan 2024) → 45 (Mar 2024) → 73 (Mar 2025) → 81 (May 2026). Consistent upward trend. Ultrasound Sep 2025 showed mild Grade 1 fatty liver. Requires investigation.
     </div>
 </div>
 <div class="alert-banner warn">
-    <span class="ab-icon">🟡</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>HbA1c 5.7% — at prediabetes threshold</strong>
         History: 5.5 → 5.2 → 5.1 → 5.5 → 5.2 → 5.2 → 5.7 (May 2026). Notable rise in most recent reading. OGTT recommended. Fasting glucose currently normal at 5.1.
     </div>
 </div>
 <div class="alert-banner warn">
-    <span class="ab-icon">🟡</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Body fat 35.1% — at upper edge of normal for age 40–59 (std+ zone)</strong>
         Weight up from 61.3 kg (Dec 2025) to 64.3 kg (May 2026). Highest recorded. Visceral fat rating 7 (average range, but monitor).
     </div>
 </div>
 <div class="alert-banner ok">
-    <span class="ab-icon">🟢</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Right breast nodule (8.2mm) — stable, long-standing finding</strong>
         Unchanged across multiple years. Benign calcified fibroadenoma appearance. BI-RADS 2. Routine surveillance only — no escalation indicated.
     </div>
 </div>
 <div class="alert-banner danger">
-    <span class="ab-icon">🔴</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Uterine fibroid grown from 3.3×3.5 cm to 4 cm — 07 Jul 2026 pap smear &amp; ultrasound</strong>
         Prescribed Premarin® (conjugated estrogens) vaginal cream for pain and dryness. Progesterone stopped immediately (gynaecologist advises this should help fibroid shrink). Monitor symptoms and fibroid size at next review.
     </div>
 </div>
 <div class="alert-banner ok">
-    <span class="ab-icon">🟢</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Excellent cardiac result — Coronary Calcium Score 0</strong>
         Sep 2025: No plaque. Estimated arterial age 41 (chronological age 54). 10-year CHD risk &lt;1%. Framingham: low risk category.
     </div>
 </div>
 <div class="alert-banner ok">
-    <span class="ab-icon">🟢</span>
+    <span class="ab-icon"></span>
     <div class="ab-text">
         <strong>Lipids, kidneys, thyroid, blood count — within normal range</strong>
         Total cholesterol 3.8 · eGFR 100 · WCC 5.1 · TSH 3.9 · Cortisol normal. Tumour markers stable across all readings.
@@ -367,37 +398,37 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 <!-- Key numbers -->
 <div class="concern-grid">
     <div class="concern-card dc">
-        <span class="cc-icon">🔬</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">435</span>
         <span class="cc-label">Ferritin µg/L</span>
         <div class="cc-note">Ref 15–220. Trending up since 2023.</div>
     </div>
     <div class="concern-card dc">
-        <span class="cc-icon">🫀</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">81 / 46</span>
         <span class="cc-label">ALT / AST U/L</span>
         <div class="cc-note">Rising trend. Mild fatty liver confirmed Sep 2025.</div>
     </div>
     <div class="concern-card wc">
-        <span class="cc-icon">🩸</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">5.7%</span>
         <span class="cc-label">HbA1c</span>
         <div class="cc-note">Highest recorded. OGTT recommended.</div>
     </div>
     <div class="concern-card wc">
-        <span class="cc-icon">⚖️</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">64.3 kg</span>
         <span class="cc-label">Weight · 35.1% fat</span>
         <div class="cc-note">+3 kg since Dec 2025. Highest recorded.</div>
     </div>
     <div class="concern-card oc">
-        <span class="cc-icon">💚</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">3.8</span>
         <span class="cc-label">Cholesterol mmol/L</span>
         <div class="cc-note">Consistently good across all panels.</div>
     </div>
     <div class="concern-card oc">
-        <span class="cc-icon">🫀</span>
+        <span class="cc-icon"></span>
         <span class="cc-val">0</span>
         <span class="cc-label">Coronary Ca Score</span>
         <div class="cc-note">Arterial age: 41 yrs. Excellent.</div>
@@ -406,14 +437,14 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- Next actions -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📋 Next Actions</div><div class="card-date">Updated 07 Jul 2026</div></div>
-    <div class="flag danger"><span class="flag-icon">🔴</span><div class="flag-text"><strong>Fibroid grown to 4 cm — monitor symptoms</strong>Progesterone stopped per gynaecologist. Premarin® vaginal cream started (07 Jul 2026). Fibroid expected to shrink with progesterone stopped — confirm at next gynaecology follow-up. Flag any increased bleeding, pelvic pain, or pressure symptoms.</div></div>
-    <div class="flag danger"><span class="flag-icon">📅</span><div class="flag-text"><strong>Repeat liver, ferritin &amp; thyroid tests — end August 2026</strong>Confirmed by doctor at 19 May consultation. Track ALT/AST, ferritin, T3, T4, TSH.</div></div>
-    <div class="flag danger"><span class="flag-icon">😴</span><div class="flag-text"><strong>Consider Level 2 sleep study</strong>Doctor raised possible hypoxia / insufficient breathing during sleep. Prioritise booking.</div></div>
-    <div class="flag warn"><span class="flag-icon">🦋</span><div class="flag-text"><strong>Iodine skin test</strong>Apply iodine to skin — should remain visible for 4 hours. Rapid absorption = deficiency. Do at home, report result at next consult.</div></div>
-    <div class="flag warn"><span class="flag-icon">🔄</span><div class="flag-text"><strong>Switch supplements per 19 May instructions</strong>Stop Nitewell → start TUDCA + milk thistle + dandelion. Change magnesium → Magnesium B6. Stop chamomile. Progesterone: now stopped per gynaecologist (07 Jul). Add 5-HTP (before dinner), selenium, mineral drops (nighttime).</div></div>
-    <div class="flag warn"><span class="flag-icon">🟡</span><div class="flag-text"><strong>Repeat urine ACR</strong>Single reading of 3.7 mg/mmol (borderline). Needs 2 abnormal readings to confirm. Recheck in 3–6 months with first morning void sample.</div></div>
-    <div class="flag ok"><span class="flag-icon">🟢</span><div class="flag-text"><strong>Lifestyle: outdoor walks on slopes + reduce caffeine + reduce gas-forming foods</strong>Doctor recommended. Target: max 2–3 cups tea per week, limit ginger/garlic/broccoli.</div></div>
+    <div class="card-header"><div class="card-title">Next Actions</div><div class="card-date">Updated 07 Jul 2026</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Fibroid grown to 4 cm — monitor symptoms</strong>Progesterone stopped per gynaecologist. Premarin® vaginal cream started (07 Jul 2026). Fibroid expected to shrink with progesterone stopped — confirm at next gynaecology follow-up. Flag any increased bleeding, pelvic pain, or pressure symptoms.</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Repeat liver, ferritin &amp; thyroid tests — end August 2026</strong>Confirmed by doctor at 19 May consultation. Track ALT/AST, ferritin, T3, T4, TSH.</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Consider Level 2 sleep study</strong>Doctor raised possible hypoxia / insufficient breathing during sleep. Prioritise booking.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Iodine skin test</strong>Apply iodine to skin — should remain visible for 4 hours. Rapid absorption = deficiency. Do at home, report result at next consult.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Switch supplements per 19 May instructions</strong>Stop Nitewell → start TUDCA + milk thistle + dandelion. Change magnesium → Magnesium B6. Stop chamomile. Progesterone: now stopped per gynaecologist (07 Jul). Add 5-HTP (before dinner), selenium, mineral drops (nighttime).</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Repeat urine ACR</strong>Single reading of 3.7 mg/mmol (borderline). Needs 2 abnormal readings to confirm. Recheck in 3–6 months with first morning void sample.</div></div>
+    <div class="flag ok"><span class="flag-icon"></span><div class="flag-text"><strong>Lifestyle: outdoor walks on slopes + reduce caffeine + reduce gas-forming foods</strong>Doctor recommended. Target: max 2–3 cups tea per week, limit ginger/garlic/broccoli.</div></div>
 </div>
 
 </div><!-- end overview -->
@@ -433,7 +464,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- HAEMATOLOGY -->
 <div class="card">
-    <div class="card-header"><div class="card-title">🩸 Haematology</div><div class="card-date">08 May 2026 · Innoquest</div></div>
+    <div class="card-header"><div class="card-title">Haematology</div><div class="card-date">08 May 2026 · Innoquest</div></div>
     <div class="lab-group-title">Red Cell Indices</div>
     <div class="lab-row"><div class="lab-name">Haemoglobin</div><span class="lab-val normal">147 g/L</span><span class="lab-range">120–150</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">RBC</div><span class="lab-val normal">4.89 ×10¹²/L</span><span class="lab-range">4.00–5.40</span><span class="lab-tag normal">Normal</span></div>
@@ -454,7 +485,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- LIPIDS -->
 <div class="card">
-    <div class="card-header"><div class="card-title">💚 Lipids</div><div class="card-date">08 May 2026</div></div>
+    <div class="card-header"><div class="card-title">Lipids</div><div class="card-date">08 May 2026</div></div>
     <div class="lab-row"><div class="lab-name">Total Cholesterol</div><span class="lab-val ok">3.8 mmol/L</span><span class="lab-range">&lt;5.2</span><span class="lab-tag ok">Good</span></div>
     <div class="lab-row"><div class="lab-name">Triglyceride</div><span class="lab-val ok">0.51 mmol/L</span><span class="lab-range">&lt;1.70</span><span class="lab-tag ok">Excellent</span></div>
     <div class="lab-row"><div class="lab-name">HDL (Good)</div><span class="lab-val ok">1.36 mmol/L</span><span class="lab-range">&gt;1.20</span><span class="lab-tag ok">Good</span></div>
@@ -462,12 +493,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     <div class="lab-row"><div class="lab-name">Non-HDL</div><span class="lab-val ok">2.44 mmol/L</span><span class="lab-range">&lt;3.40</span><span class="lab-tag ok">Good</span></div>
     <div class="lab-row"><div class="lab-name">T.Chol/HDL Ratio</div><span class="lab-val ok">2.8</span><span class="lab-range">Women &lt;4.0</span><span class="lab-tag ok">Good</span></div>
     <div class="lab-row"><div class="lab-name">AIP</div><span class="lab-val ok">&lt;0.01</span><span class="lab-range">Low &lt;0.10</span><span class="lab-tag ok">Low Risk</span></div>
-    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon">✅</span><div class="flag-text">Cardiovascular risk: <strong>Low</strong>. Lipid profile excellent and consistent across all historical panels.</div></div>
+    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text">Cardiovascular risk: <strong>Low</strong>. Lipid profile excellent and consistent across all historical panels.</div></div>
 </div>
 
 <!-- ELECTROLYTES / RENAL -->
 <div class="card">
-    <div class="card-header"><div class="card-title">💧 Electrolytes & Renal</div><div class="card-date">08 May 2026</div></div>
+    <div class="card-header"><div class="card-title">Electrolytes & Renal</div><div class="card-date">08 May 2026</div></div>
     <div class="lab-group-title">Electrolytes</div>
     <div class="lab-row"><div class="lab-name">Sodium</div><span class="lab-val normal">143 mmol/L</span><span class="lab-range">135–145</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">Potassium</div><span class="lab-val normal">4.6 mmol/L</span><span class="lab-range">3.5–5.1</span><span class="lab-tag normal">Normal</span></div>
@@ -481,12 +512,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     <div class="lab-group-title">Urine ACR</div>
     <div class="lab-row"><div class="lab-name">Urine Albumin</div><span class="lab-val normal">3.0 mg/L</span><span class="lab-range">&lt;20.1</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">ACR</div><span class="lab-val warn">3.7 mg/mmol</span><span class="lab-range">&lt;3.0 = A1</span><span class="lab-tag warn">Borderline</span></div>
-    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon">🟡</span><div class="flag-text"><strong>ACR 3.7 — borderline A2.</strong> Single reading. Lab requires 2 abnormal readings to confirm. Repeat in 3–6 months with first morning void.</div></div>
+    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text"><strong>ACR 3.7 — borderline A2.</strong> Single reading. Lab requires 2 abnormal readings to confirm. Repeat in 3–6 months with first morning void.</div></div>
 </div>
 
 <!-- LIVER -->
 <div class="card">
-    <div class="card-header"><div class="card-title">🫀 Liver Function</div><div class="card-date">08 May 2026</div></div>
+    <div class="card-header"><div class="card-title">Liver Function</div><div class="card-date">08 May 2026</div></div>
     <div class="lab-row"><div class="lab-name">Total Protein</div><span class="lab-val normal">67 g/L</span><span class="lab-range">60–82</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">Albumin</div><span class="lab-val normal">43 g/L</span><span class="lab-range">35–50</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">Alkaline Phosphatase</div><span class="lab-val normal">96 U/L</span><span class="lab-range">30–150</span><span class="lab-tag normal">Normal</span></div>
@@ -494,23 +525,23 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     <div class="lab-row"><div class="lab-name">GGT</div><span class="lab-val normal">35 U/L</span><span class="lab-range">&lt;51</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-row"><div class="lab-name">AST</div><span class="lab-val danger">46 U/L</span><span class="lab-range">&lt;41</span><span class="lab-tag danger">High</span></div>
     <div class="lab-row"><div class="lab-name">ALT</div><span class="lab-val danger">81 U/L</span><span class="lab-range">&lt;51</span><span class="lab-tag danger">High</span></div>
-    <div class="flag danger" style="margin-top:10px;"><span class="flag-icon">🔴</span><div class="flag-text"><strong>ALT trend: 27 → 45 → 73 → 81 over 2+ years.</strong> Consistent rise. Combined with mild fatty liver (Grade 1, Sep 2025 ultrasound) and elevated ferritin — needs clinical investigation.</div></div>
+    <div class="flag danger" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text"><strong>ALT trend: 27 → 45 → 73 → 81 over 2+ years.</strong> Consistent rise. Combined with mild fatty liver (Grade 1, Sep 2025 ultrasound) and elevated ferritin — needs clinical investigation.</div></div>
 </div>
 
 <!-- GLUCOSE / HbA1c -->
 <div class="card">
-    <div class="card-header"><div class="card-title">🍬 Glucose & HbA1c</div><div class="card-date">08 May 2026</div></div>
+    <div class="card-header"><div class="card-title">Glucose & HbA1c</div><div class="card-date">08 May 2026</div></div>
     <div class="lab-row"><div class="lab-name">Fasting Glucose<span class="lab-name-sub">Fasting 09:00h</span></div><span class="lab-val ok">5.1 mmol/L</span><span class="lab-range">3.9–6.0</span><span class="lab-tag ok">Normal</span></div>
     <div class="lab-row"><div class="lab-name">HbA1c</div><span class="lab-val warn">5.7% · 39 mmol/mol</span><span class="lab-range">&lt;5.7 Normal</span><span class="lab-tag warn">Borderline</span></div>
-    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon">🟡</span><div class="flag-text"><strong>HbA1c rose from stable 5.2% to 5.7% — highest recorded.</strong> OGTT recommended. Fasting glucose still normal. Reduce refined carbohydrates; 15–20 min post-meal walks.</div></div>
+    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text"><strong>HbA1c rose from stable 5.2% to 5.7% — highest recorded.</strong> OGTT recommended. Fasting glucose still normal. Reduce refined carbohydrates; 15–20 min post-meal walks.</div></div>
 </div>
 
 <!-- IRON & HORMONES -->
 <div class="card">
-    <div class="card-header"><div class="card-title">⚗️ Iron, Hormones & Special Chemistry</div><div class="card-date">08 May 2026</div></div>
+    <div class="card-header"><div class="card-title">Iron, Hormones & Special Chemistry</div><div class="card-date">08 May 2026</div></div>
     <div class="lab-group-title">Iron</div>
     <div class="lab-row"><div class="lab-name">Ferritin</div><span class="lab-val danger">435 µg/L</span><span class="lab-range">Post-meno: 15–220</span><span class="lab-tag danger">High</span></div>
-    <div class="flag danger" style="margin-top:4px; margin-bottom:10px;"><span class="flag-icon">🔴</span><div class="flag-text"><strong>Persistently elevated ferritin across all panels.</strong> Coincides with rising ALT/AST and fatty liver. Full iron panel warranted to rule out haemochromatosis or iron overload.</div></div>
+    <div class="flag danger" style="margin-top:4px; margin-bottom:10px;"><span class="flag-icon"></span><div class="flag-text"><strong>Persistently elevated ferritin across all panels.</strong> Coincides with rising ALT/AST and fatty liver. Full iron panel warranted to rule out haemochromatosis or iron overload.</div></div>
     <div class="lab-group-title">Cortisol (AM)</div>
     <div class="lab-row"><div class="lab-name">Cortisol<span class="lab-name-sub">09:00h</span></div><span class="lab-val normal">204 nmol/L</span><span class="lab-range">133–537</span><span class="lab-tag normal">Normal</span></div>
     <div class="lab-group-title">Androgens</div>
@@ -524,25 +555,25 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 <div class="tab-pane" id="pane-body">
 
 <div class="card">
-    <div class="card-header"><div class="card-title">⚖️ Latest Reading</div><div class="card-date">08 May 2026 · Tanita DC-360</div></div>
+    <div class="card-header"><div class="card-title">Latest Reading</div><div class="card-date">08 May 2026 · Tanita DC-360</div></div>
     <div class="concern-grid" style="margin-bottom:0;">
         <div class="concern-card wc">
-            <span class="cc-icon">⚖️</span><span class="cc-val">64.3 kg</span><span class="cc-label">Weight</span><div class="cc-note">Range: 50.4–68.1 kg. +3 kg from Dec 2025.</div>
+            <span class="cc-icon"></span><span class="cc-val">64.3 kg</span><span class="cc-label">Weight</span><div class="cc-note">Range: 50.4–68.1 kg. +3 kg from Dec 2025.</div>
         </div>
         <div class="concern-card wc">
-            <span class="cc-icon">🔥</span><span class="cc-val">35.1%</span><span class="cc-label">Body Fat</span><div class="cc-note">Ref 22–36% (age 40–59). At upper edge of std+.</div>
+            <span class="cc-icon"></span><span class="cc-val">35.1%</span><span class="cc-label">Body Fat</span><div class="cc-note">Ref 22–36% (age 40–59). At upper edge of std+.</div>
         </div>
         <div class="concern-card oc">
-            <span class="cc-icon">💪</span><span class="cc-val">39.2 kg</span><span class="cc-label">Muscle Mass</span><div class="cc-note">Ref 37.6–42.8 kg. Within range.</div>
+            <span class="cc-icon"></span><span class="cc-val">39.2 kg</span><span class="cc-label">Muscle Mass</span><div class="cc-note">Ref 37.6–42.8 kg. Within range.</div>
         </div>
         <div class="concern-card oc">
-            <span class="cc-icon">🫀</span><span class="cc-val">7</span><span class="cc-label">Visceral Fat Rating</span><div class="cc-note">Average (below 9). Monitor — up from 6 in Dec 2025.</div>
+            <span class="cc-icon"></span><span class="cc-val">7</span><span class="cc-label">Visceral Fat Rating</span><div class="cc-note">Average (below 9). Monitor — up from 6 in Dec 2025.</div>
         </div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header"><div class="card-title">📊 Additional Metrics · May 2026</div></div>
+    <div class="card-header"><div class="card-title">Additional Metrics · May 2026</div></div>
     <div class="lab-row"><div class="lab-name">BMI</div><span class="lab-val ok">23.6</span><span class="lab-range">18.5–25.0</span><span class="lab-tag ok">Normal</span></div>
     <div class="lab-row"><div class="lab-name">Fat Mass</div><span class="lab-val warn">22.6 kg</span><span class="lab-range">11.8–23.5 kg</span><span class="lab-tag warn">Upper</span></div>
     <div class="lab-row"><div class="lab-name">Fat-Free Mass (FFM)</div><span class="lab-val normal">41.7 kg</span><span class="lab-range">—</span><span class="lab-tag normal">—</span></div>
@@ -557,7 +588,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- Body comp history chart -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📉 Weight &amp; Composition History</div></div>
+    <div class="card-header"><div class="card-title">Weight &amp; Composition History</div></div>
     <div style="display:flex;gap:14px;margin-bottom:12px;font-size:var(--text-xs);">
         <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--green-dark);opacity:0.7;display:inline-block;"></span>Weight</span>
         <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--warn);display:inline-block;"></span>Fat %</span>
@@ -578,7 +609,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
     <div class="bc-row current-bc danger-bc"><div class="bc-date">May 2026 ★</div><div class="bc-bar-wrap"><div class="bc-bars"><div class="bc-bar weight-bar" style="width:193px"></div><div class="bc-bar fat-bar" style="width:105px"></div><div class="bc-bar muscle-bar" style="width:118px"></div></div><div class="bc-vals"><span class="bv"><span class="bv-dot" style="background:var(--green-dark);"></span><strong>64.3 kg</strong></span><span class="bv"><span class="bv-dot" style="background:var(--danger);"></span><strong style="color:var(--danger);">35.1%</strong></span><span class="bv"><span class="bv-dot" style="background:var(--teal);"></span><strong>39.2 kg</strong></span></div></div></div>
 
-    <div class="flag warn" style="margin-top:12px;"><span class="flag-icon">🟡</span><div class="flag-text"><strong>Weight trend:</strong> Stable 60–62 kg (2023–2025), then rapid rise to 64.3 kg by May 2026. Muscle mass stable — the gain is fat mass. Visceral fat up from 6 to 7.</div></div>
+    <div class="flag warn" style="margin-top:12px;"><span class="flag-icon"></span><div class="flag-text"><strong>Weight trend:</strong> Stable 60–62 kg (2023–2025), then rapid rise to 64.3 kg by May 2026. Muscle mass stable — the gain is fat mass. Visceral fat up from 6 to 7.</div></div>
 </div>
 
 </div><!-- end body -->
@@ -587,11 +618,11 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 <!-- ═══ TRENDS ═══ -->
 <div class="tab-pane" id="pane-trends">
 
-<div class="flag info" style="margin-bottom:14px;"><span class="flag-icon">ℹ️</span><div class="flag-text"><strong>Data sources:</strong> Clinic history table (OCR from scanned records, 2023–2025) + Innoquest May 2026. Values marked * may contain OCR errors — verify with original printed reports if clinically important.</div></div>
+<div class="flag info" style="margin-bottom:14px;"><span class="flag-icon">ℹ</span><div class="flag-text"><strong>Data sources:</strong> Clinic history table (OCR from scanned records, 2023–2025) + Innoquest May 2026. Values marked * may contain OCR errors — verify with original printed reports if clinically important.</div></div>
 
 <!-- LIVER ENZYMES TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Liver Enzymes Trend</div></div>
+    <div class="card-header"><div class="card-title">Liver Enzymes Trend</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th><th>Mar 2025</th><th>May 2026</th></tr>
@@ -601,12 +632,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         <tr><td>Bili (µmol/L) &lt;21</td><td>23</td><td>18</td><td>20</td><td>18</td><td class="td-ok">17.6</td></tr>
     </table>
     </div>
-    <div class="flag danger" style="margin-top:12px;"><span class="flag-icon">🔴</span><div class="flag-text">ALT rising sharply over 2+ years. Sep 2025 ultrasound confirmed Grade 1 fatty liver. Trajectory requires clinical review.</div></div>
+    <div class="flag danger" style="margin-top:12px;"><span class="flag-icon"></span><div class="flag-text">ALT rising sharply over 2+ years. Sep 2025 ultrasound confirmed Grade 1 fatty liver. Trajectory requires clinical review.</div></div>
 </div>
 
 <!-- FERRITIN TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Ferritin Trend</div></div>
+    <div class="card-header"><div class="card-title">Ferritin Trend</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024*</th><th>Mar 2025*</th><th>May 2026</th></tr>
@@ -614,12 +645,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     </table>
     </div>
     <p class="ocr-note">* Values 887 and 940 from OCR of scanned document — may be misread. Verify with original reports. Post-menopausal upper limit: 220 µg/L.</p>
-    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon">🟡</span><div class="flag-text">Even if 887/940 are OCR errors, the May 2023 value of 201 and Jan 2024 value of 392 confirm a rising trend predating the most recent reading.</div></div>
+    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text">Even if 887/940 are OCR errors, the May 2023 value of 201 and Jan 2024 value of 392 confirm a rising trend predating the most recent reading.</div></div>
 </div>
 
 <!-- HbA1c TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 HbA1c Trend</div></div>
+    <div class="card-header"><div class="card-title">HbA1c Trend</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th><th>Mar 2025</th><th>Dec 2025</th><th>May 2026</th></tr>
@@ -628,12 +659,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
     </table>
     </div>
     <p class="ocr-note">* Fasting glucose 6.8 from OCR — if correct, was borderline IFG (6.1–6.9). Verify with original. Current fasting glucose 5.1 is normal.</p>
-    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon">🟡</span><div class="flag-text">HbA1c stable for 2 years then jumped to 5.7 — the highest recorded. Dietary glycaemic load likely the driver.</div></div>
+    <div class="flag warn" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text">HbA1c stable for 2 years then jumped to 5.7 — the highest recorded. Dietary glycaemic load likely the driver.</div></div>
 </div>
 
 <!-- LIPID TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Lipid Profile Trend</div></div>
+    <div class="card-header"><div class="card-title">Lipid Profile Trend</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th><th>Mar 2025</th><th>May 2026</th></tr>
@@ -643,12 +674,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         <tr class="current-row"><td>LDL</td><td class="td-ok">2.50</td><td class="td-ok">2.29</td><td class="td-ok">2.41</td><td class="td-ok">2.51</td><td class="td-ok">2.21</td></tr>
     </table>
     </div>
-    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon">✅</span><div class="flag-text">Consistently excellent lipid profile across all readings. No concerns.</div></div>
+    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text">Consistently excellent lipid profile across all readings. No concerns.</div></div>
 </div>
 
 <!-- THYROID TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Thyroid Trend</div></div>
+    <div class="card-header"><div class="card-title">Thyroid Trend</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th><th>Mar 2025</th></tr>
@@ -662,7 +693,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- HORMONES TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Hormones</div></div>
+    <div class="card-header"><div class="card-title">Hormones</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th><th>May 2026</th></tr>
@@ -677,7 +708,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 
 <!-- TUMOUR MARKERS TREND -->
 <div class="card">
-    <div class="card-header"><div class="card-title">📈 Tumour Markers</div></div>
+    <div class="card-header"><div class="card-title">Tumour Markers</div></div>
     <div class="trend-scroll">
     <table class="trend-table">
         <tr><th>Marker</th><th>May 2023</th><th>Jan 2024</th><th>Mar 2024</th></tr>
@@ -688,7 +719,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         <tr class="current-row"><td>CA 19-9</td><td class="td-ok">2.8</td><td class="td-ok">7</td><td class="td-ok">9</td></tr>
     </table>
     </div>
-    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon">✅</span><div class="flag-text">All tumour markers stable and within normal ranges across all panels.</div></div>
+    <div class="flag ok" style="margin-top:10px;"><span class="flag-icon"></span><div class="flag-text">All tumour markers stable and within normal ranges across all panels.</div></div>
 </div>
 
 </div><!-- end trends -->
@@ -698,7 +729,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 <div class="tab-pane" id="pane-imaging">
 
 <div class="card">
-    <div class="card-header"><div class="card-title">🩺 Pap Smear &amp; Pelvic Ultrasound</div><div class="card-date">07 Jul 2026</div></div>
+    <div class="card-header"><div class="card-title">Pap Smear &amp; Pelvic Ultrasound</div><div class="card-date">07 Jul 2026</div></div>
     <div class="imaging-result">
         <div class="ir-title">Gynaecology Check-up <span class="ir-badge warn">Fibroid Growth</span></div>
         <div class="ir-findings">
@@ -711,12 +742,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         </div>
         <div class="ir-conclusion">Fibroid has grown ~0.5–1 cm in ~10 months. Stopping progesterone expected to help fibroid shrink. Premarin® cream for local symptoms. Monitor for changes in bleeding pattern, pelvic pressure, or pain.</div>
     </div>
-    <div class="flag danger" style="margin-top:0;"><span class="flag-icon">🔴</span><div class="flag-text"><strong>Fibroid growth from 3.3×3.5 cm (Sep 2025) to 4 cm (Jul 2026).</strong> Gynaecologist's plan: progesterone cessation to promote shrinkage. Next check-up to confirm response. Report any sudden increase in bleeding or pain sooner.</div></div>
-    <div class="flag info" style="margin-top:8px;"><span class="flag-icon">💊</span><div class="flag-text"><strong>Premarin® vaginal cream</strong> is a low-dose localised estrogen application — not systemic HRT. Used for vaginal atrophy / dryness symptoms. Distinct from oral or patch estrogen therapy.</div></div>
+    <div class="flag danger" style="margin-top:0;"><span class="flag-icon"></span><div class="flag-text"><strong>Fibroid growth from 3.3×3.5 cm (Sep 2025) to 4 cm (Jul 2026).</strong> Gynaecologist's plan: progesterone cessation to promote shrinkage. Next check-up to confirm response. Report any sudden increase in bleeding or pain sooner.</div></div>
+    <div class="flag info" style="margin-top:8px;"><span class="flag-icon"></span><div class="flag-text"><strong>Premarin® vaginal cream</strong> is a low-dose localised estrogen application — not systemic HRT. Used for vaginal atrophy / dryness symptoms. Distinct from oral or patch estrogen therapy.</div></div>
 </div>
 
 <div class="card">
-    <div class="card-header"><div class="card-title">🫀 Coronary Artery Calcium Scan</div><div class="card-date">02 Sep 2025</div></div>
+    <div class="card-header"><div class="card-title">Coronary Artery Calcium Scan</div><div class="card-date">02 Sep 2025</div></div>
     <div class="imaging-result">
         <div class="ir-title">Calcium Score <span class="ir-badge ok">Excellent</span></div>
         <div class="ir-facility">Mahameru International Medical Centre · Dr Sai Shankar</div>
@@ -726,13 +757,13 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
             <li>Estimated arterial age: <strong>41 years</strong> (chronological: 54)</li>
             <li>Framingham 10-year CHD risk: <strong>&lt;1%</strong> (adjusted for arterial age: 0%)</li>
         </ul>
-        <div class="ir-conclusion">✅ Excellent result. No evidence of coronary artery plaque. Arterial age 13 years younger than chronological age. Low cardiovascular risk category.</div>
+        <div class="ir-conclusion">Excellent result. No evidence of coronary artery plaque. Arterial age 13 years younger than chronological age. Low cardiovascular risk category.</div>
     </div>
-    <div class="flag ok" style="margin-top:0;"><span class="flag-icon">🟢</span><div class="flag-text">Zero calcium score indicates absence of calcified plaque and implies no significant coronary blockages in 95% of cases. Next scan timing at doctor's discretion.</div></div>
+    <div class="flag ok" style="margin-top:0;"><span class="flag-icon"></span><div class="flag-text">Zero calcium score indicates absence of calcified plaque and implies no significant coronary blockages in 95% of cases. Next scan timing at doctor's discretion.</div></div>
 </div>
 
 <div class="card">
-    <div class="card-header"><div class="card-title">🔬 Ultrasound Abdomen &amp; Pelvis</div><div class="card-date">02 Sep 2025</div></div>
+    <div class="card-header"><div class="card-title">Ultrasound Abdomen &amp; Pelvis</div><div class="card-date">02 Sep 2025</div></div>
     <div class="imaging-result">
         <div class="ir-title">Abdominal Scan <span class="ir-badge warn">2 Findings</span></div>
         <div class="ir-facility">Mahameru International Medical Centre · Dr Mak Yu Hao</div>
@@ -746,12 +777,12 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         </ul>
         <div class="ir-conclusion">1. Mild fatty liver Grade 1 — consistent with rising ALT/AST trend. 2. Uterine fibroid 3.3×3.5 cm at this scan — grown to 4 cm by Jul 2026 pap smear check.</div>
     </div>
-    <div class="flag warn" style="margin-top:0;"><span class="flag-icon">🟡</span><div class="flag-text"><strong>Fatty liver Grade 1 is consistent with elevated ALT (81) and ferritin (435).</strong> Lifestyle-driven improvement is achievable — reduce refined carbs, alcohol (if applicable), and excess body fat. Re-scan at next check-up.</div></div>
-    <div class="flag danger" style="margin-top:8px;"><span class="flag-icon">🔴</span><div class="flag-text"><strong>Uterine fibroid grown to 4 cm (from 3.3×3.5 cm Sep 2025) — 07 Jul 2026 pap smear &amp; ultrasound.</strong> Prescribed Premarin® (conjugated estrogens) vaginal cream. Progesterone stopped — gynaecologist advises this should help fibroid shrink. Monitor symptoms (bleeding, pelvic pain/pressure). Confirm size at next gynaecology review.</div></div>
+    <div class="flag warn" style="margin-top:0;"><span class="flag-icon"></span><div class="flag-text"><strong>Fatty liver Grade 1 is consistent with elevated ALT (81) and ferritin (435).</strong> Lifestyle-driven improvement is achievable — reduce refined carbs, alcohol (if applicable), and excess body fat. Re-scan at next check-up.</div></div>
+    <div class="flag danger" style="margin-top:8px;"><span class="flag-icon"></span><div class="flag-text"><strong>Uterine fibroid grown to 4 cm (from 3.3×3.5 cm Sep 2025) — 07 Jul 2026 pap smear &amp; ultrasound.</strong> Prescribed Premarin® (conjugated estrogens) vaginal cream. Progesterone stopped — gynaecologist advises this should help fibroid shrink. Monitor symptoms (bleeding, pelvic pain/pressure). Confirm size at next gynaecology review.</div></div>
 </div>
 
 <div class="card">
-    <div class="card-header"><div class="card-title">🩺 Mammogram + Breast Ultrasound</div><div class="card-date">08 Apr 2025</div></div>
+    <div class="card-header"><div class="card-title">Mammogram + Breast Ultrasound</div><div class="card-date">08 Apr 2025</div></div>
     <div class="imaging-result">
         <div class="ir-title">Bilateral Mammogram <span class="ir-badge ok">BI-RADS 2</span></div>
         <div class="ir-facility">Pantai Hospital KL · Dr Amir Fuad bin Hussain</div>
@@ -772,7 +803,7 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
         </ul>
         <div class="ir-conclusion">Likely calcified fibroadenoma — BI-RADS 2. Stable and unchanged across multiple years. Routine surveillance per standard BI-RADS 2 protocol.</div>
     </div>
-    <div class="flag ok" style="margin-top:0;"><span class="flag-icon">🟢</span><div class="flag-text"><strong>This nodule has been stable and unchanged for several years.</strong> BI-RADS 2 is a benign classification — no biopsy or urgent follow-up required. Continue routine annual mammogram + breast self-examination.</div></div>
+    <div class="flag ok" style="margin-top:0;"><span class="flag-icon"></span><div class="flag-text"><strong>This nodule has been stable and unchanged for several years.</strong> BI-RADS 2 is a benign classification — no biopsy or urgent follow-up required. Continue routine annual mammogram + breast self-examination.</div></div>
 </div>
 
 </div><!-- end imaging -->
@@ -782,68 +813,68 @@ body { font-family:'Source Sans 3',system-ui,sans-serif; background:var(--bg); c
 <div class="tab-pane" id="pane-notes">
 
 <div class="card">
-    <div class="card-header"><div class="card-title">📋 Clinical Context</div></div>
-    <div class="flag purple"><span class="flag-icon">🔬</span><div class="flag-text"><strong>Known conditions under management</strong><br>
+    <div class="card-header"><div class="card-title">Clinical Context</div></div>
+    <div class="flag purple"><span class="flag-icon"></span><div class="flag-text"><strong>Known conditions under management</strong><br>
     Estrogen dominance (noted in Apr 2025 mammogram indication) · Gut dysbiosis · Endometrial thickening (historical) · Uterine fibroid (4 cm as of Jul 2026, grown from 3.3×3.5 cm) · Premarin® vaginal cream started Jul 2026 · Mild fatty liver Grade 1</div></div>
-    <div class="flag info"><span class="flag-icon">ℹ️</span><div class="flag-text"><strong>Referring doctors on record</strong><br>
+    <div class="flag info"><span class="flag-icon">ℹ</span><div class="flag-text"><strong>Referring doctors on record</strong><br>
     Dr Siti Nur Baizura (Innoquest reports) · Dr Sai Shankar (Mahameru — cardiac/internal medicine) · Dr Mak Yu Hao (Mahameru — radiology) · Dr Amir Fuad bin Hussain (Pantai — radiology)</div></div>
 </div>
 
 <!-- CONSULTATION NOTES: 19 MAY 2026 -->
 <div class="card">
     <div class="card-header">
-        <div class="card-title">🩺 Consultation Notes</div>
+        <div class="card-title">Consultation Notes</div>
         <div class="card-date">19 May 2026</div>
     </div>
 
     <!-- SUPPLEMENTS -->
     <div class="lab-group-title">Supplements — Changes</div>
-    <div class="flag info"><span class="flag-icon">💊</span><div class="flag-text"><strong>Add mineral drops — nighttime</strong></div></div>
-    <div class="flag info"><span class="flag-icon">💊</span><div class="flag-text"><strong>Increase fish oil dose</strong><br>To help raise cholesterol (currently low-normal).</div></div>
-    <div class="flag warn"><span class="flag-icon">🔄</span><div class="flag-text"><strong>Stop Nitewell when finished</strong><br>Switch to TUDCA + milk thistle + dandelion for liver support.</div></div>
-    <div class="flag warn"><span class="flag-icon">🔄</span><div class="flag-text"><strong>Change magnesium to Magnesium B6</strong><br>Observe sleep quality after switch.</div></div>
-    <div class="flag info"><span class="flag-icon">💊</span><div class="flag-text"><strong>Add 5-HTP — take before dinner</strong></div></div>
-    <div class="flag info"><span class="flag-icon">💊</span><div class="flag-text"><strong>Add selenium</strong><br>To support low T3 / thyroid function.</div></div>
-    <div class="flag ok"><span class="flag-icon">✅</span><div class="flag-text"><strong>Stop chamomile when finished</strong><br>No need to restock.</div></div>
-    <div class="flag ok"><span class="flag-icon">✅</span><div class="flag-text"><strong>Progesterone stopped — 07 Jul 2026</strong><br>Stopped per gynaecologist instruction (to help fibroid shrink). Observe sleep pattern.</div></div>
+    <div class="flag info"><span class="flag-icon"></span><div class="flag-text"><strong>Add mineral drops — nighttime</strong></div></div>
+    <div class="flag info"><span class="flag-icon"></span><div class="flag-text"><strong>Increase fish oil dose</strong><br>To help raise cholesterol (currently low-normal).</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Stop Nitewell when finished</strong><br>Switch to TUDCA + milk thistle + dandelion for liver support.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Change magnesium to Magnesium B6</strong><br>Observe sleep quality after switch.</div></div>
+    <div class="flag info"><span class="flag-icon"></span><div class="flag-text"><strong>Add 5-HTP — take before dinner</strong></div></div>
+    <div class="flag info"><span class="flag-icon"></span><div class="flag-text"><strong>Add selenium</strong><br>To support low T3 / thyroid function.</div></div>
+    <div class="flag ok"><span class="flag-icon"></span><div class="flag-text"><strong>Stop chamomile when finished</strong><br>No need to restock.</div></div>
+    <div class="flag ok"><span class="flag-icon"></span><div class="flag-text"><strong>Progesterone stopped — 07 Jul 2026</strong><br>Stopped per gynaecologist instruction (to help fibroid shrink). Observe sleep pattern.</div></div>
 
     <div class="lab-group-title">Supplements — Restrictions</div>
-    <div class="flag danger"><span class="flag-icon">🚫</span><div class="flag-text"><strong>No herbal supplements / TCM</strong><br>Avoid all TCM-type herbal products.</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>No herbal supplements / TCM</strong><br>Avoid all TCM-type herbal products.</div></div>
 
     <!-- THYROID -->
     <div class="lab-group-title">Thyroid</div>
-    <div class="flag warn"><span class="flag-icon">🦋</span><div class="flag-text"><strong>T3 is low — thyroid support indicated</strong><br>Selenium added to protocol. Iodine test recommended: apply iodine to skin — should last 4 hours. If absorbed faster, iodine deficiency likely.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>T3 is low — thyroid support indicated</strong><br>Selenium added to protocol. Iodine test recommended: apply iodine to skin — should last 4 hours. If absorbed faster, iodine deficiency likely.</div></div>
 
     <!-- LIVER -->
     <div class="lab-group-title">Liver & Ferritin</div>
-    <div class="flag danger"><span class="flag-icon">🔴</span><div class="flag-text"><strong>Elevated ferritin = liver impairment + inflammation marker</strong><br>Low antioxidant status is a contributing cause. Liver support supplements (TUDCA, milk thistle, dandelion) to be started.</div></div>
-    <div class="flag danger"><span class="flag-icon">📅</span><div class="flag-text"><strong>Repeat liver, ferritin &amp; thyroid tests — end August 2026</strong><br>Also retake liver test in August (double-confirmed by doctor).</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Elevated ferritin = liver impairment + inflammation marker</strong><br>Low antioxidant status is a contributing cause. Liver support supplements (TUDCA, milk thistle, dandelion) to be started.</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Repeat liver, ferritin &amp; thyroid tests — end August 2026</strong><br>Also retake liver test in August (double-confirmed by doctor).</div></div>
 
     <!-- BLOOD SUGAR -->
     <div class="lab-group-title">Blood Sugar</div>
-    <div class="flag warn"><span class="flag-icon">🩸</span><div class="flag-text"><strong>HbA1c 5.7% elevated due to reduced liver function</strong><br>Not primarily dietary — linked to impaired liver glucose regulation.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>HbA1c 5.7% elevated due to reduced liver function</strong><br>Not primarily dietary — linked to impaired liver glucose regulation.</div></div>
 
     <!-- SLEEP -->
     <div class="lab-group-title">Sleep</div>
-    <div class="flag danger"><span class="flag-icon">😴</span><div class="flag-text"><strong>Sleep improvement is a priority</strong><br>Consider Level 2 sleep study. Possible hypoxia / insufficient breathing during sleep (low oxygen intake). Magnesium B6 and 5-HTP changes are partly aimed at sleep quality.</div></div>
+    <div class="flag danger"><span class="flag-icon"></span><div class="flag-text"><strong>Sleep improvement is a priority</strong><br>Consider Level 2 sleep study. Possible hypoxia / insufficient breathing during sleep (low oxygen intake). Magnesium B6 and 5-HTP changes are partly aimed at sleep quality.</div></div>
 
     <!-- DIET -->
     <div class="lab-group-title">Diet</div>
-    <div class="flag warn"><span class="flag-icon">☕</span><div class="flag-text"><strong>Reduce caffeine</strong><br>Tea and coffee: maximum 2–3 cups of tea per week.</div></div>
-    <div class="flag warn"><span class="flag-icon">🥦</span><div class="flag-text"><strong>Reduce gas-forming foods</strong><br>Limit ginger, garlic, and broccoli — anything that creates gas.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Reduce caffeine</strong><br>Tea and coffee: maximum 2–3 cups of tea per week.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Reduce gas-forming foods</strong><br>Limit ginger, garlic, and broccoli — anything that creates gas.</div></div>
 
     <!-- EXERCISE -->
     <div class="lab-group-title">Exercise</div>
-    <div class="flag ok"><span class="flag-icon">🚶</span><div class="flag-text"><strong>Do more outdoor walks on sloped roads</strong></div></div>
-    <div class="flag ok"><span class="flag-icon">🥋</span><div class="flag-text"><strong>Rest 1–3 minutes between each training round</strong></div></div>
+    <div class="flag ok"><span class="flag-icon"></span><div class="flag-text"><strong>Do more outdoor walks on sloped roads</strong></div></div>
+    <div class="flag ok"><span class="flag-icon"></span><div class="flag-text"><strong>Rest 1–3 minutes between each training round</strong></div></div>
 </div>
 
 <div class="card">
-    <div class="card-header"><div class="card-title">⚠️ OCR Data Quality Notes</div></div>
-    <div class="flag warn"><span class="flag-icon">🟡</span><div class="flag-text"><strong>Homocysteine values in history table</strong> — OCR produced values of 173 and 157 which are implausibly high. Likely misread from the original scan. Other readings (9, 9, 22, 9) appear plausible. Verify original report.</div></div>
-    <div class="flag warn"><span class="flag-icon">🟡</span><div class="flag-text"><strong>Ferritin 887 and 940</strong> — possible OCR errors. However, ferritin was already 392 in Jan 2024 and 435 in May 2026, so persistent elevation is confirmed regardless.</div></div>
-    <div class="flag warn"><span class="flag-icon">🟡</span><div class="flag-text"><strong>TG/HDL ratio showing 4.83</strong> for one column — almost certainly OCR error for 0.48. All other TG/HDL values are 0.41–0.48 which is consistent with excellent lipid profile.</div></div>
-    <div class="flag info"><span class="flag-icon">ℹ️</span><div class="flag-text"><strong>Two Tanita readings on 08 May 2026</strong> — both show 64.3 kg but differ slightly in muscle (38.4 vs 39.2) and fat% (36.6 vs 35.1). Dashboard uses the second reading (39.2 / 35.1) as it likely reflects a re-measurement. Verify which was the final recorded result.</div></div>
+    <div class="card-header"><div class="card-title">OCR Data Quality Notes</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Homocysteine values in history table</strong> — OCR produced values of 173 and 157 which are implausibly high. Likely misread from the original scan. Other readings (9, 9, 22, 9) appear plausible. Verify original report.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>Ferritin 887 and 940</strong> — possible OCR errors. However, ferritin was already 392 in Jan 2024 and 435 in May 2026, so persistent elevation is confirmed regardless.</div></div>
+    <div class="flag warn"><span class="flag-icon"></span><div class="flag-text"><strong>TG/HDL ratio showing 4.83</strong> for one column — almost certainly OCR error for 0.48. All other TG/HDL values are 0.41–0.48 which is consistent with excellent lipid profile.</div></div>
+    <div class="flag info"><span class="flag-icon">ℹ</span><div class="flag-text"><strong>Two Tanita readings on 08 May 2026</strong> — both show 64.3 kg but differ slightly in muscle (38.4 vs 39.2) and fat% (36.6 vs 35.1). Dashboard uses the second reading (39.2 / 35.1) as it likely reflects a re-measurement. Verify which was the final recorded result.</div></div>
 </div>
 
 </div><!-- end notes -->
