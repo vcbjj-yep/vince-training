@@ -986,7 +986,7 @@ function render() {
   if (!state.warmups[warmKey]) state.warmups[warmKey] = new Array(WARMUP_PROTOCOL.length).fill(false);
 
   let warmHTML = `<div class="warmup-card">
-    <div class="phase-title"><span class="dot" style="background:var(--accent)"></span>WARM-UP PROTOCOL · ~12 MIN</div>`;
+    <div class="phase-title"><span class="dot" style="background:var(--accent)"></span>Warm-up · about 12 min</div>`;
 
   WARMUP_PROTOCOL.forEach((item, i) => {
     const checked = state.warmups[warmKey][i];
@@ -1006,7 +1006,7 @@ function render() {
 
   // ── Main Exercises ──
   let mainHTML = `<div class="phase-card">
-    <div class="phase-title"><span class="dot"></span>MAIN WORK · ${blockData.exercises.length} EXERCISES</div>`;
+    <div class="phase-title"><span class="dot"></span>Main work · ${blockData.exercises.length} exercises</div>`;
 
   blockData.exercises.forEach((ex, exIdx) => {
     const key = getExKey(weekNum, tab, exIdx);
@@ -1118,7 +1118,7 @@ function render() {
 
   // ── Cool-down ──
   let coolHTML = `<div class="phase-card">
-    <div class="phase-title"><span class="dot" style="background:var(--text-dim)"></span>COOL-DOWN · 5 MIN</div>
+    <div class="phase-title"><span class="dot" style="background:var(--text-dim)"></span>Cool-down · 5 min</div>
     <div class="ex-rx">• L achilles wall stretch — KOT, 30s</div>
     <div class="ex-rx">• R foot EHL stretch — kneel, toes tucked under, gentle sit-back 20s (anterior shin/toe extensors)</div>
     <div class="ex-rx">• R foot scar mobilisation — 20s gentle cross-friction along dorsal foot if time permits</div>
@@ -1132,7 +1132,7 @@ function render() {
   const sessKey = getSessionKey(weekNum, tab);
   const notesVal = state.notes[sessKey] || '';
   container.innerHTML += `<div class="phase-card">
-    <div class="phase-title"><span class="dot" style="background:var(--accent-warm)"></span>SESSION NOTES</div>
+    <div class="phase-title"><span class="dot" style="background:var(--accent-warm)"></span>Session notes</div>
     <textarea class="notes-area" placeholder="How did it feel? Any pain observations, energy level, mood..."
       onchange="state.notes['${sessKey}']=this.value">${notesVal}</textarea>
   </div>`;
