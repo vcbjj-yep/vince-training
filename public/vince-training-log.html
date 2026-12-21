@@ -2647,12 +2647,12 @@
         <div class="goal-note">Bisoprolol 1.25mg daily. RPE ≤6–7 hard ceiling.</div>
         <div class="goal-note" style="margin-top:8px;">Taper review: <strong style="color:var(--accent)">June 2026</strong>. CHAD score 0. Consistent training + lower weight + better HbA1c = strongest case for taper approval.</div>
         <div class="goal-note" style="margin-top:8px;color:var(--danger);">AF boundary: electrolytes once weekly max. Celtic sea salt in water only.</div>
-        <div class="goal-note" style="margin-top:8px;color:var(--warning);">Testosterone taper protocol active — haematocrit check required before June cardiology review.</div>
+        <div class="goal-note" style="margin-top:8px;color:var(--warning);">Testosterone cream finished; stopped for now on doctor's prescription (10 Nov 2026). DHEA on alternate days for energy levels.</div>
     </div>
 
     <div class="card">
         <div class="card-title" style="font-size:14px;">🧪 7 July Blood Panel</div>
-        <div class="panel-item">Full Blood Count incl. Haematocrit · TRT</div>
+        <div class="panel-item">Full Blood Count incl. Haematocrit</div>
         <div class="panel-item">HbA1c + Fasting glucose + Insulin (HOMA-IR)</div>
         <div class="panel-item">Lipid panel — TG:HDL ratio primary target</div>
         <div class="panel-item">Male Hormone — Total T, Free T, SHBG, E2</div>
@@ -2669,7 +2669,7 @@
     <div class="card">
         <div class="card-title" style="font-size:14px;">💊 Supplement Stack</div>
         <div class="supp-time">Morning</div>
-        <div class="supp-item">Testosterone cream — 0.5ml taper protocol <span class="supp-tag daily">Daily</span></div>
+        <div class="supp-item">DHEA <span class="supp-tag altday">Alt day</span></div>
         <div class="supp-item">Creatine — 5g <span class="supp-tag daily">Daily</span></div>
         <div class="supp-item">Celtic sea salt — pinch in 2–3L water <span class="supp-tag daily">Daily</span></div>
         <div class="supp-time">After Lunch</div>
@@ -3504,7 +3504,7 @@
 
     // ── DAILY FOCUS CARD ─────────────────────────────────────────────
     // Rotates across 3 focus priorities by day-of-week (KL time)
-    // Focus 0 = Visceral Fat (Mon/Thu), Focus 1 = HbA1c (Tue/Fri), Focus 2 = TRT (Wed/Sat/Sun)
+    // Focus 0 = Visceral Fat (Mon/Thu), Focus 1 = HbA1c (Tue/Fri), Focus 2 = Energy & DHEA (Wed/Sat/Sun)
 
     const FOCUS_DATA = [
         {
@@ -3552,19 +3552,16 @@
             cls: 'focus-trt',
             color: '#818cf8',
             priority: '3',
-            eyebrow: 'Priority 3 · HPG Axis Recovery',
-            title: 'Testosterone Taper & HPG Recovery',
-            subtitle: 'You are on a low-dose taper protocol (100mg/30ml cream, 0.5ml daily = 1.67mg applied). Goal is HPG axis restart — your body resuming endogenous testosterone production independently.',
+            eyebrow: 'Priority 3 · Energy',
+            title: 'Energy & DHEA',
+            subtitle: "Testosterone cream finished; stopped for now on doctor's prescription (10 Nov 2026). DHEA on alternate days for energy levels.",
             metrics: [
-                { val: 'Taper', label: 'Protocol', target: '1.67mg/day applied', color: '#818cf8' },
+                { val: 'DHEA', label: 'Protocol', target: 'Alternate days', color: '#818cf8' },
                 { val: '58.9kg', label: 'Muscle Mass', target: 'Held by BJJ load ✓', color: '#10b981' },
                 { val: '43', label: 'Metabolic Age', target: 'Target 38–42', color: '#10b981' }
             ],
             actions: [
-                { icon: '', text: '<strong>Haematocrit check before June cardiology review</strong> — even taper-dose exogenous testosterone can influence haematocrit. Must-know before bisoprolol taper decision.' },
-                { icon: '🧪', text: '<strong>July panel: confirm LH and FSH are included</strong> in the Male Hormone panel. Rising LH/FSH = HPG axis reactivating. This is the clinical goal of the taper, not serum testosterone level alone.' },
-                { icon: '', text: '<strong>Cortisol + DHEA result matters here</strong> — elevated cortisol from the caregiver period suppresses LH/FSH independently. If cortisol is still high in July, HPG recovery may be slower than expected.' },
-                { icon: '🌿', text: '<strong>Calcium D-Glucarate supports E2 clearance</strong> — testosterone aromatises to oestradiol even at taper doses. Continue until supply done. July E2 result confirms clearance is adequate.' }
+                { icon: '🧪', text: 'DHEA may affect hormone results (testosterone, E2, DHEA). Tell your doctor at the next panel.' }
             ]
         }
     ];
