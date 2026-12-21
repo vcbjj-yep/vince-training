@@ -834,6 +834,7 @@ details.oct-details[open] > summary { margin-bottom: 12px; }
     <button class="snav-btn" onclick="switchSection('supps', this)">Supps</button>
     <button class="snav-btn" onclick="switchSection('panel', this)">Sheet</button>
     <button class="snav-btn" onclick="switchSection('cardiac', this)">Cardiac</button>
+    <button class="snav-btn" onclick="switchSection('injury', this)">Injuries</button>
     <button class="snav-btn" onclick="switchSection('weight', this)">Weight</button>
 </div>
 
@@ -1405,6 +1406,86 @@ details.oct-details[open] > summary { margin-bottom: 12px; }
         <div class="flag warn">Multiple liver cysts, both lobes, up to 4.5cm. All other findings normal (gallbladder, kidneys, spleen, pancreas, bladder, prostate, aorta).</div>
         <div class="flag info" style="margin-top:6px">No direct training restriction. Simple hepatic cysts are structurally inert under normal training loads.</div>
         <div class="flag warn" style="margin-top:6px">⚠️ Flag to functional medicine doctor at next consult — hepatic supplement load: SAMe, Calcium D-Glucarate, DHEA, Amla all have hepatic processing involvement. Provide imaging report before July panel.</div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ INJURIES ═══ -->
+<div id="sec-injury" class="section-content">
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Injuries — Reconciled 21 Dec 2026</div>
+        <div class="oct-note">Combines the injury register (last updated Jun 2026), the BJJ injury tracker export (latest entry 8 Nov 2026) and the 8 Oct 2026 note in the training log. Where they disagree, the newest dated entry is shown first and the conflict is listed below for you to confirm. Tracking only — not clinical advice.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title danger"><span class="dot"></span>Active / Monitoring</div>
+        <div class="supp-row">
+            <span>Left knee — medial ligament sprain<br><span style="font-size:10px;color:var(--text-dim)">Onset 4 Nov 2026 · Minor · tracker has no later update. Replaces the earlier lateral patellofemoral entry; current restrictions not recorded — confirm.</span></span>
+            <span class="stag withhold">Minor</span>
+        </div>
+        <div class="supp-row">
+            <span>Right shoulder — infraspinatus tension<br><span style="font-size:10px;color:var(--text-dim)">Flagged 1 Jun 2026 by physio · resolving, ≤0.5/10 on 2 Jun · rehab: external rotation press 4kg 2×10 + wall-braced holds 2×10 @ 6s after each gym visit until cleared. No clearance date recorded.</span></span>
+            <span class="stag finish">Confirm</span>
+        </div>
+        <div class="supp-row">
+            <span>Left patella tendon / Achilles<br><span style="font-size:10px;color:var(--text-dim)">Register: monitoring since Apr 2026 (no plyometrics, no fast eccentric quad work). Training log 8 Oct 2026: reported cleared. Tracker shows an older patella tendon episode healed 29 Aug 2025.</span></span>
+            <span class="stag finish">Reported cleared</span>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title indigo"><span class="dot"></span>Chronic / Permanent</div>
+        <div class="supp-row">
+            <span>Left elbow — bone spurs<br><span style="font-size:10px;color:var(--text-dim)">Neutral grip only · stop 5cm short of lockout · pain &gt;2/10 = stop the set. Register only; not in the tracker.</span></span>
+            <span class="stag altday">Chronic</span>
+        </div>
+        <div class="supp-row">
+            <span>Lumbar scoliosis L4–L5 / S1<br><span style="font-size:10px;color:var(--text-dim)">Anti-lateral-flexion cue on carries · no axial load in asymmetrical posture · mirror check. Tracker: QL imbalance found by physio 9 Jun 2025 (left 50% weaker than right), logged healed.</span></span>
+            <span class="stag altday">Chronic</span>
+        </div>
+        <div class="supp-row">
+            <span>Right foot — anterior compartment / big toe tendon<br><span style="font-size:10px;color:var(--text-dim)">Reduced big toe extension, weaker toe-off, balance deficit on the right. Avoid sprinting, bounding, aggressive step-ups; single-leg right work at reduced depth and load. Tracker: tendon rupture 14 Aug 2019, Dormant.</span></span>
+            <span class="stag altday">Chronic</span>
+        </div>
+        <div class="supp-row">
+            <span>Right AC joint &amp; clavicle<br><span style="font-size:10px;color:var(--text-dim)">Motorcycle trauma 20+ years ago. Scar tissue only, no limitation.</span></span>
+            <span class="stag altday">Chronic</span>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title success"><span class="dot"></span>Healed in 2026</div>
+        <div class="supp-row">
+            <span>Right elbow — ulnar nerve / golfer's elbow<br><span style="font-size:10px;color:var(--text-dim)">9 Aug → healed 8 Nov 2026. Tracker has two overlapping entries (Minor and Medium).</span></span>
+            <span class="stag daily">Healed</span>
+        </div>
+        <div class="supp-row">
+            <span>Neck sprain — left rear<br><span style="font-size:10px;color:var(--text-dim)">18 Apr → healed 17 Aug 2026 in tracker; register says cleared 24 Apr.</span></span>
+            <span class="stag daily">Healed</span>
+        </div>
+        <div class="supp-row">
+            <span>Left leg, upper inside calf below knee<br><span style="font-size:10px;color:var(--text-dim)">7 Feb → healed 5 Apr 2026. Tracker lists the body part as right knee.</span></span>
+            <span class="stag daily">Healed</span>
+        </div>
+        <div class="supp-row">
+            <span>Right anterior ribcage<br><span style="font-size:10px;color:var(--text-dim)">Cleared 24 Apr 2026 (register): trapped gas in hepatic flexure, not musculoskeletal. Not in the tracker.</span></span>
+            <span class="stag daily">Healed</span>
+        </div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title amber"><span class="dot"></span>Conflicts To Confirm</div>
+        <div class="flag warn"><strong>Barbell back squat.</strong> The register says "no barbell back squat" (scoliosis). The training log has used a barbell back squat (box variant) at the TriCon squat station since 11 Sep 2026. One of them is out of date.</div>
+        <div class="flag warn" style="margin-top:8px"><strong>Left knee.</strong> The training log said the knee was cleared on 8 Oct 2026; the tracker logs a new medial ligament sprain on 4 Nov 2026 with no later update. Is it still active, and what loading is allowed?</div>
+        <div class="flag info" style="margin-top:8px"><strong>Toe / foot dates.</strong> The tracker dates the right big toe tendon rupture to Aug 2019; the register describes EHL surgery 15+ years ago. Same injury or two?</div>
+        <div class="flag info" style="margin-top:8px"><strong>Missing from the tracker:</strong> right shoulder infraspinatus, left elbow bone spurs, scoliosis, and the right AC joint history. <strong>Missing from the register:</strong> the right elbow ulnar nerve episode (Aug–Nov 2026) and the 4 Nov knee sprain.</div>
+        <div class="flag danger" style="margin-top:8px"><strong>Privacy.</strong> The tracker export header reads "Your injury history is public". If that is a setting in the app, check it.</div>
+    </div>
+
+    <div class="hcard">
+        <div class="hcard-title"><span class="dot"></span>Earlier History</div>
+        <div class="oct-note">Healed, 2007–2025, in the tracker: C5/6 slipped disc (2007, severe, healed 2022), repeated rib / intercostal strains (2022–2025), neck strains (2022, 2026), lower back sprains and strains (2022–2025), syncope from heat (2023), right calf strain (2024), thumb jam (2024), lat strain (2024), right elbow tendon strain (2025), meralgia paresthetica (2025), right armpit swelling (2025).</div>
     </div>
 
 </div>
