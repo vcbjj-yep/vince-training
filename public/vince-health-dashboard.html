@@ -2007,17 +2007,17 @@ function buildOctChart() {
         if (r.g !== lastG) {
             lastG = r.g;
             y += HDR;
-            body += '<text x="0" y="' + (y - 6) + '" style="font:500 8px \'DM Mono\',monospace;fill:var(--accent);letter-spacing:1.2px;text-transform:uppercase">' + r.g.toUpperCase().replace('&','&amp;') + '</text>';
+            body += '<text x="0" y="' + (y - 6) + '" style="font:500 12px \'DM Sans\',sans-serif;fill:var(--text-dim)">' + r.g.replace('&','&amp;') + '</text>';
         }
         const cy = y + ROW / 2;
         const span = r.ax[1] - r.ax[0];
         const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
-        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 10px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
+        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 12px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
         body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
         const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
         body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
         body += octShape(r.st, xp(r.v).toFixed(1), cy);
-        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 9.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.v) + ' ' + r.u + '</text>';
+        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 10.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.v) + ' ' + r.u + '</text>';
         y += ROW;
     });
     const H = y + 4;
@@ -2083,20 +2083,20 @@ function buildCmpChart() {
         if (r.g !== lastG) {
             lastG = r.g;
             y += HDR;
-            body += '<text x="0" y="' + (y - 6) + '" style="font:500 8px \'DM Mono\',monospace;fill:var(--accent);letter-spacing:1.2px">' + r.g.toUpperCase().replace('&','&amp;') + '</text>';
+            body += '<text x="0" y="' + (y - 6) + '" style="font:500 12px \'DM Sans\',sans-serif;fill:var(--text-dim)">' + r.g.replace('&','&amp;') + '</text>';
         }
         const cy = y + ROW / 2;
         const span = r.ax[1] - r.ax[0];
         const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
         const xa = xp(r.a), xo = xp(r.v);
-        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 10px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
+        body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 12px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
         body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
         const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
         body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
         body += '<line x1="' + xa.toFixed(1) + '" y1="' + cy + '" x2="' + xo.toFixed(1) + '" y2="' + cy + '" style="stroke:var(--text-dim);stroke-width:1.5"/>';
         body += octShape(r.sa, xa.toFixed(1), cy, true);
         body += octShape(r.st, xo.toFixed(1), cy, false);
-        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 9.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.a) + ' → ' + fv(r, r.v) + '</text>';
+        body += '<text x="' + (W - 2) + '" y="' + (cy + 3.5) + '" text-anchor="end" style="font:500 10.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[r.st].color + '">' + fv(r, r.a) + ' → ' + fv(r, r.v) + '</text>';
         y += ROW;
     });
     const H = y + 4;
@@ -2317,12 +2317,12 @@ function trendSvg(c) {
     SHEET_DATES.forEach((d, i) => {
         const x = xp(i);
         s += '<line x1="' + x.toFixed(1) + '" y1="' + PT + '" x2="' + x.toFixed(1) + '" y2="' + (H - PB) + '" style="stroke:rgba(255,255,255,0.05)"/>';
-        s += '<text x="' + x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" style="font:500 8px \'DM Mono\',monospace;fill:var(--text-dim)">' + SHEET_AX[i] + '</text>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" style="font:500 10px \'DM Mono\',monospace;fill:var(--text-dim)">' + SHEET_AX[i] + '</text>';
     });
     [c.ax[0], (c.ax[0] + c.ax[1]) / 2, c.ax[1]].forEach(v => {
         const y = yp(v);
         s += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" style="stroke:rgba(255,255,255,0.05)"/>';
-        s += '<text x="' + (PL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" style="font:500 8px \'DM Mono\',monospace;fill:var(--text-dim)">' + parseFloat(v.toPrecision(3)) + '</text>';
+        s += '<text x="' + (PL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" style="font:500 10px \'DM Mono\',monospace;fill:var(--text-dim)">' + parseFloat(v.toPrecision(3)) + '</text>';
     });
     const by1 = yp(c.band[1]), by0 = yp(c.band[0]);
     if (by0 - by1 > 0.5) s += '<rect x="' + PL + '" y="' + by1.toFixed(1) + '" width="' + (W - PL - PR) + '" height="' + (by0 - by1).toFixed(1) + '" style="fill:rgba(52,211,153,0.16)"/>';
@@ -2338,7 +2338,7 @@ function trendSvg(c) {
     pts.forEach(p => {
         const below = p.y - 12 < PT - 2;
         const ly = below ? p.y + 17 : p.y - 11;
-        s += '<text class="tr-val" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" style="font:500 9px \'DM Mono\',monospace;fill:' + OCT_STATUS[p.st].color + '">' + (p.lbl || p.v.toFixed(c.d)) + '</text>';
+        s += '<text class="tr-val" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" style="font:500 10.5px \'DM Mono\',monospace;fill:' + OCT_STATUS[p.st].color + '">' + (p.lbl || p.v.toFixed(c.d)) + '</text>';
     });
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" role="img" aria-label="' + c.n + ' across five blood draws, Aug 2025 to Oct 2026, against the lab range">' + s + '</svg>';
 }
