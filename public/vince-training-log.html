@@ -179,6 +179,9 @@
         .ex-step.dim { opacity: .38; }
         .ex-step.current { box-shadow: 0 0 0 2px var(--success); border-radius: var(--r-ctl); }
         .ex-item.ex-step.current { padding: 12px; }
+        .press-choice { display: flex; flex-direction: column; width: 100%; margin: 4px 0; }
+        .press-choice label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--text); cursor: pointer; }
+        .press-choice input { width: 22px; height: 22px; accent-color: var(--success); flex-shrink: 0; }
         .submit-workout { width: 100%; min-height: 48px; margin-top: 14px; }
         .submitted-note { margin-top: 14px; color: var(--success); font-size: 15px; font-weight: 500; }
 
@@ -2914,15 +2917,15 @@
         {
             title: 'MRT Circuit — 3 Rounds',
             meta: 'Full-body · 35s rest between sets · 90s before the next station · RPE ≤6',
-            load: { suggest: 'See per-exercise loads below', progress: 'Updated 21 Dec: Goblet Squat 26kg DB gate 3/3 CLOSED (3+ more sessions since 2 Nov, all sets complete) — 28kg DB trial today (21 Dec), logged as fresh gate 1/3 at 28kg. KB Deadlift 2×26kg, Row 2×26kg KB, Farmer Carry 2×26kg (30 sec) and Landmine Press 15kg/side were last logged on 2 Nov (gate 2/3, 2/3, 2/3, 1/3) — counts since then not confirmed.' },
+            load: { suggest: 'See per-exercise loads below', progress: 'Updated 21 Dec: Goblet Squat 26kg DB gate 3/3 CLOSED (3+ more sessions since 2 Nov, all sets complete) — 28kg DB trial today (21 Dec), logged as fresh gate 1/3 at 28kg. DB Deadlift (was KB Sumo, last logged 2×26kg), Row 2×26kg KB, Farmer Carry 2×26kg (30 sec) and Landmine Press were last logged on 2 Nov (gate 2/3, 2/3, 2/3, 1/3) — counts since then not confirmed.' },
             flags: [{ type: 'injury', text: 'Right elbow ~98% recovered (self-reported, not physio-cleared). Landmine Press and Row both load it — sleeve at discretion. Stop at >2/10 or any nerve slip / ring-little finger tingling.' }],
             isMRT: true,
             restSec: 35,
             rounds: 3,
             exercises: [
                 { name: 'Goblet Squat', load: '28kg DB', reps: '12 reps' },
-                { name: 'KB Deadlift (Sumo)', load: '2×26kg KB', reps: '10 reps' },
-                { name: 'Landmine Press (Neutral)', load: '15kg/side', reps: '10 reps' },
+                { name: 'DB Deadlift', id: 'KB Deadlift (Sumo)', load: '2×26kg', reps: '10 reps' },
+                { name: 'Landmine / DB Press', id: 'Landmine Press (Neutral)', press: true, load: '', reps: '10 reps' },
                 { name: 'Chest-Supported DB Row', load: '2×26kg KB', reps: '10 reps', equip: 'Incline bench' },
                 { name: 'Farmer Carry', load: '2×26kg KB', reps: '30 sec' },
                 { name: 'Dead Bug', load: 'BW', reps: '6/side', sets: 4 }
@@ -3266,13 +3269,14 @@
             ).join('');
 
             let exRows = mrtData.exercises.map((e, i) => {
-                const setKey = `sets_${dateKeyStr}_mrt_${slugKey(e.name)}`;
+                const setKey = `sets_${dateKeyStr}_mrt_${slugKey(e.id || e.name)}`;
                 const colorClass = i % 2 === 0 ? 'mrt-card-a' : 'mrt-card-b';
                 const equipLine = e.equip ? `${e.equip} · ` : '';
                 return `<div class="mrt-card ${colorClass} ex-step" data-key="${setKey}" data-sets="${e.sets || mrtData.rounds || 4}" data-rest="35" data-next="90" data-name="${e.name}" data-load="${e.load}" data-reps="${e.reps}">
                     <div class="mrt-card-name">${e.name}</div>
                     <div class="mrt-card-line">
-                        <span>${equipLine}${e.load} · ${e.reps}</span>
+                        <span>${equipLine}${e.press ? e.reps : e.load + ' · ' + e.reps}</span>
+                        ${e.press ? PRESS_CHOICE : ''}
                         ${renderSetToggles(setKey, e.sets || mrtData.rounds || 4)}
                     </div>
                  </div>`;
@@ -3303,7 +3307,7 @@
 
                 let loadLine = '';
                 if (ex.load) {
-                    loadLine = `<div class="ex-suggest">Suggest: <strong>${ex.load.suggest}</strong></div>`; // gate/progression notes tracked elsewhere
+                    loadLine = ex.title === PRESS_TITLE ? PRESS_CHOICE : `<div class="ex-suggest">Suggest: <strong>${ex.load.suggest}</strong></div>`; // gate/progression notes tracked elsewhere
                 }
 
                 const flagsHtml = ex.flags.filter(f => f.type !== 'injury').map(f =>
@@ -3334,7 +3338,7 @@
                     div.classList.add('ex-step');
                     Object.assign(div.dataset, { key: exKey, sets: ex.sets || 1, rest: sec, next: sec, name: ex.title, load: ex.load ? ex.load.suggest : '', reps: '' });
                     div.innerHTML = `
-                        <div class="ex-title">${ex.title}</div>
+                        <div class="ex-title">${ex.title === PRESS_TITLE ? 'Landmine / DB Press' : ex.title}</div>
                         <div class="ex-meta">${ex.meta}</div>
                         ${loadLine}
                         ${flagsHtml}
@@ -3385,7 +3389,32 @@
         }
     }
 
+    // Press station: pick landmine or dumbbell, depending on the elbows
+    const PRESS_TITLE = 'Landmine Press (Neutral)';
+    const PRESSES = {
+        landmine: { name: 'Landmine Press (Neutral)', label: 'Landmine', load: '20kg bar + 15kg plates' },
+        db: { name: 'DB Press (Neutral)', label: 'DB Press', load: '16kg/side' }
+    };
+    const PRESS_CHOICE = '<div class="press-choice">' + Object.keys(PRESSES).map(k =>
+        '<label><input type="checkbox" value="' + k + '"> <span><strong>' + PRESSES[k].label + '</strong> · ' + PRESSES[k].load + '</span></label>').join('') + '</div>';
+
+    function setupPress(card, dateKeyStr, label) {
+        card.querySelectorAll('.press-choice').forEach(box => {
+            const step = box.closest('.ex-step');
+            const k = 'press_' + dateKeyStr + '_' + label.toLowerCase();
+            const boxes = Array.from(box.querySelectorAll('input'));
+            const pick = v => {
+                boxes.forEach(b => { b.checked = b.value === v; });
+                step.dataset.name = PRESSES[v].name;
+                step.dataset.load = PRESSES[v].load;
+            };
+            boxes.forEach(b => b.addEventListener('change', () => { pick(b.value); writeStore(k, b.value); }));
+            pick(PRESSES[readStore(k)] ? readStore(k) : 'landmine');
+        });
+    }
+
     function setupWorkout(card, dateKeyStr, label, dateStr) {
+        setupPress(card, dateKeyStr, label);
         card.querySelectorAll('[data-draft]').forEach(input => {
             const k = 'draft_' + input.dataset.draft;
             input.value = readStore(k);
