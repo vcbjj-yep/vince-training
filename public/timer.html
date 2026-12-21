@@ -27,6 +27,7 @@ input.n{width:100%;border:0;padding:4px 0}
 #run button{color:#fff;background:#0004;border-radius:14px;padding:16px 20px;margin:4px;min-width:84px}
 #big{font-size:min(28vw,160px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 #ph{font-size:34px;font-weight:700}
+.len{padding:6px 9px;border-radius:16px}.len.on{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -47,14 +48,15 @@ const P=(name,sec,col,snd)=>({name,sec,col,snd});
 const sndOf=p=>p.snd||(/explosive/i.test(p.name)?'rapid':p.name!='Up'&&(p.col=='hi'||p.col=='tempo')?'long':'short');
 const DEF=[
 {name:'Rowing',warm:60,cool:0,rest:0,rounds:1,voice:true,cycles:[{name:'Interval Row',sets:5,p:[P('High Intensity',40,'hi'),P('Low Intensity',80,'lo')]}]},
+{name:'BJJ Rolling',bjj:true,warm:0,cool:0,rest:0,rounds:1,voice:true,cycles:[{name:'Rounds',sets:5,p:[P('Roll',300,'hi','long'),P('Rest',60,'lo','short')]}]},
 {name:'Tricon',warm:0,cool:0,rest:0,rounds:1,voice:true,cycles:[
  {name:'3 x Explosive reps',sets:1,p:[P('Explosive reps',7,'lo','rapid'),P('Hold',2,'lo')]},
  {name:'10 sec TUT',sets:3,p:[P('High Intensity',10,'hi'),P('Low Intensity',3,'lo')]},
  {name:'4 sec down & up',sets:3,p:[P('Down',4,'tempo'),P('Up',4,'tempo','short')]}]}];
 const KEY='intervalTimers.v1',$=id=>document.getElementById(id);
 let T=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.T.length){T=s.T;cur=s.cur||0}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({T,cur}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.T.length){T=s.T;cur=s.cur||0;if(!s.bjj)T.push(JSON.parse(JSON.stringify(DEF.find(d=>d.bjj))))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({T,cur,bjj:1}))}catch(e){}};
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const parse=v=>{const a=String(v).split(':').map(x=>parseInt(x,10)||0);return Math.max(0,Math.min(5999,a.length>1?a[0]*60+a[1]:a[0]))};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -67,6 +69,7 @@ function build(t){
    for(let s=1;s<=c.sets;s++)c.p.forEach(p=>add(p.name,p.sec,p.col,c.name+' · set '+s+'/'+c.sets+(t.rounds>1?' · round '+r+'/'+t.rounds:''),sndOf(p)));
   });
  }
+ if(t.bjj&&out.length&&out[out.length-1].name=='Rest')out.pop();
  add('Cool Down',t.cool,'cool','');
  return out;
 }
@@ -77,6 +80,7 @@ function render(){
  const t=T[cur];
  $('tabs').innerHTML=T.map((x,i)=>`<button data-a="pick" data-i="${i}" class="${i==cur?'on':''}">${esc(x.name)}</button>`).join('')+'<button data-a="new">+ New</button>';
  let h=`<div class="card">${row('Name',`<input data-k="name" value="${esc(t.name)}">`)}${row('Warm Up',time('warm',t.warm,'warm'))}</div>`;
+ if(t.bjj)h+=`<div class="card">${row('Round length',[5,6,7,8,10].map(n=>`<button class="len${t.cycles[0].p[0].sec==n*60?' on':''}" data-a="len" data-v="${n}">${n}</button>`).join('')+'min')}</div>`;
  t.cycles.forEach((c,i)=>{
   h+=`<div class="card">${row(`<input class="n" data-k="cycles.${i}.name" value="${esc(c.name)}" aria-label="cycle name">`,num(`cycles.${i}.sets`,c.sets)+'sets'+(t.cycles.length>1?`<button data-a="delc" data-i="${i}" aria-label="remove cycle">✕</button>`:''))}`;
   c.p.forEach((p,j)=>{h+=row(`<input class="n" data-k="cycles.${i}.p.${j}.name" value="${esc(p.name)}" aria-label="phase name">`,`<select data-k="cycles.${i}.p.${j}.snd" aria-label="beep">${['long','short','rapid'].map(v=>`<option ${sndOf(p)==v?'selected':''}>${v}</option>`).join('')}</select>`+time(`cycles.${i}.p.${j}.sec`,p.sec,p.col)+(c.p.length>1?`<button data-a="delp" data-i="${i}" data-j="${j}" aria-label="remove phase">✕</button>`:''))});
@@ -84,7 +88,7 @@ function render(){
  });
  h+=`<div class="card"><div class="row"><button data-a="addc">+ Add New Cycle</button></div></div>
  <div class="card">${row('Rest Between Cycles',time('rest',t.rest,'rest'))}${row('Repeat whole workout (times)',num('rounds',t.rounds))}${row('Cool Down',time('cool',t.cool,'cool'))}${row('Test beeps',['long','short','rapid'].map(v=>`<button data-a="test" data-v="${v}">${v}</button>`).join(''))}${row('Voice cues',`<input type="checkbox" data-k="voice" ${t.voice?'checked':''}>`)}</div>
- <button data-a="dup">Duplicate</button><button data-a="del">Delete timer</button><button data-a="reset">Restore Rowing & Tricon</button>`;
+ <button data-a="dup">Duplicate</button><button data-a="del">Delete timer</button><button data-a="reset">Restore built-in timers</button>`;
  $('ed').innerHTML=h;preview();renderSp();
 }
 function preview(){
@@ -110,6 +114,7 @@ document.addEventListener('click',e=>{
  if((a=='del'||a=='reset')&&armed!=a){armed=a;b.textContent='Tap again to confirm';return}
  armed='';
  if(a=='pick')cur=i;
+ if(a=='len')t.cycles[0].p[0].sec=+b.dataset.v*60;
  if(a=='new'){T.push({name:'New timer',warm:0,cool:0,rest:0,rounds:1,voice:true,cycles:[{name:'Cycle 1',sets:3,p:[P('Work',30,'hi'),P('Rest',30,'lo')]}]});cur=T.length-1}
  if(a=='dup'){const c=JSON.parse(JSON.stringify(t));c.name+=' copy';T.push(c);cur=T.length-1}
  if(a=='del'){T.splice(cur,1);if(!T.length)T=JSON.parse(JSON.stringify(DEF));cur=0}
