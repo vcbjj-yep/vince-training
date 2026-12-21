@@ -378,11 +378,11 @@ body {
 }
 .fc-metric {
     flex: 1;
-    background: rgba(255,255,255,0.04);
+    background: rgba(40,40,30,0.04);
     border-radius: 10px;
     padding: 9px 6px;
     text-align: center;
-    border: 1px solid rgba(255,255,255,0.05);
+    border: 1px solid rgba(40,40,30,0.05);
 }
 .fc-metric-val {
     font-family: 'DM Mono', monospace;
@@ -410,7 +410,7 @@ body {
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    background: rgba(255,255,255,0.03);
+    background: rgba(40,40,30,0.03);
     border-radius: 10px;
     padding: 9px 11px;
 }
@@ -424,8 +424,8 @@ body {
     margin-top: 14px;
 }
 .fc-btn {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(40,40,30,0.06);
+    border: 1px solid rgba(40,40,30,0.08);
     color: var(--text-dim);
     border-radius: 8px;
     padding: 7px 14px;
@@ -434,7 +434,7 @@ body {
     cursor: pointer;
     font-family: 'DM Sans', sans-serif;
 }
-.fc-btn:active { background: rgba(255,255,255,0.12); }
+.fc-btn:active { background: rgba(40,40,30,0.12); }
 .fc-pips { display: flex; gap: 5px; align-items: center; }
 .fc-pip {
     width: 7px; height: 7px;
@@ -611,7 +611,7 @@ body {
     justify-content: space-between;
     align-items: baseline;
     padding: 5px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(40,40,30,0.05);
     font-size: 12px;
 }
 .wt-proj-row:last-child { border: none; padding-bottom: 0; }
@@ -884,6 +884,46 @@ details.oct-details>summary{font-family:'DM Sans',sans-serif;font-size:15px;font
 [style*="font-size:8px"],[style*="font-size:9px"],[style*="font-size:10px"],[style*="font-size:11px"],[style*="font-size:12px"],[style*="font-size: 8px"],[style*="font-size: 9px"],[style*="font-size: 10px"],[style*="font-size: 11px"],[style*="font-size: 12px"]{font-size:14px!important}
 [style*="font-weight:700"],[style*="font-weight:800"],[style*="font-weight: 700"],[style*="font-weight: 800"]{font-weight:500!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ═══ Soft light layer: liquid style ═══ */
+:root{
+ --bg:#ecede9;--surface:#f4f5f2;--card:#f4f5f2;--card-alt:#e9eae6;
+ --accent:#b8491a;--accent-glow:rgba(242,106,46,.08);--accent-dim:rgba(242,106,46,.6);
+ --teal:#146c60;--amber:#8a5b00;--danger:#b02a1f;--success:#1d7045;--indigo:#45519c;
+ --text:#1d1f1c;--text-dim:#565951;--text-muted:#8a8d84;
+ --border:rgba(30,32,26,.08);--border-bright:rgba(30,32,26,.14);
+ --radius:22px;--radius-sm:16px;
+ --soft:6px 6px 14px rgba(60,62,50,.13),-5px -5px 12px rgba(255,255,255,.85);
+ --inset:inset 3px 3px 7px rgba(60,62,50,.14),inset -3px -3px 7px rgba(255,255,255,.9);
+}
+html{background:var(--bg)}
+.metric-pill,.hcard,.focus-card,.month-banner,.countdown-bar{box-shadow:var(--soft);border-radius:var(--radius)}
+.metric-pill{border-radius:var(--radius-sm)}
+.section-nav{gap:4px;padding:5px;border-radius:999px;box-shadow:var(--inset);background:var(--card-alt)}
+.snav-btn,.snav-btn.active{border:0;border-radius:999px;background:transparent}
+.snav-btn.active{background:var(--surface);box-shadow:var(--soft);color:var(--text)}
+.rating-cell,.fc-metric,.fc-action,.oct-tile,.flag{border-radius:var(--radius-sm)}
+.wt-btn{background:#b8491a;color:#fff;border-radius:999px}
+.fc-btn{border-radius:999px;box-shadow:var(--soft)}
+.lq-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--text-dim)}
+.lq-seg{display:flex;padding:4px;border-radius:999px;box-shadow:var(--inset);background:var(--card-alt)}
+.lq-seg button{white-space:nowrap;border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 14px;font:500 14px 'DM Sans',sans-serif;color:var(--text-dim)}
+.lq-seg button.on{background:var(--surface);box-shadow:var(--soft);color:var(--text)}
+.lq-big{font-size:44px;font-weight:600;line-height:1.1;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.lq-big small{font-size:16px;font-weight:500;color:var(--text-dim);margin-left:8px}
+.lq-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.lq-col{border:0;background:none;padding:0;font:500 13px 'DM Sans',sans-serif;color:var(--text-dim);cursor:pointer}
+.lq-tube{display:block;position:relative;height:150px;width:100%;max-width:30px;margin:0 auto 6px;border-radius:999px;box-shadow:var(--inset);background:var(--card-alt);overflow:hidden}
+.lq-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(90deg,#ff9a62,#f2601f)!important;transition:height 1.1s cubic-bezier(.34,1.45,.5,1)}
+.lq-fill::before{content:"";position:absolute;left:-50%;width:200%;height:10px;top:-4px;border-radius:45%;background:#ff8a4c;animation:lqw 1.1s ease-in-out 3}
+@keyframes lqw{0%,100%{transform:translateX(-8%) rotate(0)}50%{transform:translateX(8%) rotate(3deg)}}
+.lq-fill.zero::before{display:none}
+.lq-col.sel{color:var(--text)}
+.lq-tip{min-height:22px;margin-top:8px;font-size:14px;text-align:center}
+.lq-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lq-tile{padding:12px;border-radius:var(--radius-sm);box-shadow:var(--soft);font-size:13px;color:var(--text-dim)}
+.lq-tile b{display:block;font-size:20px;font-weight:600;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.lq-fill::before{animation:none}}
 </style>
 </head>
 <body>
@@ -952,6 +992,19 @@ details.oct-details>summary{font-family:'DM Sans',sans-serif;font-size:15px;font
 
 <!-- ═══════════════════════════════════════ TODAY ═══ -->
 <div id="sec-focus" class="section-content active">
+
+    <div class="hcard" id="lq">
+        <div class="lq-head"><span>Sets ticked in your training log</span>
+            <span class="lq-seg"><button type="button" class="on" data-r="week">Week</button><button type="button" data-r="month">4 weeks</button></span></div>
+        <div class="lq-big"><span id="lq-total">0</span><small id="lq-sub">sets this week</small></div>
+        <div class="lq-bars" id="lq-bars"></div>
+        <div class="lq-tip" id="lq-tip" aria-live="polite"></div>
+        <div class="lq-tiles">
+            <div class="lq-tile">Days trained<b id="lq-days">0</b></div>
+            <div class="lq-tile">Avg per day<b id="lq-avg">0</b></div>
+            <div class="lq-tile">Week streak<b id="lq-streak">0</b></div>
+        </div>
+    </div>
 
     <div id="month-banner-container"></div>
 
@@ -2012,7 +2065,7 @@ function buildOctChart() {
         const span = r.ax[1] - r.ax[0];
         const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
         body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 12px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
-        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
+        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(40,40,30,0.06)"/>';
         const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
         body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
         body += octShape(r.st, xp(r.v).toFixed(1), cy);
@@ -2089,7 +2142,7 @@ function buildCmpChart() {
         const xp = v => X0 + (Math.min(Math.max(v, r.ax[0]), r.ax[1]) - r.ax[0]) / span * (X1 - X0);
         const xa = xp(r.a), xo = xp(r.v);
         body += '<text x="0" y="' + (cy + 3.5) + '" style="font:500 12px \'DM Sans\',system-ui,sans-serif;fill:var(--text)">' + r.n + '</text>';
-        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(255,255,255,0.06)"/>';
+        body += '<rect x="' + X0 + '" y="' + (cy - 4) + '" width="' + (X1 - X0) + '" height="8" rx="4" style="fill:rgba(40,40,30,0.06)"/>';
         const bx0 = xp(r.b[0]), bx1 = xp(r.b[1]);
         body += '<rect x="' + bx0.toFixed(1) + '" y="' + (cy - 4) + '" width="' + Math.max(bx1 - bx0, 1).toFixed(1) + '" height="8" rx="4" style="fill:rgba(52,211,153,0.28)"/>';
         body += '<line x1="' + xa.toFixed(1) + '" y1="' + cy + '" x2="' + xo.toFixed(1) + '" y2="' + cy + '" style="stroke:var(--text-dim);stroke-width:1.5"/>';
@@ -2315,12 +2368,12 @@ function trendSvg(c) {
     let s = '';
     SHEET_DATES.forEach((d, i) => {
         const x = xp(i);
-        s += '<line x1="' + x.toFixed(1) + '" y1="' + PT + '" x2="' + x.toFixed(1) + '" y2="' + (H - PB) + '" style="stroke:rgba(255,255,255,0.05)"/>';
+        s += '<line x1="' + x.toFixed(1) + '" y1="' + PT + '" x2="' + x.toFixed(1) + '" y2="' + (H - PB) + '" style="stroke:rgba(40,40,30,0.05)"/>';
         s += '<text x="' + x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" style="font:500 10px \'DM Mono\',monospace;fill:var(--text-dim)">' + SHEET_AX[i] + '</text>';
     });
     [c.ax[0], (c.ax[0] + c.ax[1]) / 2, c.ax[1]].forEach(v => {
         const y = yp(v);
-        s += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" style="stroke:rgba(255,255,255,0.05)"/>';
+        s += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" style="stroke:rgba(40,40,30,0.05)"/>';
         s += '<text x="' + (PL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" style="font:500 10px \'DM Mono\',monospace;fill:var(--text-dim)">' + parseFloat(v.toPrecision(3)) + '</text>';
     });
     const by1 = yp(c.band[1]), by0 = yp(c.band[0]);
@@ -2595,8 +2648,8 @@ function wtDrawChart(data, rate) {
     // Grid lines
     gridKgs.forEach(kg => {
         const y = yPos(kg);
-        svg += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W-PR) + '" y2="' + y + '" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>';
-        svg += '<text x="' + (PL-3) + '" y="' + (y+4) + '" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="end" font-family="monospace">' + kg + '</text>';
+        svg += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W-PR) + '" y2="' + y + '" stroke="rgba(40,40,30,0.05)" stroke-width="1"/>';
+        svg += '<text x="' + (PL-3) + '" y="' + (y+4) + '" font-size="9" fill="rgba(40,40,30,0.25)" text-anchor="end" font-family="monospace">' + kg + '</text>';
     });
 
     // Target zone band 79–80
@@ -2621,7 +2674,7 @@ function wtDrawChart(data, rate) {
     // Raw weight dots
     data.forEach(e => {
         const x = xPos(e.dateStr), y = yPos(e.kg);
-        svg += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="rgba(255,255,255,0.15)"/>';
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="rgba(40,40,30,0.15)"/>';
     });
 
     // 7-day avg line
@@ -2668,6 +2721,51 @@ try {
 } catch(e) {
     console.error('Dashboard init error:', e);
 }
+</script>
+
+<script>
+// ── LIQUID TRAINING SUMMARY (reads sets_YYYYMMDD_* written by the training log) ──
+(function(){
+  var DAY=86400000, per={};
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i), m=k&&k.match(/^sets_(\d{8})_/);
+    if(!m) continue;
+    try{ var v=JSON.parse(localStorage.getItem(k)); if(Array.isArray(v)) per[m[1]]=(per[m[1]]||0)+v.length; }catch(e){}
+  }
+  var kl=getKLNow(), today=Date.UTC(kl.year,kl.month,kl.date), mon=today-((kl.dow+6)%7)*DAY;
+  function key(ms){ return new Date(ms).toISOString().slice(0,10).replace(/-/g,''); }
+  function sets(ms){ return per[key(ms)]||0; }
+  function week(start){ var t=0; for(var i=0;i<7;i++) t+=sets(start+i*DAY); return t; }
+  function $(id){ return document.getElementById(id); }
+  var streak=0, w=week(mon)?mon:mon-7*DAY; while(week(w)){ streak++; w-=7*DAY; }
+  function draw(range){
+    var month=range==='month', bars=[], days=0, total=0;
+    var from=month?mon-21*DAY:mon, n=month?28:7;
+    for(var i=0;i<n;i++){ var c=sets(from+i*DAY); total+=c; if(c) days++; }
+    for(var b=0;b<(month?4:7);b++){
+      var ms=from+b*(month?7:1)*DAY, val=month?week(ms):sets(ms), d=new Date(ms);
+      var date=d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
+      bars.push({v:val, label:month?date:'MTWTFSS'[b], tip:(month?'Week of ':'')+date+': '+val+(val===1?' set':' sets')});
+    }
+    var max=Math.max.apply(null,bars.map(function(x){return x.v;}).concat([1]));
+    var box=$('lq-bars'); box.style.gridTemplateColumns='repeat('+bars.length+',1fr)'; box.innerHTML='';
+    bars.forEach(function(x){
+      var el=document.createElement('button'); el.type='button'; el.className='lq-col'; el.setAttribute('aria-label',x.tip);
+      el.innerHTML='<span class="lq-tube"><span class="lq-fill'+(x.v?'':' zero')+'"></span></span>'+x.label;
+      el.onclick=function(){ box.querySelectorAll('.sel').forEach(function(y){y.classList.remove('sel');}); el.classList.add('sel'); $('lq-tip').textContent=x.tip; };
+      box.appendChild(el);
+      setTimeout(function(){ el.querySelector('.lq-fill').style.height=(x.v/max*92)+'%'; },60);
+    });
+    $('lq-tip').textContent=total?'Tap a bar for details':'No sets ticked in this period yet';
+    $('lq-sub').textContent=month?'sets in 4 weeks':'sets this week';
+    $('lq-days').textContent=days; $('lq-avg').textContent=days?Math.round(total/days):0; $('lq-streak').textContent=streak;
+    var t0=null; (function step(t){ t0=t0||t; var p=t?Math.min(1,(t-t0)/900):0; $('lq-total').textContent=Math.round(total*p); if(p<1) requestAnimationFrame(step); })();
+  }
+  document.querySelectorAll('.lq-seg button').forEach(function(btn){
+    btn.onclick=function(){ document.querySelectorAll('.lq-seg button').forEach(function(y){y.classList.toggle('on',y===btn);}); draw(btn.dataset.r); };
+  });
+  draw('week');
+})();
 </script>
 </body>
 </html>
