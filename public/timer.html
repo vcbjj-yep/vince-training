@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval Timer</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An interval timer for HIIT, rowing and tempo lifting. Pick or edit a timer with warm up, cycles, sets and cool down, then run it with large countdown, beeps and voice cues. Tabata-style workout timer.">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--fg:#111;--mut:#777;--line:#ddd;--acc:#007aff}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f4f4f4;--mut:#999;--line:#333;--acc:#3b9bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:auto;padding:12px 12px 130px}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;color:var(--acc);padding:8px}
+.card{background:var(--card);border-radius:12px;margin:10px 0}
+.row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:50px}.row:last-child{border:0}
+.row>.g{flex:1;min-width:0}
+input,select{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px}
+input.n{width:100%;border:0;padding:4px 0}
+.t{width:78px;text-align:center;border:0;border-radius:20px;color:#fff;font-weight:600}
+.s{width:58px;text-align:center}
+.tabs button{border-radius:20px;padding:8px 16px;background:var(--card);margin:0 6px 6px 0}.tabs .on{background:var(--acc);color:#fff}
+#foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px calc(10px);text-align:center}
+.bar{display:flex;height:12px;margin:6px 0;overflow:hidden;border-radius:3px}.bar i{display:block;min-width:0}
+#go{background:var(--acc);color:#fff;border-radius:12px;width:100%;max-width:500px;padding:12px;font-weight:700}
+#run{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;touch-action:manipulation}
+#run button{color:#fff;background:#0004;border-radius:14px;padding:16px 20px;margin:4px;min-width:84px}
+#big{font-size:min(28vw,160px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+#ph{font-size:34px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs" id="tabs"></div>
+<div id="ed"></div>
+<div id="sp"></div>
+</main>
+<div id="foot"><div id="tot"></div><div class="bar" id="bar"></div><button id="go">Start</button></div>
+<div id="run">
+ <div id="where"></div><div id="ph"></div><div id="big"></div><div id="next"></div><div id="left"></div>
+ <div style="margin-top:20px"><button id="back">Back</button><button id="pause">Pause</button><button id="skip">Skip</button></div>
+ <button id="stop">Stop</button><small id="note"></small><small id="mus" role="status"></small>
+</div>
+<script>
+const C={warm:'#c99f00',hi:'#e8435f',lo:'#3fa80f',tempo:'#ff6a2b',rest:'#c99f00',cool:'#427ef0'};
+const P=(name,sec,col,snd)=>({name,sec,col,snd});
+const sndOf=p=>p.snd||(/explosive/i.test(p.name)?'rapid':p.name!='Up'&&(p.col=='hi'||p.col=='tempo')?'long':'short');
+const DEF=[
+{name:'Rowing',warm:60,cool:0,rest:0,rounds:1,voice:true,cycles:[{name:'Interval Row',sets:5,p:[P('High Intensity',40,'hi'),P('Low Intensity',80,'lo')]}]},
+{name:'Tricon',warm:0,cool:0,rest:0,rounds:1,voice:true,cycles:[
+ {name:'3 x Explosive reps',sets:1,p:[P('Explosive reps',7,'lo','rapid'),P('Hold',2,'lo')]},
+ {name:'10 sec TUT',sets:3,p:[P('High Intensity',10,'hi'),P('Low Intensity',3,'lo')]},
+ {name:'4 sec down & up',sets:3,p:[P('Down',4,'tempo'),P('Up',4,'tempo','short')]}]}];
+const KEY='intervalTimers.v1',$=id=>document.getElementById(id);
+let T=JSON.parse(JSON.stringify(DEF)),cur=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.T.length){T=s.T;cur=s.cur||0}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({T,cur}))}catch(e){}};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const parse=v=>{const a=String(v).split(':').map(x=>parseInt(x,10)||0);return Math.max(0,Math.min(5999,a.length>1?a[0]*60+a[1]:a[0]))};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function build(t){
+ const out=[],add=(name,sec,col,where,snd='short')=>{if(sec>0)out.push({name,sec,col,where,snd})};
+ add('Warm Up',t.warm,'warm','');
+ for(let r=1;r<=t.rounds;r++){
+  t.cycles.forEach((c,i)=>{
+   if(i||r>1)add('Rest',t.rest,'rest','Between cycles');
+   for(let s=1;s<=c.sets;s++)c.p.forEach(p=>add(p.name,p.sec,p.col,c.name+' · set '+s+'/'+c.sets+(t.rounds>1?' · round '+r+'/'+t.rounds:''),sndOf(p)));
+  });
+ }
+ add('Cool Down',t.cool,'cool','');
+ return out;
+}
+const row=(label,inner)=>`<div class="row"><span class="g">${label}</span>${inner}</div>`;
+const time=(k,v,col)=>`<input class="t" style="background:${C[col]}" data-k="${k}" value="${mmss(v)}" aria-label="time">`;
+const num=(k,v)=>`<input class="s" type="number" min="1" max="99" data-k="${k}" value="${v}">`;
+function render(){
+ const t=T[cur];
+ $('tabs').innerHTML=T.map((x,i)=>`<button data-a="pick" data-i="${i}" class="${i==cur?'on':''}">${esc(x.name)}</button>`).join('')+'<button data-a="new">+ New</button>';
+ let h=`<div class="card">${row('Name',`<input data-k="name" value="${esc(t.name)}">`)}${row('Warm Up',time('warm',t.warm,'warm'))}</div>`;
+ t.cycles.forEach((c,i)=>{
+  h+=`<div class="card">${row(`<input class="n" data-k="cycles.${i}.name" value="${esc(c.name)}" aria-label="cycle name">`,num(`cycles.${i}.sets`,c.sets)+'sets'+(t.cycles.length>1?`<button data-a="delc" data-i="${i}" aria-label="remove cycle">✕</button>`:''))}`;
+  c.p.forEach((p,j)=>{h+=row(`<input class="n" data-k="cycles.${i}.p.${j}.name" value="${esc(p.name)}" aria-label="phase name">`,`<select data-k="cycles.${i}.p.${j}.snd" aria-label="beep">${['long','short','rapid'].map(v=>`<option ${sndOf(p)==v?'selected':''}>${v}</option>`).join('')}</select>`+time(`cycles.${i}.p.${j}.sec`,p.sec,p.col)+(c.p.length>1?`<button data-a="delp" data-i="${i}" data-j="${j}" aria-label="remove phase">✕</button>`:''))});
+  h+=`<div class="row"><button data-a="addp" data-i="${i}">+ Phase</button></div></div>`;
+ });
+ h+=`<div class="card"><div class="row"><button data-a="addc">+ Add New Cycle</button></div></div>
+ <div class="card">${row('Rest Between Cycles',time('rest',t.rest,'rest'))}${row('Repeat whole workout (times)',num('rounds',t.rounds))}${row('Cool Down',time('cool',t.cool,'cool'))}${row('Test beeps',['long','short','rapid'].map(v=>`<button data-a="test" data-v="${v}">${v}</button>`).join(''))}${row('Voice cues',`<input type="checkbox" data-k="voice" ${t.voice?'checked':''}>`)}</div>
+ <button data-a="dup">Duplicate</button><button data-a="del">Delete timer</button><button data-a="reset">Restore Rowing & Tricon</button>`;
+ $('ed').innerHTML=h;preview();renderSp();
+}
+function preview(){
+ const q=build(T[cur]),n=q.reduce((a,b)=>a+b.sec,0);
+ $('tot').textContent='Total: '+mmss(n);
+ $('bar').innerHTML=q.map(p=>`<i style="flex:${p.sec} 1 0;background:${C[p.col]}"></i>`).join('');
+ $('go').disabled=!n;
+}
+document.addEventListener('change',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ const path=k.split('.'),last=path.pop(),o=path.reduce((a,b)=>a[b],T[cur]);
+ let v=e.target.value;
+ if(e.target.type=='checkbox')v=e.target.checked;
+ else if(e.target.classList.contains('t')){v=parse(v);e.target.value=mmss(v)}
+ else if(e.target.type=='number'){v=Math.max(1,Math.min(99,parseInt(v,10)||1));e.target.value=v}
+ o[last]=v;save();preview();if(k=='name')render();
+});
+let armed='';
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,i=+b.dataset.i,t=T[cur];
+ if(a=='test'){audio();cue(b.dataset.v);return}
+ if((a=='del'||a=='reset')&&armed!=a){armed=a;b.textContent='Tap again to confirm';return}
+ armed='';
+ if(a=='pick')cur=i;
+ if(a=='new'){T.push({name:'New timer',warm:0,cool:0,rest:0,rounds:1,voice:true,cycles:[{name:'Cycle 1',sets:3,p:[P('Work',30,'hi'),P('Rest',30,'lo')]}]});cur=T.length-1}
+ if(a=='dup'){const c=JSON.parse(JSON.stringify(t));c.name+=' copy';T.push(c);cur=T.length-1}
+ if(a=='del'){T.splice(cur,1);if(!T.length)T=JSON.parse(JSON.stringify(DEF));cur=0}
+ if(a=='reset'){T=T.filter(x=>!DEF.some(d=>d.name==x.name));T.unshift(...JSON.parse(JSON.stringify(DEF)));cur=0}
+ if(a=='addc')t.cycles.push({name:'Cycle '+(t.cycles.length+1),sets:3,p:[P('High Intensity',20,'hi'),P('Low Intensity',10,'lo')]});
+ if(a=='delc')t.cycles.splice(i,1);
+ if(a=='addp')t.cycles[i].p.push(P('Phase',10,'tempo'));
+ if(a=='delp')t.cycles[i].p.splice(+b.dataset.j,1);
+ save();render();
+});
+let ac,q=[],idx=0,end=0,remain=0,paused=false,tick=null,lastSec=0,lock=null;
+let hum=null;
+function beep(f=880,d=.12,at=0){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.01);g.gain.setValueAtTime(.6,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function cue(k){if(k=='long')beep(880,.9);else if(k=='rapid')for(let i=0;i<5;i++)beep(1320,.08,i*.13);else{beep(1100,.18);beep(1100,.18,.3)}}
+// a near-silent tone stops Bluetooth speakers dozing and clipping the next beep
+function humOn(){humOff();try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=40;g.gain.value=.002;o.connect(g).connect(ac.destination);o.start();hum=o}catch(e){}}
+function humOff(){try{hum&&hum.stop()}catch(e){}hum=null}
+function say(s){if(!T[cur].voice||!self.speechSynthesis)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(s))}catch(e){}}
+async function wake(){try{lock=await navigator.wakeLock.request('screen');$('note').textContent=''}catch(e){$('note').textContent='Screen may sleep: set Auto-Lock to Never while training.'}}
+function enter(i,carry=0){
+ idx=i;if(i>=q.length)return finish();
+ const p=q[i];remain=p.sec*1000-carry;end=Date.now()+remain;lastSec=Math.ceil(remain/1000);
+ cue(p.snd);say(p.name);music(p);paint();
+}
+function paint(){
+ const p=q[idx];if(!p)return;
+ $('run').style.background=C[p.col];$('ph').textContent=p.name;$('where').textContent=p.where;
+ $('big').textContent=mmss(Math.max(0,Math.ceil(remain/1000)));
+ $('next').textContent=q[idx+1]?'Next: '+q[idx+1].name+' '+mmss(q[idx+1].sec):'Last interval';
+ $('left').textContent='Remaining '+mmss(Math.ceil((remain+q.slice(idx+1).reduce((a,b)=>a+b.sec*1000,0))/1000));
+}
+function loop(){
+ if(paused||idx>=q.length)return;
+ remain=end-Date.now();
+ if(remain<=0){
+  let over=-remain,i=idx+1;
+  while(i<q.length&&over>=q[i].sec*1000){over-=q[i].sec*1000;i++}
+  return enter(i,over);
+ }
+ const s=Math.ceil(remain/1000);
+ if(s!=lastSec){lastSec=s;if(s<=3&&q[idx].sec>5)beep()}
+ paint();
+}
+function finish(){
+ idx=q.length;clearInterval(tick);musicPause();[0,1,2].forEach(n=>beep(1320,.7,n*.9));setTimeout(()=>{if(idx>=q.length)humOff()},3000);say('Workout complete');
+ $('run').style.background=C.cool;$('ph').textContent='Done';$('big').textContent='00:00';$('where').textContent=$('next').textContent=$('left').textContent='';
+}
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type=usesMusic()?'transient':'playback';ac=ac||new (self.AudioContext||self.webkitAudioContext)();ac.resume()}catch(e){}}
+$('go').onclick=()=>{
+ q=build(T[cur]);if(!q.length)return;
+ audio();
+ paused=false;$('pause').textContent='Pause';$('run').style.display='flex';wake();
+ clearInterval(tick);humOn();tick=setInterval(loop,100);enter(0);
+};
+$('pause').onclick=()=>{if(idx>=q.length)return;paused=!paused;if(paused){remain=end-Date.now();musicPause()}else{end=Date.now()+remain;ac&&ac.resume();musicResume()}$('pause').textContent=paused?'Resume':'Pause'};
+function jump(i){if(i<q.length){clearInterval(tick);tick=setInterval(loop,100)}enter(i);if(paused&&i<q.length)remain=q[i].sec*1000}
+$('skip').onclick=()=>{if(idx<q.length)jump(idx+1)};
+$('back').onclick=()=>jump(Math.max(0,idx>=q.length?q.length-1:(q[idx].sec*1000-remain>2000?idx:idx-1)));
+$('stop').onclick=()=>{clearInterval(tick);idx=q.length;$('run').style.display='none';humOff();musicPause();try{speechSynthesis.cancel()}catch(e){}try{lock&&lock.release()}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('run').style.display=='flex'){wake();ac&&ac.resume()}});
+
+// ---- Spotify (PKCE: no secret; Client ID and tokens stay in this browser) ----
+const SK='intervalTimers.spotify',REDIRECT=location.origin+'/timer';
+let S={},lists=[],playing='',chain=Promise.resolve();
+try{S=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
+S.id=S.id||'6ff863c3f3324f7fb47f1100f7ea397b';
+const keep=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const usesMusic=()=>!!(S.refresh&&Object.values(T[cur].music||{}).some(Boolean));
+const msg=m=>{$('mus').textContent=m;const x=$('spmsg');if(x)x.textContent=m};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function connect(){
+ if(!S.id)return msg('Paste your Client ID first.');
+ S.verifier=b64(crypto.getRandomValues(new Uint8Array(48)));S.state=b64(crypto.getRandomValues(new Uint8Array(12)));keep();
+ const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.verifier)));
+ location.assign('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:S.id,response_type:'code',redirect_uri:REDIRECT,state:S.state,code_challenge_method:'S256',code_challenge:c,scope:'user-modify-playback-state user-read-playback-state playlist-read-private'}));
+}
+async function token(body){
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:S.id,...body})});
+ if(!r.ok){if(r.status==400){delete S.refresh;delete S.access;keep()}throw new Error('Spotify sign-in failed. Connect again.')}
+ const j=await r.json();S.access=j.access_token;S.exp=Date.now()+(j.expires_in-60)*1000;if(j.refresh_token)S.refresh=j.refresh_token;keep();
+}
+async function api(path,method='GET',body){
+ if(!(Date.now()<S.exp))await token({grant_type:'refresh_token',refresh_token:S.refresh});
+ const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+S.access},body:body&&JSON.stringify(body)});
+ if(!r.ok){const e=new Error('Spotify error '+r.status);e.status=r.status;throw e}
+ if(r.status==204)return null;
+ try{return await r.json()}catch(e){return null}
+}
+async function play(body){
+ try{await api('/me/player/play','PUT',body)}catch(e){
+  if(e.status!=404)throw e;
+  const d=((await api('/me/player/devices'))||{}).devices||[];
+  const x=d.find(v=>v.type=='Smartphone')||d[0];
+  if(!x)throw new Error('Open Spotify, play any song, then come back.');
+  await api('/me/player/play?device_id='+encodeURIComponent(x.id),'PUT',body);
+ }
+}
+const queue=f=>{chain=chain.then(f).then(()=>msg(''),e=>msg(e.message));return chain};
+// remember where each playlist got to, so it carries on instead of restarting
+async function remember(){
+ if(!playing)return;
+ const n=await api('/me/player');
+ if(n&&n.item&&n.context&&n.context.uri==playing){S.pos=S.pos||{};S.pos[playing]={uri:n.item.uri,ms:n.progress_ms};keep()}
+}
+function music(p){
+ if(!usesMusic())return;
+ const m=T[cur].music,want=(p.sec>=20&&m[p.name])||m['']||'';
+ if(!want)return;
+ queue(async()=>{
+  if(want==playing)return;
+  await remember();
+  const at=(S.pos||{})[want];
+  try{await play(at?{context_uri:want,offset:{uri:at.uri},position_ms:at.ms}:{context_uri:want})}
+  catch(e){if(!at)throw e;await play({context_uri:want})}
+  playing=want;
+ });
+}
+function musicPause(){if(playing)queue(async()=>{await remember();await api('/me/player/pause','PUT')})}
+function musicResume(){if(playing)queue(()=>play())}
+function renderSp(){
+ const t=T[cur],m=t.music||{};
+ let h='<div class="card">';
+ if(!S.refresh){
+  h+=row('Spotify Client ID',`<input id="cid" value="${esc(S.id||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:170px">`)+
+  `<div class="row"><small class="g">Redirect URI to add in your Spotify app: <b>${esc(REDIRECT)}</b></small></div><div class="row"><button data-s="connect">Connect Spotify</button></div>`;
+ }else{
+  const names=[...new Set(t.cycles.flatMap(c=>c.p.filter(p=>p.sec>=20).map(p=>p.name)))];
+  const sel=(label,key)=>row(esc(label),`<select data-m="${esc(key)}" style="max-width:190px"><option value="">${key?'Same as whole workout':'No music'}</option>${lists.map(l=>`<option value="${esc(l.uri)}" ${m[key]==l.uri?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`);
+  h+=sel('Music: whole workout','')+names.map(n=>sel(n,n)).join('')+'<div class="row"><button data-s="reload">Reload playlists</button><button data-s="off">Disconnect</button></div>';
+ }
+ $('sp').innerHTML=h+'<div class="row"><small id="spmsg" role="status"></small></div></div>';
+}
+async function loadLists(){
+ try{lists=(((await api('/me/playlists?limit=50'))||{}).items||[]).filter(Boolean);renderSp()}catch(e){renderSp();msg(e.message)}
+}
+document.addEventListener('change',e=>{
+ if(e.target.id=='cid'){S.id=e.target.value.trim();keep()}
+ const k=e.target.dataset.m;
+ if(k!==undefined){(T[cur].music=T[cur].music||{})[k]=e.target.value;save()}
+});
+document.addEventListener('click',e=>{
+ const a=e.target.dataset.s;if(!a)return;
+ if(a=='connect'){S.id=$('cid').value.trim();keep();connect()}
+ if(a=='reload')loadLists();
+ if(a=='off'){S={id:S.id};keep();lists=[];playing='';renderSp()}
+});
+$('go').addEventListener('click',()=>{playing='';msg('')},true);
+render();
+(async()=>{
+ const u=new URLSearchParams(location.search);
+ if(u.has('code')||u.has('error')){
+  const ok=u.get('state')==S.state&&u.get('code');
+  history.replaceState(null,'',location.pathname);
+  if(!ok)return msg('Spotify was not connected.');
+  try{await token({grant_type:'authorization_code',code:ok,redirect_uri:REDIRECT,code_verifier:S.verifier})}catch(e){return msg(e.message)}
+ }
+ if(S.refresh)loadLists();
+})();
+</script>
+</body>
+</html>
