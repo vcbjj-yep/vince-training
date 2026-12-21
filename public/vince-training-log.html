@@ -2,55 +2,72 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
     <title>VINCE PERFORMANCE v1.10</title>
     <style>
         :root {
-            --bg: #090b0f;
-            --card: #151921;
-            --accent: #d1ff33;
-            --text: #ffffff;
-            --text-dim: #94a3b8;
-            --border: #262c3a;
-            --danger: #ff6b6b;
-            --success: #10b981;
-            --warning: #f59e0b;
+            --bg: #121312;
+            --card: #1a1c1b;
+            --raise: #222523;
+            --accent: #8fb8d9;
+            --text: #ecebe6;
+            --text-dim: #a6a79f;
+            --text-muted: #74766f;
+            --border: rgba(236,235,230,0.10);
+            --danger: #e0705f;
+            --success: #6fbf8f;
+            --warning: #d9a441;
+            --c-mrt: #d98a52;
+            --c-tricon: #c9c27a;
+            --c-bjj: #8f9bd9;
+            --c-free: #6fbfae;
+            --r-ctl: 10px;
+            --r-card: 14px;
+            --ease: cubic-bezier(.2,.7,.2,1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
 
         body {
-            background: var(--bg);
-            color: var(--text);
-            padding: env(safe-area-inset-top, 20px) 16px calc(env(safe-area-inset-bottom, 0px) + 100px);
-            max-width: 500px;
-            margin: 0 auto;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            font-size: 15px; line-height: 1.5;
+            background: var(--bg); color: var(--text);
+            padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px calc(env(safe-area-inset-bottom, 0px) + 112px);
+            max-width: 640px; margin: 0 auto;
+        }
+        button, input { font-family: inherit; }
+        button:focus-visible, input:focus-visible, .wday:focus-visible, .session-header:focus-visible {
+            outline: 2px solid var(--accent); outline-offset: 2px;
         }
 
-        .header { margin-bottom: 20px; padding-top: 8px; }
-        .header h1 { font-size: 24px; font-weight: 800; }
-        .header p { color: var(--accent); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .header { margin-bottom: 16px; padding-top: 4px; }
+        .header h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+        .header p { color: var(--text-dim); font-size: 14px; font-weight: 400; margin-bottom: 4px; }
 
         .metric-bar {
-            display: flex; background: var(--card); border: 1px solid var(--border);
-            padding: 12px; border-radius: 16px; margin-bottom: 20px; gap: 10px;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            background: var(--card); border: 1px solid var(--border);
+            padding: 12px 4px; border-radius: var(--r-card); margin-bottom: 16px;
         }
-        .metric { flex: 1; text-align: center; border-right: 1px solid var(--border); }
+        .metric { text-align: center; border-right: 1px solid var(--border); padding: 0 4px; }
         .metric:last-child { border: none; }
-        .m-label { font-size: 9px; color: var(--text-dim); display: block; text-transform: uppercase; letter-spacing: 0.5px; }
-        .m-val { font-size: 14px; font-weight: 700; }
+        .m-label { font-size: 12px; color: var(--text-dim); display: block; }
+        .m-val { font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
         /* TABS */
         .tabs {
-            display: flex; gap: 6px; margin-bottom: 20px;
-            background: var(--card); padding: 6px; border-radius: 14px; border: 1px solid var(--border);
+            display: flex; gap: 4px; margin-bottom: 16px;
+            background: var(--card); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
         }
         .tab {
-            flex: 1; padding: 10px 4px; border-radius: 10px; border: none; background: transparent;
-            color: var(--text-dim); font-size: 12px; font-weight: 600; cursor: pointer;
-            text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s;
+            flex: 1; min-height: 44px; padding: 8px 4px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+            color: var(--text-dim); font-size: 15px; font-weight: 500; cursor: pointer;
+            transition: color .15s, background-color .15s, border-color .15s;
         }
-        .tab.active { background: var(--accent); color: #000; }
+        .tab.active { background: var(--raise); color: var(--text); border-color: var(--border); }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -58,366 +75,269 @@
         /* CARDS */
         .card {
             background: var(--card); border: 1px solid var(--border);
-            border-radius: 20px; padding: 18px; margin-bottom: 16px;
+            border-radius: var(--r-card); padding: 16px; margin-bottom: 16px;
         }
         .card-title {
-            font-size: 16px; font-weight: 700; margin-bottom: 14px;
-            display: flex; justify-content: space-between; align-items: center;
+            font-size: 17px; font-weight: 500; margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
         .badge {
-            font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
-            text-transform: uppercase; letter-spacing: 0.5px;
+            font-size: 13px; font-weight: 500; padding: 2px 10px; border-radius: 20px;
+            border: 1px solid var(--border); color: var(--text-dim); background: transparent;
         }
-        .badge-tricon { background: rgba(209,255,51,0.15); color: var(--accent); }
-        .badge-epa { background: rgba(16,185,129,0.15); color: var(--success); }
-        .badge-mrt { background: rgba(251,146,60,0.18); color: #fb923c; }
+        .badge-tricon { color: var(--c-tricon); }
+        .badge-epa { color: var(--success); }
+        .badge-mrt { color: var(--c-mrt); }
 
         /* SESSION LOG */
         .session-card {
             background: var(--card); border: 1px solid var(--border);
-            border-radius: 20px; margin-bottom: 14px; overflow: hidden;
+            border-radius: var(--r-card); margin-bottom: 12px; overflow: hidden;
         }
         .session-header {
-            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px; min-height: 56px; display: flex; justify-content: space-between; align-items: center;
             cursor: pointer; user-select: none;
         }
-        .session-header:active { background: rgba(255,255,255,0.03); }
-        .session-date { font-size: 13px; font-weight: 700; }
-        .session-meta { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+        .session-header:active { background: var(--raise); }
+        .session-date { font-size: 16px; font-weight: 500; }
+        .session-meta { font-size: 14px; color: var(--text-dim); margin-top: 2px; }
         .session-right { display: flex; align-items: center; gap: 8px; }
-        .chevron { color: var(--text-dim); font-size: 14px; transition: transform 0.2s; }
+        .chevron { color: var(--text-dim); font-size: 14px; transition: transform .2s var(--ease); }
         .chevron.open { transform: rotate(180deg); }
 
-        .session-body {
-            display: none; padding: 0 16px 16px; border-top: 1px solid var(--border);
-        }
+        .session-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
         .session-body.open { display: block; }
 
         .ex-row {
             display: flex; flex-direction: column;
-            padding: 10px 12px; margin: 6px 0;
-            border-radius: 12px; border: 1px solid transparent;
+            padding: 10px 0; margin: 0;
+            border-bottom: 1px solid var(--border);
         }
-        .ex-row:nth-of-type(odd) { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.22); }
-        .ex-row:nth-of-type(even) { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.18); }
-        .ex-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-        .ex-row:nth-of-type(odd) .ex-name { color: var(--success); }
-        .ex-row:nth-of-type(even) .ex-name { color: var(--warning); }
-        .ex-line { font-size: 12px; color: var(--text-dim); }
-        .ex-load { font-size: 12px; font-weight: 700; }
-        .ex-row:nth-of-type(odd) .ex-load { color: var(--success); }
-        .ex-row:nth-of-type(even) .ex-load { color: var(--warning); }
-        .ex-note { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+        .ex-row:last-of-type { border-bottom: none; }
+        .ex-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; color: var(--text); }
+        .ex-line { font-size: 14px; color: var(--text-dim); }
+        .ex-load { font-size: 14px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+        .ex-note { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
 
         .session-notes {
-            margin-top: 12px; padding: 10px; background: rgba(209,255,51,0.05);
-            border-radius: 10px; border-left: 3px solid var(--accent);
-            font-size: 12px; color: var(--text-dim); line-height: 1.5;
+            margin-top: 12px; padding: 12px; background: var(--raise);
+            border-radius: var(--r-ctl);
+            font-size: 14px; color: var(--text-dim); line-height: 1.55;
         }
-
         .conditioning-row {
-            margin-top: 10px; padding: 10px; background: rgba(16,185,129,0.07);
-            border-radius: 10px; font-size: 12px; color: var(--success);
+            margin-top: 12px; padding: 12px; background: var(--raise);
+            border-radius: var(--r-ctl); font-size: 14px; color: var(--text-dim);
         }
 
         /* INJURY FLAGS */
-        .injury-row {
-            display: flex; gap: 8px; align-items: flex-start;
-            padding: 8px 0; border-bottom: 1px solid #1a2030;
-        }
+        .injury-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
         .injury-row:last-child { border: none; }
-        .injury-dot {
-            width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0;
-        }
+        .injury-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
         .dot-chronic { background: var(--warning); }
         .dot-active { background: var(--danger); }
         .dot-resolving { background: var(--success); }
-        .injury-name { font-size: 13px; font-weight: 600; }
-        .injury-detail { font-size: 11px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
-        .injury-tag {
-            font-size: 9px; padding: 2px 6px; border-radius: 10px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.5px; margin-left: 6px;
-        }
-        .tag-chronic { background: rgba(245,158,11,0.15); color: var(--warning); }
-        .tag-active { background: rgba(255,107,107,0.15); color: var(--danger); }
-        .tag-resolving { background: rgba(16,185,129,0.15); color: var(--success); }
+        .injury-name { font-size: 15px; font-weight: 500; }
+        .injury-detail { font-size: 14px; color: var(--text-dim); margin-top: 2px; line-height: 1.5; }
+        .injury-tag { font-size: 13px; padding: 0 8px; border-radius: 10px; font-weight: 500; margin-left: 6px; border: 1px solid var(--border); }
+        .tag-chronic { color: var(--warning); }
+        .tag-active { color: var(--danger); }
+        .tag-resolving { color: var(--success); }
 
         /* TRACKER */
-        .ex-item { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1a2030; }
-        .ex-item:last-child { border: none; margin-bottom: 0; }
-        .ex-title { font-weight: 700; font-size: 16px; color: var(--accent); }
-        .ex-meta { font-size: 12px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
+        .ex-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .ex-item:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+        .ex-title { font-weight: 500; font-size: 17px; color: var(--text); }
+        .ex-meta { font-size: 14px; color: var(--text-dim); margin-top: 4px; line-height: 1.5; }
         .clinical {
-            background: rgba(255, 107, 107, 0.1); color: var(--danger);
-            padding: 8px 10px; border-radius: 10px; font-size: 11px;
-            font-weight: 600; margin: 8px 0; border-left: 3px solid var(--danger);
+            background: var(--raise); color: var(--text);
+            padding: 10px 12px; border-radius: var(--r-ctl); font-size: 14px;
+            font-weight: 400; margin: 8px 0; border-left: 3px solid var(--danger); line-height: 1.5;
         }
-        .clinical.cardiac {
-            background: rgba(209,255,51,0.07); color: var(--accent);
-            border-left-color: var(--accent);
-        }
+        .clinical.cardiac { border-left-color: var(--accent); }
         .ex-suggest {
-            font-size: 12px; color: var(--success); margin: 6px 0 2px;
-            padding: 6px 10px; background: rgba(16,185,129,0.08);
-            border-radius: 8px; border-left: 3px solid var(--success);
+            font-size: 14px; color: var(--text); margin: 8px 0 2px;
+            padding: 10px 12px; background: var(--raise);
+            border-radius: var(--r-ctl); border-left: 3px solid var(--success); line-height: 1.5;
         }
 
         /* SET COMPLETION TOGGLES */
-        .set-toggles-wrap {
-            display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;
-        }
-        .set-toggles-label {
-            font-size: 10px; font-weight: 700; color: var(--text-dim);
-            text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px;
-        }
-        .set-toggles { display: flex; gap: 6px; flex-wrap: wrap; }
+        .set-toggles-wrap { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .set-toggles-label { font-size: 13px; font-weight: 500; color: var(--text-dim); margin-right: 2px; }
+        .set-toggles { display: flex; gap: 8px; flex-wrap: wrap; }
         .set-check {
-            width: 28px; height: 28px; border-radius: 8px;
-            background: #000; border: 1px solid var(--border); color: var(--text-dim);
-            font-size: 12px; font-weight: 700; cursor: pointer;
+            width: 44px; height: 44px; border-radius: var(--r-ctl);
+            background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+            font-size: 15px; font-weight: 500; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
-            transition: all 0.15s; flex-shrink: 0; padding: 0;
+            transition: background-color .15s, border-color .15s, color .15s; flex-shrink: 0; padding: 0;
         }
-        .set-check.done {
-            background: var(--success); border-color: var(--success); color: #06281c;
-        }
-        .set-count { font-size: 10px; color: var(--text-dim); margin-left: 2px; }
+        .set-check.done { background: var(--success); border-color: var(--success); color: #0d1f15; }
+        .set-count { font-size: 13px; color: var(--text-dim); margin-left: 2px; font-variant-numeric: tabular-nums; }
 
         /* GOALS TAB */
-        .goal-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px;
-        }
-        .goal-label { font-size: 12px; font-weight: 700; color: var(--text-dim); min-width: 80px; }
+        .goal-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+        .goal-label { font-size: 15px; font-weight: 500; color: var(--text); min-width: 88px; }
         .goal-track { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; }
-        .goal-from { font-size: 12px; color: var(--text-dim); }
-        .goal-arrow { font-size: 14px; color: var(--accent); font-weight: 700; }
-        .goal-to { font-size: 13px; font-weight: 700; color: var(--accent); }
-        .goal-note { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
-        .panel-item {
-            font-size: 13px; padding: 8px 0;
-            border-bottom: 1px solid var(--border); color: var(--text);
-        }
+        .goal-from { font-size: 14px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+        .goal-arrow { font-size: 14px; color: var(--text-muted); }
+        .goal-to { font-size: 15px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+        .goal-note { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+        .panel-item { font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); }
         .set-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
         .input {
-            background: #000; border: 1px solid var(--border); border-radius: 10px;
-            color: #fff; padding: 12px 5px; width: 70px; text-align: center; font-size: 16px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-ctl);
+            color: var(--text); padding: 12px 5px; width: 76px; text-align: center; font-size: 16px;
+            font-variant-numeric: tabular-nums;
         }
         .btn {
-            flex-grow: 1; background: #30363d; color: #fff; border: none;
-            padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+            flex-grow: 1; min-height: 44px; background: var(--raise); color: var(--text); border: 1px solid var(--border);
+            padding: 12px; border-radius: var(--r-ctl); font-size: 15px; font-weight: 500; cursor: pointer;
         }
-        .btn.active { background: var(--accent); color: #000; }
+        .btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
         /* TIMER */
         #timer {
             position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
             left: 50%; transform: translateX(-50%);
-            background: var(--accent); color: #000; padding: 14px 36px;
-            border-radius: 50px; font-size: 22px; font-weight: 900;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.8); display: none; z-index: 9999;
+            background: var(--text); color: var(--bg); padding: 12px 32px;
+            border-radius: 50px; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums;
+            box-shadow: 0 8px 24px rgba(0,0,0,.5); display: none; z-index: 9999;
         }
 
         /* SUMMARY STATS */
-        .stats-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
-        }
-        .stat-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 14px; text-align: center;
-        }
-        .stat-num { font-size: 26px; font-weight: 900; color: var(--accent); }
-        .stat-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; margin-top: 2px; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
+        .stat-num { font-size: 28px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; }
+        .stat-label { font-size: 14px; color: var(--text-dim); margin-top: 2px; }
 
-        .week-divider {
-            font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;
-            letter-spacing: 1px; margin: 16px 0 10px; padding-left: 4px;
-        }
+        .week-divider { font-size: 14px; font-weight: 500; color: var(--text-dim); margin: 20px 0 8px; padding-left: 2px; }
 
         /* COMPLETED TOGGLE */
-        .completed-toggle {
-            display: flex; align-items: center; gap: 7px; cursor: pointer;
-            user-select: none; padding: 6px 0 2px;
-        }
-        .toggle-track {
-            width: 38px; height: 22px; border-radius: 11px;
-            background: var(--border); position: relative;
-            transition: background 0.2s; flex-shrink: 0;
-        }
-        .toggle-track.on { background: var(--success); }
-        .toggle-thumb {
-            position: absolute; top: 3px; left: 3px;
-            width: 16px; height: 16px; border-radius: 50%;
-            background: #fff; transition: transform 0.2s;
-        }
-        .toggle-track.on .toggle-thumb { transform: translateX(16px); }
-        .toggle-label {
-            font-size: 10px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.5px; color: var(--text-dim); transition: color 0.2s;
-        }
+        .completed-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 44px; }
+        .toggle-track { width: 44px; height: 26px; border-radius: 13px; background: var(--raise); border: 1px solid var(--border); position: relative; transition: background-color .2s; flex-shrink: 0; }
+        .toggle-track.on { background: var(--success); border-color: var(--success); }
+        .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); transition: transform .2s var(--ease); }
+        .toggle-track.on .toggle-thumb { transform: translateX(18px); background: #0d1f15; }
+        .toggle-label { font-size: 14px; font-weight: 500; color: var(--text-dim); transition: color .2s; }
         .toggle-label.on { color: var(--success); }
-        .session-card.completed { border-color: rgba(16,185,129,0.6); background: linear-gradient(135deg, #151921 0%, #101d18 100%); }
+        .session-card.completed { border-color: rgba(111,191,143,.45); }
         .session-card.completed .session-date { color: var(--success); }
-        .session-card.completed .session-header { border-bottom: 1px solid rgba(16,185,129,0.2); }
+        .session-card.completed .session-header { border-bottom: 1px solid var(--border); }
 
-        /* DONE BADGE IN HEADER */
         .done-badge {
             display: inline-flex; align-items: center; justify-content: center;
             width: 22px; height: 22px; border-radius: 50%;
-            background: var(--success); color: #000;
-            font-size: 12px; font-weight: 900; flex-shrink: 0;
+            background: var(--success); color: #0d1f15; font-size: 13px; font-weight: 500; flex-shrink: 0;
         }
 
         /* SESSION ACTION ROW */
-        .session-actions {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 0 14px; gap: 10px;
-        }
+        .session-actions { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 12px; gap: 12px; }
         .copy-summary-btn {
-            display: flex; align-items: center; gap: 5px;
-            background: rgba(209,255,51,0.08); border: 1px solid rgba(209,255,51,0.25);
-            color: var(--accent); border-radius: 8px; padding: 8px 14px;
-            font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
-            cursor: pointer; transition: all 0.15s; white-space: nowrap;
+            display: flex; align-items: center; gap: 6px; min-height: 44px;
+            background: transparent; border: 1px solid var(--border);
+            color: var(--text); border-radius: var(--r-ctl); padding: 8px 16px;
+            font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s; white-space: nowrap;
         }
-        .copy-summary-btn:active { background: rgba(209,255,51,0.18); }
-        .copy-summary-btn.copied { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: var(--success); }
+        .copy-summary-btn:active { background: var(--raise); }
+        .copy-summary-btn.copied { border-color: var(--success); color: var(--success); }
 
         /* TOAST */
         #toast {
             position: fixed; bottom: calc(env(safe-area-inset-bottom,0px) + 90px);
             left: 50%; transform: translateX(-50%) translateY(20px);
-            background: var(--success); color: #000; padding: 10px 20px;
-            border-radius: 30px; font-size: 13px; font-weight: 700;
-            opacity: 0; transition: all 0.25s; pointer-events: none; z-index: 9998;
-            white-space: nowrap;
+            background: var(--text); color: var(--bg); padding: 10px 20px;
+            border-radius: 30px; font-size: 14px; font-weight: 500;
+            opacity: 0; transition: opacity .25s, transform .25s var(--ease); pointer-events: none; z-index: 9998; white-space: nowrap;
         }
         #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         /* KL DATE LINE */
-        .kl-now-bar {
-            font-size: 10px; color: var(--text-dim); text-align: right;
-            margin-bottom: 8px; letter-spacing: 0.4px;
-        }
-        .kl-now-bar strong { color: var(--accent); }
+        .kl-now-bar { font-size: 14px; color: var(--text-dim); text-align: right; margin-bottom: 12px; }
+        .kl-now-bar strong { color: var(--text); font-weight: 500; }
 
         /* WEEKLY PROTOCOL MAP */
-        .week-map {
-            display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 16px;
-        }
+        .week-map { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 16px; }
         .wday {
             background: var(--card); border: 1px solid var(--border);
-            border-radius: 10px; padding: 8px 4px; text-align: center;
+            border-radius: var(--r-ctl); padding: 8px 2px; min-height: 68px; text-align: center;
+            cursor: pointer; color: var(--text); position: relative; -webkit-tap-highlight-color: transparent;
+            transition: background-color .15s, border-color .15s;
         }
-        .wday { cursor: pointer; color: var(--text); font-family: inherit; position: relative; -webkit-tap-highlight-color: transparent; }
-        .wday:active { background: rgba(255,255,255,0.06); }
-        .wday.today { border-color: var(--accent); }
-        .wday.selected { background: rgba(209,255,51,0.14); box-shadow: 0 0 0 1px var(--accent); }
-        .wday.selected .wday-date { color: var(--accent); }
-        .wday-date { font-size: 13px; font-weight: 800; display: block; margin-top: 2px; }
-        .wday-dot { position: absolute; top: 3px; right: 4px; font-size: 7px; color: var(--success); }
-        .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .wday:active { background: var(--raise); }
+        .wday.today { border-color: var(--text-dim); }
+        .wday.selected { background: var(--raise); border-color: var(--accent); }
+        .wday-date { font-size: 17px; font-weight: 500; display: block; margin-top: 0; font-variant-numeric: tabular-nums; }
+        .wday-dot { position: absolute; top: 4px; right: 5px; font-size: 9px; color: var(--success); }
+        .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
         .chip {
-            flex: 1 1 auto; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-            background: #000; color: var(--text-dim); font-size: 12px; font-weight: 700; cursor: pointer;
+            flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border);
+            background: transparent; color: var(--text-dim); font-size: 15px; font-weight: 500; cursor: pointer;
+            transition: background-color .15s, color .15s;
         }
-        .chip.active { background: var(--accent); color: #000; border-color: var(--accent); }
-        .wday-label { font-size: 9px; color: var(--text-dim); font-weight: 700; text-transform: uppercase; display: block; }
-        .wday-proto { font-size: 8px; font-weight: 800; margin-top: 4px; line-height: 1.2; }
-        .proto-mrt { color: #fb923c; }
+        .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .wday-label { font-size: 12px; color: var(--text-dim); display: block; }
+        .wday-proto { font-size: 11px; font-weight: 500; margin-top: 2px; line-height: 1.2; }
+        .proto-mrt { color: var(--c-mrt); }
         .proto-epa { color: var(--success); }
-        .proto-tricon { color: var(--accent); }
-        .proto-bjj { color: #818cf8; }
-        .proto-free { color: #5dcaa5; }
-        .proto-rest { color: var(--text-muted, #4a5568); }
+        .proto-tricon { color: var(--c-tricon); }
+        .proto-bjj { color: var(--c-bjj); }
+        .proto-free { color: var(--c-free); }
+        .proto-rest { color: var(--text-muted); }
 
         /* DAILY FOCUS CARD */
-        .focus-card {
-            border-radius: 20px; padding: 18px; margin-bottom: 16px;
-            position: relative; overflow: hidden;
-        }
-        .focus-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            opacity: 0.06; pointer-events: none;
-        }
-        .focus-card.focus-visceral { background: linear-gradient(135deg, #1a1200 0%, #151921 100%); border: 1px solid #f59e0b; }
-        .focus-card.focus-hba1c { background: linear-gradient(135deg, #001a0d 0%, #151921 100%); border: 1px solid var(--success); }
-        .focus-card.focus-trt { background: linear-gradient(135deg, #0d0020 0%, #151921 100%); border: 1px solid #818cf8; }
-        .focus-eyebrow {
-            font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;
-            margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
-        }
-        .focus-day-dot {
-            width: 6px; height: 6px; border-radius: 50%; display: inline-block;
-        }
-        .focus-priority-num {
-            font-size: 42px; font-weight: 900; line-height: 1; margin-bottom: 4px; opacity: 0.15;
-            position: absolute; top: 14px; right: 18px;
-        }
-        .focus-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
-        .focus-subtitle { font-size: 12px; color: var(--text-dim); margin-bottom: 14px; line-height: 1.5; }
+        .focus-card { border-radius: var(--r-card); padding: 16px; margin-bottom: 16px; position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border); }
+        .focus-card.focus-visceral { border-left: 3px solid var(--warning); }
+        .focus-card.focus-hba1c { border-left: 3px solid var(--success); }
+        .focus-card.focus-trt { border-left: 3px solid var(--c-bjj); }
+        .focus-eyebrow { font-size: 14px; font-weight: 500; color: var(--text-dim); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+        .focus-day-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .focus-priority-num { display: none; }
+        .focus-title { font-size: 19px; font-weight: 500; margin-bottom: 4px; line-height: 1.3; }
+        .focus-subtitle { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; line-height: 1.5; }
         .focus-actions { display: flex; flex-direction: column; gap: 8px; }
-        .focus-action {
-            display: flex; align-items: flex-start; gap: 10px;
-            background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px 12px;
-        }
-        .focus-action-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-        .focus-action-text { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
-        .focus-action-text strong { color: var(--text); }
-        .focus-metrics-row {
-            display: flex; gap: 8px; margin-bottom: 14px;
-        }
-        .focus-metric {
-            flex: 1; background: rgba(255,255,255,0.04); border-radius: 10px;
-            padding: 10px 8px; text-align: center;
-        }
-        .focus-metric-val { font-size: 16px; font-weight: 800; }
-        .focus-metric-label { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
-        .focus-metric-target { font-size: 10px; margin-top: 2px; }
-        .focus-nav {
-            display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
-        }
+        .focus-action { display: flex; align-items: flex-start; gap: 12px; background: var(--raise); border-radius: var(--r-ctl); padding: 12px; }
+        .focus-action-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+        .focus-action-text { font-size: 14px; color: var(--text-dim); line-height: 1.5; }
+        .focus-action-text strong { color: var(--text); font-weight: 500; }
+        .focus-metrics-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        .focus-metric { flex: 1; background: var(--raise); border-radius: var(--r-ctl); padding: 12px 8px; text-align: center; }
+        .focus-metric-val { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        .focus-metric-label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+        .focus-metric-target { font-size: 12px; margin-top: 2px; color: var(--text-dim); }
+        .focus-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
         .focus-nav-btn {
-            background: rgba(255,255,255,0.07); border: none; color: var(--text-dim);
-            border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+            background: transparent; border: 1px solid var(--border); color: var(--text);
+            border-radius: var(--r-ctl); min-height: 44px; padding: 8px 16px; font-size: 14px; font-weight: 500; cursor: pointer;
         }
-        .focus-nav-btn:active { background: rgba(255,255,255,0.14); }
-        .focus-pip-row { display: flex; gap: 5px; }
-        .focus-pip {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--border); transition: background 0.2s;
-        }
-        .focus-pip.active { background: var(--accent); }
+        .focus-nav-btn:active { background: var(--raise); }
+        .focus-pip-row { display: flex; gap: 8px; }
+        .focus-pip { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background-color .2s; }
+        .focus-pip.active { background: var(--text); }
 
-        /* UPDATED SUPPLEMENTS CARD */
-        .supp-time { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin: 10px 0 4px; }
-        .supp-item { font-size: 12px; color: var(--text); padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        /* SUPPLEMENTS */
+        .supp-time { font-size: 14px; font-weight: 500; color: var(--text-dim); margin: 16px 0 4px; }
+        .supp-item { font-size: 15px; color: var(--text); padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .supp-item:last-child { border: none; }
-        .supp-tag { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 8px; text-transform: uppercase; flex-shrink: 0; }
-        .supp-tag.daily { background: rgba(16,185,129,0.15); color: var(--success); }
-        .supp-tag.conditional { background: rgba(245,158,11,0.15); color: var(--warning); }
-        .supp-tag.withhold { background: rgba(255,107,107,0.12); color: var(--danger); }
-        .supp-tag.altday { background: rgba(129,140,248,0.15); color: #818cf8; }
+        .supp-tag { font-size: 13px; font-weight: 500; padding: 0 8px; border-radius: 10px; flex-shrink: 0; border: 1px solid var(--border); }
+        .supp-tag.daily { color: var(--success); }
+        .supp-tag.conditional { color: var(--warning); }
+        .supp-tag.withhold { color: var(--danger); }
+        .supp-tag.altday { color: var(--c-bjj); }
 
         /* MRT CIRCUIT */
         .mrt-round { padding-top: 4px; }
-        .mrt-round-title { font-size: 10px; font-weight: 800; color: #fb923c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
-        .mrt-card {
-            border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-            border: 1px solid transparent;
-        }
+        .mrt-round-title { font-size: 14px; font-weight: 500; color: var(--c-mrt); margin-bottom: 8px; }
+        .mrt-card { border-radius: var(--r-ctl); padding: 12px; margin-bottom: 8px; background: var(--raise); }
         .mrt-card:last-child { margin-bottom: 0; }
-        .mrt-card-a { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.22); }
-        .mrt-card-b { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.18); }
-        .mrt-card-name { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-        .mrt-card-a .mrt-card-name { color: var(--success); }
-        .mrt-card-b .mrt-card-name { color: var(--warning); }
-        .mrt-card-line {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            font-size: 12px; color: var(--text-dim);
-        }
+        .mrt-card-name { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+        .mrt-card-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--text-dim); }
         .mrt-card-line .set-toggles-wrap { margin-top: 0; }
-    </style>
+
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+        @media (min-width: 900px) { body { padding-top: 32px; } }
+
+.focus-action-icon:empty{display:none}
+</style>
 </head>
 <body>
 <div id="sync-warn" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:700 12px sans-serif;padding:6px;text-align:center">Not saving to the server - check you are signed in (Cloudflare Access), then reload.</div>
@@ -428,7 +348,7 @@
 <div id="timer">60s</div>
 
 <div class="header">
-    <p>ROAD TO 77KG • RPE ≤7 MAX</p>
+    <p>Road to 77kg · RPE ≤7 max</p>
     <h1>Vince Performance</h1>
 </div>
 
@@ -513,11 +433,11 @@
     </div>
 
     <div style="margin: 4px 0 16px; padding: 12px; background: rgba(209,255,51,0.08); border: 1px solid rgba(209,255,51,0.25); border-radius: 12px; font-size: 12px; color: var(--text-dim); line-height: 1.5;">
-        📌 <strong style="color: var(--accent);">Current protocol (from 11 Sep 2026):</strong> TriCon squat station is now <strong>Barbell Back Squat</strong> (box squat variant), replacing Goblet Squat in Session A. Starting load 40kg, gate 1/3 — no longer flagged as excluded (see vince-injuries.md for full context). Progresses under the standard TriCon gate rule (3 clean sessions before increment). Goblet Squat remains the MRT circuit squat station unchanged. Back squat not yet performed as of 8 Oct 2026.
+        <strong style="color: var(--accent);">Current protocol (from 11 Sep 2026):</strong> TriCon squat station is now <strong>Barbell Back Squat</strong> (box squat variant), replacing Goblet Squat in Session A. Starting load 40kg, gate 1/3 — no longer flagged as excluded (see vince-injuries.md for full context). Progresses under the standard TriCon gate rule (3 clean sessions before increment). Goblet Squat remains the MRT circuit squat station unchanged. Back squat not yet performed as of 8 Oct 2026.
     </div>
 
     <div style="margin: 4px 0 16px; padding: 12px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; font-size: 12px; color: var(--text-dim); line-height: 1.5;">
-        📌 <strong style="color: var(--success);">Injury update (8 Oct 2026, self-reported):</strong> Left knee, patella tendon and Achilles are cleared — no box-height, depth or fast-eccentric restriction on squats (full-depth 24kg DB squats already tolerated). Right elbow is ~98% recovered: compression sleeve at discretion, Landmine Press progression hold lifted (resume at 15kg/side under the standard gate rule). Not physio-cleared — stop at &gt;2/10 pain or any nerve slip / ring-little finger tingling. Session entries below are historical and still show the restrictions in force on their dates.
+        <strong style="color: var(--success);">Injury update (8 Oct 2026, self-reported):</strong> Left knee, patella tendon and Achilles are cleared — no box-height, depth or fast-eccentric restriction on squats (full-depth 24kg DB squats already tolerated). Right elbow is ~98% recovered: compression sleeve at discretion, Landmine Press progression hold lifted (resume at 15kg/side under the standard gate rule). Not physio-cleared — stop at &gt;2/10 pain or any nerve slip / ring-little finger tingling. Session entries below are historical and still show the restrictions in force on their dates.
     </div>
 
     <div class="week-divider">Week of 2 Nov 2026</div>
@@ -541,7 +461,7 @@
                     <div class="toggle-track on" id="tog-sc-mon2nov"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-mon2nov">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon2nov', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon2nov', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -586,7 +506,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="session-notes">
-                📋 Mon 2 Nov = MRT, 3 rounds, all stations complete (Dead Bug 4/4). Goblet Squat, KB Deadlift, Row and Farmer Carry hold the 2×26kg loads set on 20 Oct and move to gate 2/3. Caveat: the log has no entry for Thu 22 Oct (or Mon 26 Oct) — if an unlogged MRT was done at these loads in between, the true count is 3/3; tell me and I will correct it. Landmine Press is a fresh gate 1/3 at 15kg/side. Not reported: total time, RPE/HR, rope work, sleeve use, elbow response to the press and row. Next: Thu 5 Nov MRT AM, before the 5–7pm coaching — hold every load exactly; a clean session closes the gate at the four 2×26kg stations (increment trial from Mon 9 Nov) and takes Landmine Press to 2/3.
+                Mon 2 Nov = MRT, 3 rounds, all stations complete (Dead Bug 4/4). Goblet Squat, KB Deadlift, Row and Farmer Carry hold the 2×26kg loads set on 20 Oct and move to gate 2/3. Caveat: the log has no entry for Thu 22 Oct (or Mon 26 Oct) — if an unlogged MRT was done at these loads in between, the true count is 3/3; tell me and I will correct it. Landmine Press is a fresh gate 1/3 at 15kg/side. Not reported: total time, RPE/HR, rope work, sleeve use, elbow response to the press and row. Next: Thu 5 Nov MRT AM, before the 5–7pm coaching — hold every load exactly; a clean session closes the gate at the four 2×26kg stations (increment trial from Mon 9 Nov) and takes Landmine Press to 2/3.
             </div>
         </div>
     </div>
@@ -612,7 +532,7 @@
                     <div class="toggle-track on" id="tog-sc-tue27oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-tue27oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue27oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue27oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -622,7 +542,7 @@
                 <div class="ex-load">60 min</div>
             </div>
             <div class="session-notes">
-                📋 Tue 27 Oct = Flow Rope day, practice and coaching with sister-in-law. No resistance work reported, so no MRT or TriCon gates are touched by this entry — last logged gate states remain those of Tue 20 Oct (fresh 1/3 at every loaded MRT station); no entries exist in this log for 22 or 26 Oct. 60 min sits at the top of the 45–60 min target band. Not reported: RPE/HR, time of day, whether sister-in-law's lifting program followed, right elbow response or sleeve use — rope is repetitive circular arm loading on the right elbow (~98% recovered, not physio-cleared); stop at &gt;2/10 pain, any nerve slip, or ring/little finger tingling. Next scheduled gym session: Thu 29 Oct MRT AM, before the 5–7pm coaching.
+                Tue 27 Oct = Flow Rope day, practice and coaching with sister-in-law. No resistance work reported, so no MRT or TriCon gates are touched by this entry — last logged gate states remain those of Tue 20 Oct (fresh 1/3 at every loaded MRT station); no entries exist in this log for 22 or 26 Oct. 60 min sits at the top of the 45–60 min target band. Not reported: RPE/HR, time of day, whether sister-in-law's lifting program followed, right elbow response or sleeve use — rope is repetitive circular arm loading on the right elbow (~98% recovered, not physio-cleared); stop at &gt;2/10 pain, any nerve slip, or ring/little finger tingling. Next scheduled gym session: Thu 29 Oct MRT AM, before the 5–7pm coaching.
             </div>
         </div>
     </div>
@@ -648,7 +568,7 @@
                     <div class="toggle-track on" id="tog-sc-tue20oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-tue20oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue20oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue20oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -693,7 +613,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="session-notes">
-                📋 Tue 20 Oct = flex-day MRT (Tuesday has no BJJ coaching; no entry exists in this log for Mon 19 Oct). Five loaded stations done as 3/3 sets (3 rounds, down from 4 in recent sessions), Dead Bug 4/4. Every loaded station stepped up at once, so all are logged as fresh gate 1/3 — two more clean sessions at these loads before the next increment. Flags to confirm: Goblet Squat reported as 2×26kg KB (single or double bell?); Farmer Carry reported in seconds; Row now with kettlebells rather than dumbbells. Not reported: total time, RPE/HR, rope work, sleeve use, elbow response to the press and row. Next: Thu 22 Oct MRT AM — only 2 days after today (the usual Mon→Thu gap is 3), with coaching 5–7pm the same evening — hold today's loads exactly, no increments.
+                Tue 20 Oct = flex-day MRT (Tuesday has no BJJ coaching; no entry exists in this log for Mon 19 Oct). Five loaded stations done as 3/3 sets (3 rounds, down from 4 in recent sessions), Dead Bug 4/4. Every loaded station stepped up at once, so all are logged as fresh gate 1/3 — two more clean sessions at these loads before the next increment. Flags to confirm: Goblet Squat reported as 2×26kg KB (single or double bell?); Farmer Carry reported in seconds; Row now with kettlebells rather than dumbbells. Not reported: total time, RPE/HR, rope work, sleeve use, elbow response to the press and row. Next: Thu 22 Oct MRT AM — only 2 days after today (the usual Mon→Thu gap is 3), with coaching 5–7pm the same evening — hold today's loads exactly, no increments.
             </div>
         </div>
     </div>
@@ -719,7 +639,7 @@
                     <div class="toggle-track on" id="tog-sc-thu15oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-thu15oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu15oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu15oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -767,7 +687,7 @@
                 🪢 Flow Rope · 5 min warm-up · pre-circuit
             </div>
             <div class="session-notes">
-                📋 Full six-station MRT circuit, 4/4 on every station — first session with Landmine Press back since the 6 Oct omission, done with the sleeve at 15kg/side. Gates closed: Goblet Squat 24kg and Farmer Carry 2×24kg (3/3) — ready to trial the next increment. KB Deadlift and Row held. Not reported: total time, RPE/HR, elbow response to the press.
+                Full six-station MRT circuit, 4/4 on every station — first session with Landmine Press back since the 6 Oct omission, done with the sleeve at 15kg/side. Gates closed: Goblet Squat 24kg and Farmer Carry 2×24kg (3/3) — ready to trial the next increment. KB Deadlift and Row held. Not reported: total time, RPE/HR, elbow response to the press.
             </div>
         </div>
     </div>
@@ -793,7 +713,7 @@
                     <div class="toggle-track on" id="tog-sc-thu8oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-thu8oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu8oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu8oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -834,7 +754,7 @@
                 🪢 Flow Rope · 20 min · Order relative to the circuit not reported
             </div>
             <div class="session-notes">
-                📋 MRT circuit, 4/4 rounds on all five stations; Landmine Press not performed (omitted again since 6 Oct). Gate events: Goblet Squat 24kg and Farmer Carry 2×24kg both reach 2/3 — one more clean session before the next increment. KB Deadlift and Row held. Total session time 103 min (incl. 20 min Flow Rope), well above the 45–60 min target band. Not reported: RPE/HR, sleeve use, elbow response.
+                MRT circuit, 4/4 rounds on all five stations; Landmine Press not performed (omitted again since 6 Oct). Gate events: Goblet Squat 24kg and Farmer Carry 2×24kg both reach 2/3 — one more clean session before the next increment. KB Deadlift and Row held. Total session time 103 min (incl. 20 min Flow Rope), well above the 45–60 min target band. Not reported: RPE/HR, sleeve use, elbow response.
             </div>
         </div>
     </div>
@@ -858,7 +778,7 @@
                     <div class="toggle-track on" id="tog-sc-tue6oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-tue6oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue6oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue6oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -906,7 +826,7 @@
                 🪢 Flow Rope · 35 min · Order relative to the circuit not reported
             </div>
             <div class="session-notes">
-                📋 MRT circuit with the press station dropped for right elbow recovery (ulnar nerve instability, active/uncleared per vince-injuries.md) — consistent with the standing rule of no load progression on press work until physio clearance. Two gate events: Goblet Squat 24kg High Box and Farmer Carry 2×24kg both start at gate 1/3; two more clean sessions before the next increment on each. KB Deadlift (2×24kg) and Row (2×24kg, equipment ceiling) held. Not reported: rounds completed, RPE/HR, total session time, sleeve use. If the circuit ran its usual ~43–45 min, adding 35 min of Flow Rope puts the day at roughly 80 min, above the 45–60 min target band — verify against your actual start/finish times. Rope is repetitive circular arm loading on the same right elbow; stop and report any nerve slip, pulling pain, or ring/little finger tingling. No entry exists in this log for Mon 5 Oct.
+                MRT circuit with the press station dropped for right elbow recovery (ulnar nerve instability, active/uncleared per vince-injuries.md) — consistent with the standing rule of no load progression on press work until physio clearance. Two gate events: Goblet Squat 24kg High Box and Farmer Carry 2×24kg both start at gate 1/3; two more clean sessions before the next increment on each. KB Deadlift (2×24kg) and Row (2×24kg, equipment ceiling) held. Not reported: rounds completed, RPE/HR, total session time, sleeve use. If the circuit ran its usual ~43–45 min, adding 35 min of Flow Rope puts the day at roughly 80 min, above the 45–60 min target band — verify against your actual start/finish times. Rope is repetitive circular arm loading on the same right elbow; stop and report any nerve slip, pulling pain, or ring/little finger tingling. No entry exists in this log for Mon 5 Oct.
             </div>
         </div>
     </div>
@@ -932,7 +852,7 @@
                     <div class="toggle-track on" id="tog-sc-fri2oct"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-fri2oct">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri2oct', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri2oct', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -949,7 +869,7 @@
                 <div class="ex-load">60 min</div>
             </div>
             <div class="session-notes">
-                📋 Scheduled Fri 2 Oct = TriCon Session A (straight fortnightly rotation from the 3 Jul anchor). No resistance work was reported, so Session A was not performed and nothing is logged against its gates — all Session A gates stay closed at 3/3 with trials staged (Goblet Squat 20kg, DB RDL 2×22kg, Landmine Press held at 15kg/side pending right elbow clearance, Farmer Walk 2×22kg). Rotation is unchanged: Fri 9 Oct = Session B. Total time ~105 min is well above the 45–60 min target band. No HR or RPE was reported for the 45 min hill block, so the RPE ≤6–7 cardiac ceiling cannot be confirmed from this entry. Right elbow (ulnar nerve instability, active/uncleared): 60 min of Flow Rope is repetitive circular arm loading not listed in the injury register — wear the compression sleeve and report any nerve slip, pulling pain, or ring/little finger tingling. Next: Sat BJJ day (8am PT + 9am open mat), then Mon 5 Oct MRT.
+                Scheduled Fri 2 Oct = TriCon Session A (straight fortnightly rotation from the 3 Jul anchor). No resistance work was reported, so Session A was not performed and nothing is logged against its gates — all Session A gates stay closed at 3/3 with trials staged (Goblet Squat 20kg, DB RDL 2×22kg, Landmine Press held at 15kg/side pending right elbow clearance, Farmer Walk 2×22kg). Rotation is unchanged: Fri 9 Oct = Session B. Total time ~105 min is well above the 45–60 min target band. No HR or RPE was reported for the 45 min hill block, so the RPE ≤6–7 cardiac ceiling cannot be confirmed from this entry. Right elbow (ulnar nerve instability, active/uncleared): 60 min of Flow Rope is repetitive circular arm loading not listed in the injury register — wear the compression sleeve and report any nerve slip, pulling pain, or ring/little finger tingling. Next: Sat BJJ day (8am PT + 9am open mat), then Mon 5 Oct MRT.
             </div>
         </div>
     </div>
@@ -975,7 +895,7 @@
                     <div class="toggle-track on" id="tog-sc-fri25sep"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-fri25sep">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri25sep', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri25sep', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1027,10 +947,10 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                🚶 Treadmill Hill Interval Finisher · 12 min · Low toe-off demand, appropriate given R foot EHL history
+                Treadmill Hill Interval Finisher · 12 min · Low toe-off demand, appropriate given R foot EHL history
             </div>
             <div class="session-notes">
-                📋 Total session time 59 min (16 min Flow Rope + 49 min TriCon B, incl. 12 min finisher) — within the 45–60min target band. Three load jumps beyond previously staged "next trial" values confirmed real by user, not transcription errors: KB Deadlift 2×24kg (+2kg vs 2×22kg), Hip Thrust 30kg (+2kg, ends a long hold at 28kg), Lat Pulldown 45kg (skips the 43.6kg intermediate collar step, lands on the sequence's final planned value). All three — plus Suitcase Carry 24kg — logged as fresh gate 1/3 per the standing rule of not auto-advancing gate counts across unverified jumps; 2 more clean Session B days at these loads before any further increment. Landmine Press correctly held at 15kg/side — no progression pending right elbow ulnar nerve instability physio clearance (active, uncleared per vince-injuries.md).
+                Total session time 59 min (16 min Flow Rope + 49 min TriCon B, incl. 12 min finisher) — within the 45–60min target band. Three load jumps beyond previously staged "next trial" values confirmed real by user, not transcription errors: KB Deadlift 2×24kg (+2kg vs 2×22kg), Hip Thrust 30kg (+2kg, ends a long hold at 28kg), Lat Pulldown 45kg (skips the 43.6kg intermediate collar step, lands on the sequence's final planned value). All three — plus Suitcase Carry 24kg — logged as fresh gate 1/3 per the standing rule of not auto-advancing gate counts across unverified jumps; 2 more clean Session B days at these loads before any further increment. Landmine Press correctly held at 15kg/side — no progression pending right elbow ulnar nerve instability physio clearance (active, uncleared per vince-injuries.md).
             </div>
         </div>
     </div>
@@ -1054,7 +974,7 @@
                     <div class="toggle-track on" id="tog-sc-mon21sep"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label on" id="togl-sc-mon21sep">Completed ✓</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon21sep', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon21sep', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1099,7 +1019,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="session-notes">
-                📋 All 4/4 sets confirmed across all six stations. Two variant changes today, both flagged rather than folded into continuous progression: (1) Goblet Squat moved from High Box to No Box at the same 22kg — a harder ROM variant, not a load increase, so the gate count resets on the no-box version; (2) Landmine Press changed from a strict neutral-grip press to a Split Jerk landmine press (2 sets empty 20kg bar, 2 sets +5kg plate) — a materially different movement (drive/catch vs strict press), logged as a new station rather than a continuation of the 17.5kg/side neutral-press gate. KB Deadlift (2×24kg) and Farmer Carry (2×22kg) both hit their 3rd clean session at current load — gates closed, ready to trial the next increment on the next MRT day. Chest-Supported Row held steady at 2×24kg.
+                All 4/4 sets confirmed across all six stations. Two variant changes today, both flagged rather than folded into continuous progression: (1) Goblet Squat moved from High Box to No Box at the same 22kg — a harder ROM variant, not a load increase, so the gate count resets on the no-box version; (2) Landmine Press changed from a strict neutral-grip press to a Split Jerk landmine press (2 sets empty 20kg bar, 2 sets +5kg plate) — a materially different movement (drive/catch vs strict press), logged as a new station rather than a continuation of the 17.5kg/side neutral-press gate. KB Deadlift (2×24kg) and Farmer Carry (2×22kg) both hit their 3rd clean session at current load — gates closed, ready to trial the next increment on the next MRT day. Chest-Supported Row held steady at 2×24kg.
             </div>
         </div>
     </div>
@@ -1124,7 +1044,7 @@
                     <div class="toggle-track" id="tog-sc-mon14sep"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon14sep">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon14sep', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon14sep', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1169,7 +1089,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="session-notes">
-                📋 Weight-tracking correction (14 Sep 2026): several stations (Goblet Squat, KB Deadlift, Landmine Press, Farmer Carry) were being logged at the same weight for multiple months despite actual training having progressed beyond it — the log wasn't kept in sync with real sessions during that stretch. Today's loads (22kg / 2×24kg / 17.5kg/side / 2×24kg) reflect what's actually being used now, and this is the 2nd confirmed session at these corrected loads. Gate 2/3 across the affected stations — one more clean round-of-4 at current loads before the next increment. Going forward, log each session's actual load rather than carrying forward a stale default.
+                Weight-tracking correction (14 Sep 2026): several stations (Goblet Squat, KB Deadlift, Landmine Press, Farmer Carry) were being logged at the same weight for multiple months despite actual training having progressed beyond it — the log wasn't kept in sync with real sessions during that stretch. Today's loads (22kg / 2×24kg / 17.5kg/side / 2×24kg) reflect what's actually being used now, and this is the 2nd confirmed session at these corrected loads. Gate 2/3 across the affected stations — one more clean round-of-4 at current loads before the next increment. Going forward, log each session's actual load rather than carrying forward a stale default.
             </div>
         </div>
     </div>
@@ -1194,7 +1114,7 @@
                     <div class="toggle-track" id="tog-sc-fri11sep"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri11sep">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri11sep', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri11sep', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1239,16 +1159,16 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                🚶 Treadmill Hill Intervals · 15 min · 2.8 km/h · Finisher swapped from rower/incline walk — low toe-off demand, appropriate given R foot EHL history
+                Treadmill Hill Intervals · 15 min · 2.8 km/h · Finisher swapped from rower/incline walk — low toe-off demand, appropriate given R foot EHL history
             </div>
             <div class="session-notes">
-                📋 Logging gap: sessions between the last individually tracked entry (Fri 10 Jul Session A / Fri 3 Jul Session B) and today were completed but not entered here — this file mount lagged the live site. Gap not fabricated or backfilled. Today's loads are taken as the new confirmed reference point rather than assumed gate counts: DB Deadlift (2×22kg) and Lat Pulldown (41.3kg) land exactly on the loads staged as "next trial" back on 3 Jul, consistent with normal progression having continued through the gap. Suitcase Carry (22kg) is 2kg above its last tracked gate-1/3 load — plausible continued progression, but exact clean-session count through the gap is unverified. Hip Thrust held at 28kg for an extended stretch (unchanged since at least early June) — flag to confirm whether this is an equipment ceiling or intentional hold. Landmine Press deliberately held at 15kg/side rather than advancing to the previously staged 17.5kg/side, appropriate pending physio clearance on the right elbow (8 Sep manual event, not yet cleared). All five stations treated as gate 1/3 at today's loads going forward, per the standing rule of not auto-advancing gate counts across untracked gaps — 2 more clean Session B days at these loads before any further increment.
+                Logging gap: sessions between the last individually tracked entry (Fri 10 Jul Session A / Fri 3 Jul Session B) and today were completed but not entered here — this file mount lagged the live site. Gap not fabricated or backfilled. Today's loads are taken as the new confirmed reference point rather than assumed gate counts: DB Deadlift (2×22kg) and Lat Pulldown (41.3kg) land exactly on the loads staged as "next trial" back on 3 Jul, consistent with normal progression having continued through the gap. Suitcase Carry (22kg) is 2kg above its last tracked gate-1/3 load — plausible continued progression, but exact clean-session count through the gap is unverified. Hip Thrust held at 28kg for an extended stretch (unchanged since at least early June) — flag to confirm whether this is an equipment ceiling or intentional hold. Landmine Press deliberately held at 15kg/side rather than advancing to the previously staged 17.5kg/side, appropriate pending physio clearance on the right elbow (8 Sep manual event, not yet cleared). All five stations treated as gate 1/3 at today's loads going forward, per the standing rule of not auto-advancing gate counts across untracked gaps — 2 more clean Session B days at these loads before any further increment.
             </div>
         </div>
     </div>
 
     <div class="session-notes" style="margin-bottom:16px; font-size:12px; opacity:0.75;">
-        📋 Logging gap: sessions between 13 Jul and 24 Aug 2026 were completed (schedule change to Mon+Thu MRT effective 30 Jul, monthly Sunday open mat started 9 Aug) but not individually entered here. Gate states from that period carry forward from the tracker (SESSION_MRT) rather than being reconstructed session-by-session, which has not been fabricated.
+        Logging gap: sessions between 13 Jul and 24 Aug 2026 were completed (schedule change to Mon+Thu MRT effective 30 Jul, monthly Sunday open mat started 9 Aug) but not individually entered here. Gate states from that period carry forward from the tracker (SESSION_MRT) rather than being reconstructed session-by-session, which has not been fabricated.
     </div>
 
     <div class="week-divider">Week of 24 Aug 2026</div>
@@ -1271,7 +1191,7 @@
                     <div class="toggle-track" id="tog-sc-mon24aug"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon24aug">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon24aug', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon24aug', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1338,7 +1258,7 @@
                     <div class="toggle-track" id="tog-sc-mon13jul"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon13jul">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon13jul', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon13jul', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1383,7 +1303,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                🚶 Hill Interval Treadmill · 15 min · Speed 3.5 · Post-lift finisher
+                Hill Interval Treadmill · 15 min · Speed 3.5 · Post-lift finisher
             </div>
             <div class="session-notes">
                 MRT Circuit, 4 rounds. All five gated stations (Goblet Squat, KB Deadlift, Landmine Press, Farmer Carry) held clean at the current baseline — session 2/3 at this level, one more clean round-of-4 before the next increment across the board. Chest-Supported Row remains at 22kg/side equipment ceiling, reps progression only. Dead Bug confirmed bodyweight. Finished with 15 min hill interval treadmill work at speed 3.5 — added conditioning bookend, no pain or restriction flags reported.
@@ -1411,7 +1331,7 @@
                     <div class="toggle-track" id="tog-sc-fri10jul"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri10jul">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri10jul', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri10jul', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1479,7 +1399,7 @@
                     <div class="toggle-track" id="tog-sc-thu9jul"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-thu9jul">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu9jul', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-thu9jul', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1530,7 +1450,7 @@
     </div>
 
     <div class="session-notes" style="margin-bottom:16px; font-size:12px; opacity:0.75;">
-        📋 Logging gap: ~9 sessions between 12 Jun and 3 Jul were completed but not individually entered here. Gate states from that period carried forward and are reflected in the Fri 3 Jul entry below (KB Deadlift 2×20kg, Hip Thrust 28kg, Landmine 15kg/side, Lat Pulldown 39kg all reached gate 3/3; Suitcase Carry reset to gate 1/3 at 20kg). Individual session-by-session data for that gap was not captured and has not been fabricated here.
+        Logging gap: ~9 sessions between 12 Jun and 3 Jul were completed but not individually entered here. Gate states from that period carried forward and are reflected in the Fri 3 Jul entry below (KB Deadlift 2×20kg, Hip Thrust 28kg, Landmine 15kg/side, Lat Pulldown 39kg all reached gate 3/3; Suitcase Carry reset to gate 1/3 at 20kg). Individual session-by-session data for that gap was not captured and has not been fabricated here.
     </div>
 
     <div class="week-divider">Week of 30 Jun 2026</div>
@@ -1553,7 +1473,7 @@
                     <div class="toggle-track" id="tog-sc-fri3jul"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri3jul">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri3jul', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri3jul', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1598,7 +1518,7 @@
                 <div class="ex-load">18kg × 6</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · 5×40s/80s · RPE ≤6 · 2286m · 02:24/500m avg · 11:00 total · 122W · 30spm · 130 cal
+                Rower Finisher · 5×40s/80s · RPE ≤6 · 2286m · 02:24/500m avg · 11:00 total · 122W · 30spm · 130 cal
             </div>
             <div class="session-notes">
                 Session B TriCon, resolves prior A/B parity uncertainty flagged around this date — actual exercises performed (KB Deadlift/Hip Thrust/Lat Pulldown lineup) confirm this was Session B, not A as the old anchor projected. Anchor recalibrated: Fri 3 Jul 2026 = B; next Friday 10 Jul = A. Loads broadly reduced vs established gate levels (KB Deadlift, Lat Pulldown, Landmine Press all below gate) consistent with the usual post-Thursday heavy-BJJ fatigue-management pattern — Hip Thrust held at full gate load (28kg), least systemically taxing of the compound lifts. Suitcase Carry swapped for bilateral Farmer Carry. Rower output (2286m / 02:24 avg / 122W / 30spm / 130 cal) is in line with recent baseline (12 Jun and earlier sessions ~2290m / 02:23 avg / 122–129W) — conditioning capacity holding steady despite reduced strength loads today. This session does not count toward gate progression (below-gate loads); established gates (KB Deadlift 2×20kg gate 3/3, Hip Thrust 28kg gate 3/3, Landmine 15kg/side gate 3/3, Lat Pulldown 39kg gate 3/3, Suitcase Carry 20kg gate 1/3) carry forward unchanged to the next fresh B day.
@@ -1625,7 +1545,7 @@
                     <div class="toggle-track" id="tog-sc-mon8jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon8jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon8jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon8jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1695,7 +1615,7 @@
                     <div class="toggle-track" id="tog-sc-tue9jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-tue9jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue9jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue9jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1740,7 +1660,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                🚶 Incline Walk Finisher · 20 min · 12.5° · 2.7 km/h · Rower sub · RPE ≤6
+                Incline Walk Finisher · 20 min · 12.5° · 2.7 km/h · Rower sub · RPE ≤6
             </div>
             <div class="session-notes">
                 Session A TriCon. Post-BJJ private lesson + 2×6min rolls — TriCon appropriate given prior BJJ volume. 5× PBs: Goblet Squat 18kg in TriCon format (session 1/3 at this load), DB RDL 2×20kg (+2kg/side), Landmine Press 15kg/side (TriCon PB, matches MRT PB set 1 Jun), Farmer Walk 2×20kg (+4kg/side vs prior TriCon). 1-Arm Row held at 22kg baseline. Incline walk finisher subbed for rower — RPE management post-rolling. Left elbow clear throughout.
@@ -1766,7 +1686,7 @@
                     <div class="toggle-track" id="tog-sc-fri12jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri12jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri12jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri12jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1804,7 +1724,7 @@
                 <div class="ex-load">20kg × 30m/side</div>
             </div>
             <div class="conditioning-row">
-                🚶 Incline Walk Finisher · 20 min · 12.5° · 2.7 km/h · Low-impact cardio substituted for rower
+                Incline Walk Finisher · 20 min · 12.5° · 2.7 km/h · Low-impact cardio substituted for rower
             </div>
             <div class="session-notes">
                 Session B TriCon. Post-Thu heavy BJJ coaching. 43 min total. 4× PBs: KB Deadlift 2×20kg DB (+4kg total vs 2×16kg KB), Hip Thrust 28kg (+2kg), Landmine Press 15kg/side (+2.5kg/side, matches MRT PB), Lat Pulldown 39kg (+2.4kg). Suitcase Carry pulled back to 20kg from planned 22kg — correct call given Thursday volume. Dead Bug dropped — session at 43 min, Thursday fatigue management appropriate. Rower finisher swapped for 20 min incline walk (12.5°, 2.7 km/h). Landmine now matches MRT load — both formats at 15kg/side. Right shoulder rehab post-session: ext rotation to press (4kg, 2×10) + wall-braced infraspinatus holds (2×10 @ 6s).
@@ -1832,7 +1752,7 @@
                     <div class="toggle-track" id="tog-sc-mon1jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon1jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon1jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon1jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1900,7 +1820,7 @@
                     <div class="toggle-track" id="tog-sc-tue2jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-tue2jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue2jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue2jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -1945,7 +1865,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · 5×40s/80s · 02:23/500m avg · 2305m · 11:04 · 122W · 28spm · 131 cal
+                Rower Finisher · 5×40s/80s · 02:23/500m avg · 2305m · 11:04 · 122W · 28spm · 131 cal
             </div>
             <div class="session-notes">
                 Session A TriCon. No lumbar, elbow, or spinal restrictions today. Goblet squat at 16kg — note: tracker showed 18kg as upcoming load but actual completed was 16kg (session 2/3 per progression rule — 1 more clean session at 16kg needed before trialling 18kg). RDL 2×18kg clean. Landmine 10kg/side. 1-Arm Row 22kg. Farmer Carry 2×16kg. Rower: 2305m / 11:04 / 02:23 avg / 122W / 28spm / 131 cal. Post-session rehab (physio-prescribed 1 Jun 2026): right scapular anterior forward tilt — context: old R clavicle dislocation + R AC joint fracture (motorcycle, 20+ yrs ago), scar tissue formed, no ROM or strength deficit. Rehab: ext rotation to press (4kg, 2×10) + wall-braced infraspinatus isometric holds (2×10 @ 6s). Weight: 82.3kg (weigh-in today).
@@ -1971,7 +1891,7 @@
                     <div class="toggle-track" id="tog-sc-fri5jun"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri5jun">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri5jun', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri5jun', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2016,7 +1936,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · 5×40s/80s · RPE ≤6 · Log: distance / pace / watts / cal / spm / iWatch kcal / HR
+                Rower Finisher · 5×40s/80s · RPE ≤6 · Log: distance / pace / watts / cal / spm / iWatch kcal / HR
             </div>
             <div class="session-notes">
                 Session B TriCon. Post-Thu heavy BJJ coaching. Planned loads: KB Deadlift 2×16kg, Hip Thrust 26kg, Landmine Press 12.5kg/side, Lat Pulldown 36.6kg, Suitcase Carry 22kg. No detailed log captured for this session.
@@ -2044,7 +1964,7 @@
                     <div class="toggle-track" id="tog-sc-wed27may"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-wed27may">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-wed27may', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-wed27may', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2089,7 +2009,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · 5×40s/80s · 2292m · 02:23/500m · 129W · 133 cal · 29spm · 11:00 total · iWatch: 101 kcal active / 125 total · Avg HR 120bpm · RPE 4/10
+                Rower Finisher · 5×40s/80s · 2292m · 02:23/500m · 129W · 133 cal · 29spm · 11:00 total · iWatch: 101 kcal active / 125 total · Avg HR 120bpm · RPE 4/10
             </div>
             <div class="session-notes">
                 Session B TriCon. Wed makeup session (scheduling issue). All RPE 4/10 — good energy despite mid-week slot. 4× PBs: Hip Thrust 26kg (+1kg), Landmine Press 12.5kg/side (+2.5kg), Lat Pulldown 36.6kg (+1.6kg), Suitcase Carry 22kg (+2kg). Left elbow holding at 99% on Landmine — no discomfort. KB Deadlift held at 2×16kg. Resistance block: 24 min, 106 kcal active / 148 total, Avg HR 94bpm (iWatch). Rower: 2292m, 02:23/500m, 129W, 133 cal, 29spm; iWatch: 101 kcal active / 125 total, Avg HR 120bpm. Session total: ~207 kcal active / ~273 total.
@@ -2117,7 +2037,7 @@
                     <div class="toggle-track" id="tog-sc-mon18may"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon18may">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon18may', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon18may', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2187,7 +2107,7 @@
                     <div class="toggle-track" id="tog-sc-mon4may"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-mon4may">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon4may', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-mon4may', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2257,7 +2177,7 @@
                     <div class="toggle-track" id="tog-sc-fri1may"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri1may">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri1may', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri1may', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2302,7 +2222,7 @@
                 <div class="ex-load">BW × 6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · Metrics tracking upward (watts and pace improving week-over-week)
+                Rower Finisher · Metrics tracking upward (watts and pace improving week-over-week)
             </div>
             <div class="session-notes">
                 Session B TriCon. Post-Thu heavy coaching day (up to 4hrs BJJ). TriCon protocol appropriate for fatigue state. KB Deadlift 2×16kg. Hip Thrust 25kg DB. Landmine Press 10kg/side — elbow clear. Lat Pulldown 35kg V-bar. Suitcase Carry 20kg × 30m/side. Dead Bug 6/side. Rower metrics trending upward vs prior weeks.
@@ -2328,7 +2248,7 @@
                     <div class="toggle-track" id="tog-sc-tue28apr"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-tue28apr">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue28apr', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue28apr', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2373,7 +2293,7 @@
                 <div class="ex-load">6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Finisher · 5 rounds · 40s work / 80s rest · R5 · 2387m in 12:02 · 02:34/500m avg · 113W · 33spm · 136 cal · Lifting: 212kcal active / 274kcal total
+                Rower Finisher · 5 rounds · 40s work / 80s rest · R5 · 2387m in 12:02 · 02:34/500m avg · 113W · 33spm · 136 cal · Lifting: 212kcal active / 274kcal total
             </div>
             <div class="session-notes">
                 Session A. Landmine press elbow 100% — confirmed replacing flat DB press as primary push. Goblet squat held at 16kg (same as Tue 21 Apr) — knee angle tolerance phase, pain-free. Row: 1-arm at 22kg TriCon tempo — clean. Farmer walk 2×16kg. Rower output strong: 2387m / 12:02 / 02:34 avg pace / 113W / 33spm. Total session kcal: 274. Next session B: progress goblet squat to 18kg if knee continues pain-free. Landmine press ready to trial 12kg/side.
@@ -2401,7 +2321,7 @@
                     <div class="toggle-track" id="tog-sc-fri25apr"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri25apr">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri25apr', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri25apr', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2432,7 +2352,7 @@
                 <div class="ex-load">20 &amp; 22kg × 30s</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Treadmill Incline Walk · 12.5° · 2.7 km/h · ~100 BPM (RPE 5 — sub-125 BPM target)
+                Treadmill Incline Walk · 12.5° · 2.7 km/h · ~100 BPM (RPE 5 — sub-125 BPM target)
             </div>
             <div class="session-notes">
                 Session B. Post-BJJ fatigue week (Wed+Thu coaching). Goblet squat progressive load across rounds: 16→18→20kg. Knee angle tolerance phase — pain-free throughout. Pallof press: 14kg and 18kg cable. Farmer carry: 20kg and 22kg. HR only reached 100 BPM at 12.5° incline and 2.7km/h — well within cardiac ceiling. Neck and rib cleared — full session executed. Progressively increasing goblet squat load confirmed viable.
@@ -2458,7 +2378,7 @@
                     <div class="toggle-track" id="tog-sc-tue21apr"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-tue21apr">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue21apr', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue21apr', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2503,7 +2423,7 @@
                 <div class="ex-load">6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Intervals · 5 rounds · 40s work / 80s recovery · R5
+                Rower Intervals · 5 rounds · 40s work / 80s recovery · R5
             </div>
             <div class="session-notes">
                 Same session as Fri 10 Apr. Rower: 5 rounds (extra round vs. Fri). Neck sprain + costochondral strain present — no overhead, no loaded rotation. All TriCon loads matched Fri session.
@@ -2531,7 +2451,7 @@
                     <div class="toggle-track" id="tog-sc-tue14apr"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-tue14apr">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue14apr', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-tue14apr', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2576,7 +2496,7 @@
                 <div class="ex-load">6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ No conditioning — morning rolling (8×6min) covered CV output
+                No conditioning — morning rolling (8×6min) covered CV output
             </div>
             <div class="session-notes">
                 Post-BJJ day: coaching + 8×6min rolling. Energy 8. Loads reduced from fresh-day baseline. Post-BJJ same-day TriCon confirmed viable. Knee pain-free including post-rolling. Next row target: 22kg TriCon when fresh.
@@ -2604,7 +2524,7 @@
                     <div class="toggle-track" id="tog-sc-fri10apr"><div class="toggle-thumb"></div></div>
                     <span class="toggle-label" id="togl-sc-fri10apr">Mark complete</span>
                 </div>
-                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri10apr', this)">📋 Copy Summary</button>
+                <button class="copy-summary-btn" onclick="copySessionSummary('sc-fri10apr', this)">Copy summary</button>
             </div>
             <div class="ex-row">
                 <div>
@@ -2649,7 +2569,7 @@
                 <div class="ex-load">6/side</div>
             </div>
             <div class="conditioning-row">
-                ❤️ Rower Intervals · 5 rounds · 40s work / 80s recovery · R5
+                Rower Intervals · 5 rounds · 40s work / 80s recovery · R5
             </div>
             <div class="session-notes">
                 Energy 8. Clean session. Knee pain-free. Landmine press elbow response positive (1st session). All TriCon protocol throughout.
@@ -2688,7 +2608,7 @@
         <div class="goal-row">
             <div class="goal-label">Visceral Fat</div>
             <div class="goal-track">
-                <div class="goal-from" style="color:var(--danger);font-weight:700;">Rating 15 ⚠️</div>
+                <div class="goal-from" style="color:var(--danger);font-weight:700;">Rating 15 (high)</div>
                 <div class="goal-arrow">→</div>
                 <div class="goal-to" style="color:var(--warning);">≤12 by Jul</div>
             </div>
@@ -2720,16 +2640,16 @@
     </div>
 
     <div class="card">
-        <div class="card-title" style="font-size:14px;">❤️ Cardiology</div>
+        <div class="card-title" style="font-size:14px;">Cardiology</div>
         <div class="goal-note">Bisoprolol 1.25mg daily. RPE ≤6–7 hard ceiling.</div>
         <div class="goal-note" style="margin-top:8px;">Taper review: <strong style="color:var(--accent)">June 2026</strong>. CHAD score 0. Consistent training + lower weight + better HbA1c = strongest case for taper approval.</div>
-        <div class="goal-note" style="margin-top:8px;color:var(--danger);">⚠️ AF boundary: electrolytes once weekly max. Celtic sea salt in water only.</div>
-        <div class="goal-note" style="margin-top:8px;color:var(--warning);">⚠️ Testosterone taper protocol active — haematocrit check required before June cardiology review.</div>
+        <div class="goal-note" style="margin-top:8px;color:var(--danger);">AF boundary: electrolytes once weekly max. Celtic sea salt in water only.</div>
+        <div class="goal-note" style="margin-top:8px;color:var(--warning);">Testosterone taper protocol active — haematocrit check required before June cardiology review.</div>
     </div>
 
     <div class="card">
         <div class="card-title" style="font-size:14px;">🧪 7 July Blood Panel</div>
-        <div class="panel-item">Full Blood Count incl. Haematocrit ⚠️ TRT</div>
+        <div class="panel-item">Full Blood Count incl. Haematocrit · TRT</div>
         <div class="panel-item">HbA1c + Fasting glucose + Insulin (HOMA-IR)</div>
         <div class="panel-item">Lipid panel — TG:HDL ratio primary target</div>
         <div class="panel-item">Male Hormone — Total T, Free T, SHBG, E2</div>
@@ -2754,7 +2674,7 @@
         <div class="supp-time">Night</div>
         <div class="supp-item">Vitamin B6 <span class="supp-tag altday">Alt day</span></div>
         <div class="supp-time">Weekly Max</div>
-        <div class="supp-item">Commercial electrolytes — once weekly ceiling ⚠️ AF <span class="supp-tag conditional">Weekly max</span></div>
+        <div class="supp-item">Commercial electrolytes — once weekly ceiling · AF <span class="supp-tag conditional">Weekly max</span></div>
         <div class="supp-time">Conditional</div>
         <div class="supp-item">Saw Palmetto — random until finished <span class="supp-tag conditional">Then withhold</span></div>
         <div class="supp-item">Q-Zinc — alt day, skin repair if no zinc active <span class="supp-tag altday">If needed</span></div>
@@ -2953,7 +2873,7 @@
         title: 'Rower Finisher',
         meta: '5 rounds · 40s work / 80s rest · R5',
         load: null,
-        flags: [{ type: 'cardiac', text: '❤️ CARDIAC: RPE ≤6–7. Can talk. ~125 BPM target.' }],
+        flags: [{ type: 'cardiac', text: 'CARDIAC: RPE ≤6–7. Can talk. ~125 BPM target.' }],
         isRower: true,
         sets: 5
     };
@@ -2975,7 +2895,7 @@
             title: 'MRT Circuit — 3 Rounds',
             meta: 'Full-body · 35s rest between stations · 90s between rounds · RPE ≤6',
             load: { suggest: 'See per-exercise loads below', progress: 'Updated 2 Nov: Goblet Squat 2×26kg KB, KB Deadlift 2×26kg, Row 2×26kg KB and Farmer Carry 2×26kg (30 sec) are at gate 2/3 — one more clean session closes the gate, then trial the next increment. Landmine Press 15kg/side is at gate 1/3 — hold for the next two sessions (3 clean sessions per station before any increment).' },
-            flags: [{ type: 'injury', text: '⚠️ Right elbow ~98% recovered (self-reported, not physio-cleared). Landmine Press and Row both load it — sleeve at discretion. Stop at >2/10 or any nerve slip / ring-little finger tingling.' }],
+            flags: [{ type: 'injury', text: 'Right elbow ~98% recovered (self-reported, not physio-cleared). Landmine Press and Row both load it — sleeve at discretion. Stop at >2/10 or any nerve slip / ring-little finger tingling.' }],
             isMRT: true,
             restSec: 35,
             rounds: 3,
@@ -3281,19 +3201,19 @@
 
         const schedNote = document.getElementById('next-schedule-note');
         if (overridden && session) {
-            schedNote.textContent = '📌 Workout moved to this day — set ticks save under this date, separate from the default day.';
+            schedNote.textContent = 'Workout moved to this day — set ticks save under this date, separate from the default day.';
             schedNote.style.display = 'block';
         } else if (!session) {
             schedNote.textContent = 'Tap MRT, TriCon A or TriCon B above to do a workout on this day instead.';
             schedNote.style.display = 'block';
         } else if (dow === 5) {
-            schedNote.textContent = '⏰ Friday: PT now ad hoc (fortnightly/monthly) — confirm gym slot is clear before session.';
+            schedNote.textContent = 'Friday: PT now ad hoc (fortnightly/monthly) — confirm gym slot is clear before session.';
             schedNote.style.display = 'block';
         } else if (dow === 1) {
-            schedNote.textContent = '⏰ Monday: MRT AM. Expect DOMS by Wed — 3-day gap to Thu MRT built in for recovery.';
+            schedNote.textContent = 'Monday: MRT AM. Expect DOMS by Wed — 3-day gap to Thu MRT built in for recovery.';
             schedNote.style.display = 'block';
         } else if (dow === 4) {
-            schedNote.textContent = '⏰ Thursday: MRT AM, clear of coaching — evening coaching is 5/6/7pm only. Do MRT before coaching.';
+            schedNote.textContent = 'Thursday: MRT AM, clear of coaching — evening coaching is 5/6/7pm only. Do MRT before coaching.';
             schedNote.style.display = 'block';
         } else {
             schedNote.style.display = 'none';
@@ -3476,7 +3396,7 @@
                 btn.textContent = '✓ Copied!';
                 setTimeout(() => {
                     btn.classList.remove('copied');
-                    btn.textContent = '📋 Copy Summary';
+                    btn.textContent = 'Copy summary';
                 }, 2500);
             }).catch(() => fallbackCopy(summary, btn));
         } else {
@@ -3500,11 +3420,11 @@
                 btn.textContent = '✓ Copied!';
                 setTimeout(() => {
                     btn.classList.remove('copied');
-                    btn.textContent = '📋 Copy Summary';
+                    btn.textContent = 'Copy summary';
                 }, 2500);
             }
         } catch(e) {
-            showToast('⚠ Copy failed — select text manually');
+            showToast('Copy failed — select text manually');
         }
         document.body.removeChild(ta);
     }
@@ -3599,8 +3519,8 @@
             ],
             actions: [
                 { icon: '🏃', text: '<strong>RPE 5–6 is optimal</strong> for visceral fat — not high intensity. Your rower, treadmill walks, and BJJ coaching load are in exactly the right zone.' },
-                { icon: '🚶', text: '<strong>10-min walk after lunch</strong> — one of the highest evidence-to-effort interventions for visceral fat and glucose management.' },
-                { icon: '😴', text: '<strong>Sleep quality is a training input.</strong> Cortisol from poor sleep deposits visceral fat directly. Protect sleep the same way you protect sessions.' },
+                { icon: '', text: '<strong>10-min walk after lunch</strong> — one of the highest evidence-to-effort interventions for visceral fat and glucose management.' },
+                { icon: '', text: '<strong>Sleep quality is a training input.</strong> Cortisol from poor sleep deposits visceral fat directly. Protect sleep the same way you protect sessions.' },
                 { icon: '🍽️', text: '<strong>300–400 kcal modest deficit</strong> — not aggressive restriction. Protect your 58.9kg muscle mass; it drives your 1726 kcal BMR.' }
             ]
         },
@@ -3618,8 +3538,8 @@
                 { val: '7 Jul', label: 'Blood Test', target: 'Panel booked ✓', color: '#10b981' }
             ],
             actions: [
-                { icon: '🏋️', text: '<strong>Resistance training beats cardio alone</strong> for HbA1c reduction. TriCon and MRT compound work drives glucose into muscle independent of insulin. Every session counts.' },
-                { icon: '🚶', text: '<strong>Post-meal walk 10 min</strong> — measurable acute glucose reduction. No equipment. Highest evidence-to-effort ratio available.' },
+                { icon: '', text: '<strong>Resistance training beats cardio alone</strong> for HbA1c reduction. TriCon and MRT compound work drives glucose into muscle independent of insulin. Every session counts.' },
+                { icon: '', text: '<strong>Post-meal walk 10 min</strong> — measurable acute glucose reduction. No equipment. Highest evidence-to-effort ratio available.' },
                 { icon: '🍚', text: '<strong>Front-load carbohydrates</strong> earlier in the day. Reduce at dinner. More impact on fasting glucose and HbA1c than total quantity at your level.' },
                 { icon: '🩸', text: '<strong>Jul panel: add Fasting Insulin</strong> — HOMA-IR = (glucose × insulin) ÷ 22.5. Target ≤1.5. This explains visceral fat more precisely than HbA1c alone.' }
             ]
@@ -3638,9 +3558,9 @@
                 { val: '43', label: 'Metabolic Age', target: 'Target 38–42', color: '#10b981' }
             ],
             actions: [
-                { icon: '⚠️', text: '<strong>Haematocrit check before June cardiology review</strong> — even taper-dose exogenous testosterone can influence haematocrit. Must-know before bisoprolol taper decision.' },
+                { icon: '', text: '<strong>Haematocrit check before June cardiology review</strong> — even taper-dose exogenous testosterone can influence haematocrit. Must-know before bisoprolol taper decision.' },
                 { icon: '🧪', text: '<strong>July panel: confirm LH and FSH are included</strong> in the Male Hormone panel. Rising LH/FSH = HPG axis reactivating. This is the clinical goal of the taper, not serum testosterone level alone.' },
-                { icon: '📊', text: '<strong>Cortisol + DHEA result matters here</strong> — elevated cortisol from the caregiver period suppresses LH/FSH independently. If cortisol is still high in July, HPG recovery may be slower than expected.' },
+                { icon: '', text: '<strong>Cortisol + DHEA result matters here</strong> — elevated cortisol from the caregiver period suppresses LH/FSH independently. If cortisol is still high in July, HPG recovery may be slower than expected.' },
                 { icon: '🌿', text: '<strong>Calcium D-Glucarate supports E2 clearance</strong> — testosterone aromatises to oestradiol even at taper doses. Continue until supply done. July E2 result confirms clearance is adequate.' }
             ]
         }
